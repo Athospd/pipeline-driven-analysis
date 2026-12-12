@@ -1,0 +1,35 @@
+# Glossary
+
+**Agent.** An AI model that works inside your project: it reads files, writes code and runs commands on your behalf, rather than only answering in a chat.
+
+**Branch.** One of several parallel versions of a step, such as the same model fitted to each region. A comparison becomes a set of branches side by side (in {targets}, `pattern = map(...)` or `tar_map()`).
+
+**Comparison loop.** Going back to change something and rerun it to compare alternatives: other models, other parameters, other subsets. In a pipeline, it becomes a fork.
+
+**DAG.** Directed acyclic graph: steps connected by arrows that only point forward, so nothing depends on itself. Every data analysis has this shape, whether or not anything records it.
+
+**Edge.** An arrow in the DAG: one step uses the output of another.
+
+**Exploration loop.** Trial and error while finding your way: fixing, retrying, undoing. In a pipeline, it happens outside the graph (in the console or the chat), and only its result lands in a step.
+
+**Fork.** A point where the graph splits into branches.
+
+**Metadata.** The framework's record of each step's run: when it ran, how long it took, its size, warnings and errors.
+
+**Node.** A box in the DAG. In this book, each node is a step.
+
+**Notebook.** A document that mixes code, text and outputs, run cell by cell (Jupyter, Quarto, R Markdown). In this book, it goes back to being the report.
+
+**Outdated / up to date.** A step is outdated when its code, its inputs or a step upstream has changed since it last ran. Only outdated steps rerun. The rest are up to date and are skipped.
+
+**Pipeline.** An analysis written as a DAG of named steps that a tool runs and tracks, rather than as a script run top to bottom.
+
+**Report.** The document written for people: one more node in the graph, reading finished results and holding no computation of its own (in {targets}, `tar_quarto()`).
+
+**Step / target.** One unit of the pipeline: a named result, the code that produces it, and the inputs it needs. "Target" is the {targets} word for it.
+
+**Store.** Where the framework keeps each step's saved result, so it doesn't have to recompute it (in {targets}, the `_targets/` folder). It stays out of git.
+
+**targetfy.** A skill for AI agents that converts R scripts and notebooks into an equivalent {targets} pipeline, and checks the conversion by running both [@damiani2026targetfy].
+
+**targetsboard.** A live board for {targets} pipelines: the graph, each step's status, value and code, and why a step is outdated [@damiani2026targetsboard].

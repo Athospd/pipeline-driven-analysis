@@ -28,6 +28,8 @@ book:
     - 08-at-a-glance.qmd
     - 09-conclusion.qmd
     - references.qmd
+  appendices:
+    - glossary.qmd
 
 bibliography: references.bib
 
@@ -44,3 +46,6 @@ format:
     date-modified: today
     grid:
       sidebar-width: 360px
+
+crossref:
+  appendix-delim: ":"
