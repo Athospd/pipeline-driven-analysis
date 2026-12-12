@@ -3,7 +3,7 @@
 ::: {.callout-note appearance="simple"}
 ## A note from the author
 
-About 95% of this book was written by a human (me), and all of it was carefully reviewed. I let AI handle the formatings, the diagrams, the tables, the images, and the other tedious, fiddly parts. The script, the ideas, the opinions, and the reasoning are my own.
+About 90% of this book was written by a human (me), and all of it was carefully reviewed. I let AI handle the formatings, the diagrams, the tables, the images, and the other tedious, fiddly parts. The script, the ideas, the opinions, and the reasoning are my own.
 :::
 
 AI has changed who writes data analysis code. An agent can produce in an afternoon more scripts, notebooks, models and reports than an analyst used to write in a month. The cost of producing analysis has collapsed. The cost of understanding it hasn't, and that is where we are losing control: over what was done, what is still valid, what a change will affect, and whether we can stand behind the conclusion we sign.
