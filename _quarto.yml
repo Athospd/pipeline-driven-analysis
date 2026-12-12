@@ -25,3 +25,5 @@ format:
   html:
     theme: [cosmo, theme.scss]
     date-modified: today
+    grid:
+      sidebar-width: 360px
