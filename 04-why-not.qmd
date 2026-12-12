@@ -4,4 +4,4 @@ First, our culture doesn't see code this way. Without actively educating people,
 
 Second, before AI, adopting a pipeline framework (R's {targets}, Python's {snakemake}) took too much: cognitive load, code scaffolding, maintenance, and time spent learning the framework's features. The feedback loop was too long and too frustrating. This was especially true for one-shot, investigative analyses: a question asked once, answered, and then left alone. There, all that work behind the scenes on functions, a graph and a store looked like overengineering, and in the end a waste of time, compared with simply opening a notebook and finding the answer. That made the notebook's "code close to output" even more attractive, and it was the deal-breaker for DAG tools.
 
-With AI, this barrier is gone.
+With AI, this barrier is gone. And the timing is no accident: the same thing that removed the cost of pipelines, AI writing the code, is what made losing control of an analysis so easy. The tool that creates the problem also pays for the remedy.

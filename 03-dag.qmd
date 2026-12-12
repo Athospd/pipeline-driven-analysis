@@ -21,3 +21,5 @@ Every piece of data analysis code is actually a DAG. The loops we see in practic
     None of these attempts matters once the step works. Only the final version belongs in the analysis; the path to it doesn't.
 
 Whatever the nature of the loop, it can always be factored out of the analysis workflow: a comparison loop is unrolled into forks, and an exploration loop moves outside, leaving only its final result. What remains has no loops, which makes it a DAG.
+
+That matters for control. A DAG can be drawn, read and checked: every step has a name, every result has a known origin, and the effect of any change can be traced before it happens. A pile of scripts can't be summarised like that; a graph can. Seeing the analysis as a DAG is the first step to taking control of it back, whoever or whatever writes the code.

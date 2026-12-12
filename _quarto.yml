@@ -12,13 +12,14 @@ book:
   chapters:
     - index.qmd
     - 01-notebooks.qmd
-    - 02-dag.qmd
-    - 03-why-not.qmd
-    - 04-report.qmd
-    - 05-lowering-the-cost.qmd
-    - 06-ai-age.qmd
-    - 07-at-a-glance.qmd
-    - 08-conclusion.qmd
+    - 02-losing-control.qmd
+    - 03-dag.qmd
+    - 04-why-not.qmd
+    - 05-report.qmd
+    - 06-lowering-the-cost.qmd
+    - 07-taking-back-control.qmd
+    - 08-at-a-glance.qmd
+    - 09-conclusion.qmd
 
 format:
   html:

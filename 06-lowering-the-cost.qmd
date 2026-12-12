@@ -1,5 +1,7 @@
 # How AI, targetfy and targetsboard lower the cost of pipelines
 
+Control is only worth having if it's affordable. This chapter shows how the three tools make the pipeline cheap enough to use for every analysis, even a one-off, while keeping what made notebooks easy.
+
 ## The trade that used to be unfair
 
 Notebooks won because they shortened the feedback loop. Pipeline tools offered more: a real dependency graph, caching, reproducibility, and reruns that touch only what changed. But you paid for all of it up front:

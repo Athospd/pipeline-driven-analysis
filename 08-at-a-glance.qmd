@@ -1,5 +1,7 @@
 # At a glance
 
+The two tables below sum up the trade: what the notebook gave us, what it cost us in control, and how far the pipeline-driven approach goes in each case.
+
 Status in the last column: ✅ solved or done better, ➖ closes the gap partly, ⚠️ still lacking.
 
 ## The notebook's advantages

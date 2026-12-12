@@ -2,7 +2,7 @@
 
 Before AI, notebooks were useful because they kept the code close to its output and chained the whole data process, its lineage, in a roughly linear way.
 
-That way of working brought problems of its own:
+That way of working also took something from us, quietly: control. Not all at once, and not because anyone was careless, but because the notebook hides exactly what you need to stay in charge of an analysis: what depends on what, what state the results came from, and which version is the real one. These are the problems it brought:
 
 **Organization**
 
@@ -80,4 +80,6 @@ The problems listed above don't come from somewhere else. They are the other sid
 
 - **Outputs saved in the file become a leak.** Because a notebook keeps its outputs, whatever you looked at while exploring stays in the file: a token pasted into a cell "just to test the connection", a printed connection string, the first rows of a table full of names, emails or health records. Exploring means looking at raw data, and the notebook quietly records all of it. Then the file gets committed, emailed or published as a report, and the sensitive data goes with it, often unnoticed, because nobody rereads every output before sharing.
 
-So the cure can't be to drop the advantages. It has to keep the short distance between the person, the code and the result, while making the state and the dependencies explicit instead of hidden.
+So the cure can't be to drop the advantages. It has to keep the short distance between the person, the code and the result, while making the state and the dependencies explicit instead of hidden. In other words, it has to give the analyst back control without taking away the immediacy.
+
+All of this happened at human scale, with one person writing every line. The next chapter looks at what happens when the person is no longer the one writing.
