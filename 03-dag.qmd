@@ -130,7 +130,7 @@ If you're part of the R community, you know the picture below: the data science 
 </svg>
 ```
 
-Top: the data science cycle, redrawn in this book's style from @wickham2023r4ds. Bottom: the pipeline that cycle leaves behind. The cycle describes how the analyst's understanding grows; the DAG records what that understanding produced.
+Top: the data science cycle from @wickham2023r4ds. Bottom: the pipeline that cycle leaves behind. The cycle describes how the analyst's understanding grows; the DAG records what that understanding produced.
 :::
 
 That cycle is still right, and nothing in this book asks you to give it up. The loop in its middle is not one of the loops we factored out above. It doesn't describe the code; it describes **you**: how understanding grows, one question at a time. You look at a plot, it suggests a transformation; the model's residuals send you back to the plot. That loop lives in your head, and it should.
