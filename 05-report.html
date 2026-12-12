@@ -83,7 +83,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-ba76710c152a9e70589c0ebadcc5f94a.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-0848b6bb5003e2a0e7067ae3e5bad4d5.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-6abd9fc66c20921efab2d39fd26d3c0d.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -267,6 +267,16 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <li><strong>Code is a choice, not a leftover.</strong> Fold it, move it out of the document, or show it on purpose where it is the subject.</li>
 <li><strong>The report is just another node.</strong> With <code>tar_quarto()</code>, it reads finished results with <code>tar_read()</code>, holds no computation of its own, and rerenders only when something it uses changes.</li>
 </ul>
+</section>
+<section id="a-report-anywhere-one-prompt-away" class="level2" data-number="5.2">
+<h2 data-number="5.2" class="anchored" data-anchor-id="a-report-anywhere-one-prompt-away"><span class="header-section-number">5.2</span> A report anywhere, one prompt away</h2>
+<p>In a notebook, the report and the analysis are the same file, so there is only ever one report, and it sits at the end. In a pipeline, a report is a node like any other, so it can be plugged in at any point of the graph, wherever someone needs to read the results so far:</p>
+<ul>
+<li><strong>A data-quality report right after cleaning</strong>, to check with the data owner that the inputs make sense before any modelling starts.</li>
+<li><strong>A model-comparison report after the training fork</strong>, for the team to choose between the logistic regression, the random forest and XGBoost.</li>
+<li><strong>A one-page summary for the client at the end</strong>, with no code at all.</li>
+<li><strong>A methods appendix for a reviewer</strong>, showing the code of exactly the steps they need to audit.</li>
+</ul>
 <div id="fig-report-nodes" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-report-nodes-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -311,16 +321,6 @@ Figure&nbsp;5.1: Reports are nodes like any other. Each one reads only what it n
 </figcaption>
 </figure>
 </div>
-</section>
-<section id="a-report-anywhere-one-prompt-away" class="level2" data-number="5.2">
-<h2 data-number="5.2" class="anchored" data-anchor-id="a-report-anywhere-one-prompt-away"><span class="header-section-number">5.2</span> A report anywhere, one prompt away</h2>
-<p>In a notebook, the report and the analysis are the same file, so there is only ever one report, and it sits at the end. In a pipeline, a report is a node like any other, so it can be plugged in at any point of the graph, wherever someone needs to read the results so far:</p>
-<ul>
-<li><strong>A data-quality report right after cleaning</strong>, to check with the data owner that the inputs make sense before any modelling starts.</li>
-<li><strong>A model-comparison report after the training fork</strong>, for the team to choose between the logistic regression, the random forest and XGBoost.</li>
-<li><strong>A one-page summary for the client at the end</strong>, with no code at all.</li>
-<li><strong>A methods appendix for a reviewer</strong>, showing the code of exactly the steps they need to audit.</li>
-</ul>
 <p>Each report reads only the targets it needs, so it rerenders only when they change. A change to the final model doesn’t rebuild the data-quality report, and a fix to the cleaning step updates everything downstream, reports included.</p>
 <p>Adding one is a single request to the agent:</p>
 <blockquote class="blockquote">
