@@ -111,7 +111,7 @@ Nobody wakes up thinking their code is a DAG, and [targetfy](https://github.com/
 </svg>
 ```
 
-What targetfy does, at its smallest. Each assignment in the script becomes a step, and each variable a step reads becomes an edge. Both versions are run, and their results compared, before the pipeline replaces the script.
+What targetfy does, at its smallest. Each assignment in the script becomes a step, and each variable a step reads becomes an edge.
 :::
 
 ## targetsboard puts the code back next to the output
