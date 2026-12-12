@@ -1,4 +1,4 @@
-# How AI, targetfy and targetsboard lower the cost of pipelines
+# In practice: how AI, targetfy and targetsboard lower the cost of pipelines
 
 Control is only worth having if it's affordable. This chapter shows how the three tools make the pipeline cheap enough to use for every analysis, even a one-off, while keeping what made notebooks easy.
 
