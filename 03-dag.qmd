@@ -20,6 +20,61 @@ Every piece of data analysis code is actually a DAG. The loops we see in practic
 
     None of these attempts matters once the step works. Only the final version belongs in the analysis; the path to it doesn't.
 
+::: {#fig-loop-to-dag}
+
+```{=html}
+<svg class="tb-diagram" viewBox="0 0 780 300" role="img" aria-label="On the left, a notebook analysis where the model step loops back on itself to try another model, and the preparation step has a dashed loop of trial and error. On the right, the same analysis as a DAG: data, then prep, then three model branches side by side, joined by a compare step; the trial and error sits outside the graph.">
+  <defs>
+    <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="head" d="M0,0 L10,5 L0,10 z"/></marker>
+    <marker id="ah-loop" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="head-loop" d="M0,0 L10,5 L0,10 z"/></marker>
+    <marker id="ah-primary" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path class="head-primary" d="M0,0 L10,5 L0,10 z"/></marker>
+    <marker id="ah-explore" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path class="head-explore" d="M0,0 L10,5 L0,10 z"/></marker>
+  </defs>
+
+  <!-- Left: the loop -->
+  <text class="title" x="180" y="22">In a notebook: loops</text>
+  <g class="node"><rect x="10" y="130" width="72" height="34" rx="6"/><text x="46" y="147">data</text></g>
+  <g class="node"><rect x="102" y="130" width="72" height="34" rx="6"/><text x="138" y="147">prep</text></g>
+  <g class="node"><rect x="194" y="130" width="72" height="34" rx="6"/><text x="230" y="147">model</text></g>
+  <g class="node"><rect x="286" y="130" width="72" height="34" rx="6"/><text x="322" y="147">evaluate</text></g>
+  <path class="edge" d="M82,147 H100" marker-end="url(#ah)"/>
+  <path class="edge" d="M174,147 H192" marker-end="url(#ah)"/>
+  <path class="edge" d="M266,147 H284" marker-end="url(#ah)"/>
+  <path class="loop" d="M322,128 C322,70 230,70 230,126" marker-end="url(#ah-loop)"/>
+  <text class="note" x="276" y="62">1. try another model, rerun</text>
+  <path class="explore" d="M118,166 C100,215 176,215 158,168" marker-end="url(#ah-explore)"/>
+  <text class="note" x="138" y="228">2. fix, retry, fix again…</text>
+
+  <!-- Middle: untangle -->
+  <path class="untangle" d="M372,147 H420" marker-end="url(#ah-primary)"/>
+  <text class="note" x="396" y="132">untangle</text>
+
+  <!-- Right: the DAG -->
+  <text class="title" x="600" y="22">As a pipeline: a DAG</text>
+  <g class="node"><rect x="434" y="130" width="62" height="34" rx="6"/><text x="465" y="147">data</text></g>
+  <g class="node"><rect x="516" y="130" width="62" height="34" rx="6"/><text x="547" y="147">prep</text></g>
+  <g class="node fork"><rect x="602" y="66" width="86" height="34" rx="6"/><text x="645" y="83">model_lr</text></g>
+  <g class="node fork"><rect x="602" y="130" width="86" height="34" rx="6"/><text x="645" y="147">model_rf</text></g>
+  <g class="node fork"><rect x="602" y="194" width="86" height="34" rx="6"/><text x="645" y="211">model_xgb</text></g>
+  <g class="node"><rect x="708" y="130" width="66" height="34" rx="6"/><text x="741" y="147">compare</text></g>
+  <path class="edge" d="M496,147 H514" marker-end="url(#ah)"/>
+  <path class="edge" d="M578,147 C590,147 590,83 600,83" marker-end="url(#ah)"/>
+  <path class="edge" d="M578,147 H600" marker-end="url(#ah)"/>
+  <path class="edge" d="M578,147 C590,147 590,211 600,211" marker-end="url(#ah)"/>
+  <path class="edge" d="M688,83 C698,83 698,147 706,147" marker-end="url(#ah)"/>
+  <path class="edge" d="M688,147 H706" marker-end="url(#ah)"/>
+  <path class="edge" d="M688,211 C698,211 698,147 706,147" marker-end="url(#ah)"/>
+  <text class="note" x="645" y="50">1. the loop becomes a fork</text>
+  <g class="node ghost"><rect x="470" y="232" width="112" height="30" rx="15"/><text x="526" y="247">console / chat</text></g>
+  <path class="explore" d="M540,230 L546,168" marker-end="url(#ah-explore)"/>
+  <text class="note" x="526" y="278">2. trial and error stays outside;</text>
+  <text class="note" x="526" y="290">only the result lands in prep</text>
+</svg>
+```
+
+The same analysis twice. A comparison loop (1) is unrolled into a fork: every model is kept, side by side. Trial and error (2) moves out of the graph: only its final result lands in it.
+:::
+
 Whatever the nature of the loop, it can always be factored out of the analysis workflow: a comparison loop is unrolled into forks, and an exploration loop moves outside, leaving only its final result. What remains has no loops, which makes it a DAG.
 
 That matters for control. A DAG can be drawn, read and checked: every step has a name, every result has a known origin, and the effect of any change can be traced before it happens. A pile of scripts can't be summarised like that; a graph can. Seeing the analysis as a DAG is the first step to taking control of it back, whoever or whatever writes the code.
