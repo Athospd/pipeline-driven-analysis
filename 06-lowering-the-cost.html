@@ -83,7 +83,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-ba76710c152a9e70589c0ebadcc5f94a.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-5fb762c135f1c73fc2453a95d2aab632.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-8918bf83469c6d9f72de543cfaeb56d2.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -273,8 +273,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <ul>
 <li><strong>Learning curve.</strong> You had to learn the framework’s concepts before you got any value back. In R with {targets}, for instance: <code>tar_target()</code>, patterns, <code>tar_map()</code>, storage formats, cues and the rules of the store.</li>
 <li><strong>Restructuring.</strong> You had to turn a script into pure functions with explicit inputs and outputs, by hand, often in code that was already working.</li>
-<li><strong>Maintenance.</strong> Every rename, new step or changed dependency meant editing <code>_targets.R</code> and keeping it in sync with <code>R/</code>.</li>
-<li><strong>Distant feedback.</strong> The output lived in a store, not under the code. You ran <code>tar_make()</code>, then <code>tar_load()</code>, then inspected. When something failed, you had to rebuild the failing state yourself.</li>
+<li><strong>Maintenance.</strong> Every rename, new step or changed dependency meant editing the pipeline definition and keeping it in sync with the code. In R with {targets}, that’s <code>_targets.R</code> and the functions in <code>R/</code>.</li>
+<li><strong>Distant feedback.</strong> The output lived in a store, not under the code. You ran the pipeline, loaded the result, then inspected it (<code>tar_make()</code>, then <code>tar_load()</code>, in {targets}). When something failed, you had to rebuild the failing state yourself.</li>
 </ul>
 <p>So the comparison was never “DAG vs.&nbsp;notebook”. It was “a DAG plus all that friction” against “a notebook with no friction”, and the notebook kept winning by default.</p>
 </section>
