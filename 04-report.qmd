@@ -27,7 +27,7 @@ Each report reads only the targets it needs, so it rerenders only when they chan
 
 Adding one is a single request to the agent:
 
-> Add a data-quality report after `sales`: row counts per region and month, missing values, and the refunds share.
+> Add a data-quality report after `sales`: row counts per region and month, missing values, and the range of amounts per region.
 
 The agent writes a short `quality.qmd` that reads `sales` with `tar_read()`, and adds one line to the pipeline:
 

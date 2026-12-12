@@ -1,0 +1,37 @@
+---
+title: "Sales data quality"
+format:
+  html:
+    embed-resources: true
+execute:
+  echo: false
+---
+
+```{r}
+library(targets)
+sales <- tar_read(sales)
+```
+
+The sales table has `r nrow(sales)` rows from `r format(min(sales$date))` to `r format(max(sales$date))`.
+
+## Rows per region and month
+
+```{r}
+counts <- table(sales$region, format(sales$date, "%Y-%m"))
+knitr::kable(as.data.frame.matrix(counts))
+```
+
+## Missing values
+
+```{r}
+knitr::kable(data.frame(missing = colSums(is.na(sales))))
+```
+
+## Amounts
+
+```{r}
+knitr::kable(
+  aggregate(amount ~ region, sales, \(x) round(c(min = min(x), median = median(x), max = max(x)), 2)) |>
+    do.call(what = data.frame)
+)
+```

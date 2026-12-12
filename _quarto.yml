@@ -1,6 +1,9 @@
 project:
   type: book
   output-dir: _book
+  render:
+    - "*.qmd"
+    - "!demo/"
 
 book:
   title: "Pipeline-driven data analysis in the AI era"

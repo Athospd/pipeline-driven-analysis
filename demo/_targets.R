@@ -7,5 +7,6 @@ list(
   tar_target(sales_file, "data/sales.csv", format = "file"),
   tar_target(sales, read_sales(sales_file)),
   tar_target(change, quarter_change(sales)),
-  tar_target(change_plot, plot_change(change))
+  tar_target(change_plot, plot_change(change)),
+  tarchetypes::tar_quarto(quality_report, "quality.qmd")
 )
