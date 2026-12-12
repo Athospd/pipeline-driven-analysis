@@ -1,0 +1,83 @@
+# Notebooks: why we couldn't let them go
+
+Before AI, notebooks were useful because they kept the code close to its output and chained the whole data process, its lineage, in a roughly linear way.
+
+That way of working brought problems of its own:
+
+**Organization**
+
+- loose chunks of code;
+- missing or loose headers and markdown;
+- chains and forks of notebooks loose in a folder, with outdated versions mixed in among the working ones and nothing recording how they depend on each other.
+
+**Reproducibility**
+
+- circular references that make the work impossible to reproduce;
+- relationships and dependencies between assets that no person can keep track of;
+- the need to run everything from the start and rebuild it all from scratch, which wastes time and computation.
+
+**Engineering**
+
+- code that is hard to put under version control and hard to promote to production;
+- no room for standard engineering practices: documentation, unit tests, logging, profiling, debugging.
+
+**Security and sharing**
+
+- passwords, tokens and personal or sensitive data left in the file, ready to leak.
+
+The advantages were still real, though, and we couldn't give them up:
+
+- **Immediate feedback, right under the code.** You write a few lines, run them and see the result straight away (a table, a plot, an error), sitting under the code that produced it. Objects stay in memory between cells, so you can inspect, filter and try things without rerunning anything upstream. The gap between an idea and its evidence is a few seconds, and exploring feels like a conversation with the data.
+- **Readable order.** Cells run top to bottom, so the document can be read as a story: load, clean, explore, model, conclude. A newcomer can follow it without learning any framework.
+- **Almost no entry cost.** There are no project structure, configuration or functions to design first. You open a file and start, and that matters most at the beginning, when you don't yet know where the analysis is going.
+- **Code, prose and results in one place.** Notes, equations, decisions and outputs live together. Thinking is written down where it happens, and the same file can turn into a report.
+- **One file to share.** A rendered notebook travels as a single document that shows what was done and what came out, readable by people who will never run it.
+
+These advantages all share one root: **a short distance between the person, the code and the result.** Any approach that wants to replace notebooks has to keep that distance short, or people will go back to notebooks, whatever the approach's other merits.
+
+The problems listed above don't come from somewhere else. They are the other side of the same advantages:
+
+**Organization**
+
+- **No entry cost means no structure later.** Since nothing has to be designed first, nothing ever is. Chunks pile up, headers go missing, and the file that was quick to start becomes hard to change.
+- **When one notebook grows too big, the DAG leaks into the folder.** People split the work across notebooks, and the dependencies become informal: a numbering convention and intermediate files that one notebook writes and the next one reads.
+  ```
+  lab/
+    01-dataprep.ipynb
+    01-dataprep-v2.ipynb
+    01-dataprep-OLD.ipynb
+    2-feat.ipynb
+    2-feat-new-vars.ipynb
+    3-train-lr.ipynb
+    3-train-rf.ipynb
+    3-train-xgb.ipynb
+    3-train-xgb-final-FINAL.ipynb
+    4-report.ipynb
+    data_clean.csv
+    features_v3.parquet
+  ```
+
+  <!-- Image placeholder: the lab/ folder redrawn as a DAG. data_clean.csv and features_v3.parquet appear as nodes between notebooks: 01-dataprep → data_clean.csv → 2-feat → features_v3.parquet → 3-train-lr / 3-train-rf / 3-train-xgb (fork) → 4-report. The stale copies (01-dataprep-v2, 01-dataprep-OLD, 2-feat-new-vars, 3-train-xgb-final-FINAL) float beside the graph, greyed out, with dashed question-mark edges, because nothing says where they belong. -->
+
+  The folder is a DAG with chains (01 → 2 → 3) and forks (3-train-lr, -rf, -xgb), but nothing enforces or records it. Which dataprep feeds `2-feat`? Was `features_v3.parquet` written by `2-feat` or `2-feat-new-vars`, and before or after the last change to dataprep? Is `3-train-rf` still current or abandoned? The answers live only in the author's memory. Outdated versions sit next to working ones, and a newcomer, or the author six months later, can't tell them apart without running everything in some guessed order.
+
+**Reproducibility**
+
+- **Live state becomes hidden state.** Memory that persists between cells is what makes exploring fast, but it also means a result can depend on a cell that was run, edited, deleted or run out of order. This is where the circular references and results nobody can reproduce come from. The notebook shows the code; it doesn't show what is in memory.
+- **"Restart and run all", just to be safe.** Everyone knows the move: you change one cell, and since you can't tell what else it affects, you rerun the whole notebook from the start, waiting minutes or hours for steps that didn't change. The cause is the readable order itself. The top-to-bottom layout suggests the analysis is a line, but the real dependencies form a graph: one cell reads from three earlier ones and skips the rest. The page doesn't record any of this, so nobody can tell what depends on what, and rerunning everything becomes the only safe option.
+
+**Engineering**
+
+- **"The Monolith": One file for everything.** Code, prose and outputs (often with images and metadata embedded) share one file, so a diff mixes logic changes with re-rendered results and execution counters, and code review becomes noise. Merge conflicts are painful. Going to production means pulling the logic out of the cells and rewriting it as scripts or functions that can be scheduled, tested and run without a person: the notebook is never what gets deployed, only the starting point for a rewrite.
+- **Cells aren't units, so engineering practices don't fit.** Data engineering relies on practices built around functions with clear inputs and outputs, and a cell is not one: it reads and writes the shared global state.
+  - *Documentation* is free-form markdown, not documentation attached to a function's arguments and return value.
+  - *Unit tests* have nothing to call: you can't test a cell in isolation, so logic gets copied into a test file or isn't tested at all.
+  - *Logging* is whatever was printed last time, overwritten on the next run, with no record of what ran, when, and with which warnings.
+  - *Profiling* stops at "this cell felt slow": there's no per-step record of time or memory across runs.
+  - *Debugging* means rerunning cells by hand until the memory looks like it did at the failure, hoping the state is the same.
+
+**Security and sharing**
+
+- **Outputs saved in the file become a leak.** Because a notebook keeps its outputs, whatever you looked at while exploring stays in the file: a token pasted into a cell "just to test the connection", a printed connection string, the first rows of a table full of names, emails or health records. Exploring means looking at raw data, and the notebook quietly records all of it. Then the file gets committed, emailed or published as a report, and the sensitive data goes with it, often unnoticed, because nobody rereads every output before sharing.
+
+So the cure can't be to drop the advantages. It has to keep the short distance between the person, the code and the result, while making the state and the dependencies explicit instead of hidden.

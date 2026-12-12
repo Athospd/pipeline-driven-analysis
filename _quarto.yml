@@ -1,0 +1,23 @@
+project:
+  type: book
+  output-dir: _book
+
+book:
+  title: "Pipeline-driven data analysis in the AI era"
+  subtitle: "with applications in R"
+  date: 2026-12-12
+  chapters:
+    - index.qmd
+    - 01-notebooks.qmd
+    - 02-dag.qmd
+    - 03-why-not.qmd
+    - 04-report.qmd
+    - 05-lowering-the-cost.qmd
+    - 06-ai-age.qmd
+    - 07-at-a-glance.qmd
+    - 08-conclusion.qmd
+
+format:
+  html:
+    theme: cosmo
+    date-modified: today

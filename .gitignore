@@ -1,0 +1,5 @@
+/.quarto/
+/_book/
+/_archive/
+/demo/_targets/
+*.stackdump

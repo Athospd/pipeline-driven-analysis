@@ -1,0 +1,3 @@
+# In one sentence
+
+AI removes the cost of writing and maintaining the pipeline, targetfy removes the cost of starting one, and targetsboard removes the distance between code and output. What remains is the DAG's rigour with the notebook's immediacy, and the notebook goes back to being the report.

@@ -1,0 +1,5 @@
+# Notebooks belong to the report
+
+Notebooks are remarkably good for final reports. But storytelling is partly an illusion: during development we usually don't want storytelling or flowing prose. In a report, code serves one of two purposes. Either we want to show the code and discuss or evaluate it, or we want it out of the way so we can focus on the outputs and the text. We rarely want both, and the code ends up in the way: readers scroll and skip a good part of the report to find the part that matters.
+
+The DAG approach solves this. Keep the notebook for the report, and let the code be folded or moved out of the document.

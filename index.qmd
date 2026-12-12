@@ -1,0 +1,11 @@
+# Preface {.unnumbered}
+
+::: {.callout-note appearance="simple"}
+## A note from the author
+
+About 95% of this book was written by a human (me), and all of it was carefully reviewed. I let AI handle the formatings, the diagrams, the tables, the images, and the other tedious, fiddly parts. The script, the ideas, the opinions, and the reasoning are my own.
+:::
+
+<!-- GIF placeholder: a pipeline-driven analysis performed with AI, targetfy and targetsboard -->
+
+If this illustration has made you want to adopt it as your main data analysis workflow from now on, you can skip this book. If you still can't see yourself letting go of your good old notebook companion, this read is for you.  

@@ -1,0 +1,128 @@
+# How AI, targetfy and targetsboard lower the cost of pipelines
+
+## The trade that used to be unfair
+
+Notebooks won because they shortened the feedback loop. Pipeline tools offered more: a real dependency graph, caching, reproducibility, and reruns that touch only what changed. But you paid for all of it up front:
+
+- **Learning curve.** You had to learn `tar_target()`, patterns, `tar_map()`, storage formats, cues and the rules of the store before you got any value back.
+- **Restructuring.** You had to turn a script into pure functions with explicit inputs and outputs, by hand, often in code that was already working.
+- **Maintenance.** Every rename, new step or changed dependency meant editing `_targets.R` and keeping it in sync with `R/`.
+- **Distant feedback.** The output lived in a store, not under the code. You ran `tar_make()`, then `tar_load()`, then inspected. When something failed, you had to rebuild the failing state yourself.
+
+So the comparison was never "DAG vs. notebook". It was "a DAG plus all that friction" against "a notebook with no friction", and the notebook kept winning by default.
+
+## 1. AI takes on the framework's cognitive load
+
+The analyst no longer needs to master the framework. They need to understand the idea: their analysis is a DAG of steps. An agent with good knowledge of targets writes the `tar_target()` calls, chooses dynamic or static branching, picks storage formats, factors steps into functions, and keeps `_targets.R` in sync when the analysis grows. The analyst states the intent ("fit these three models on each region and compare them"). The agent produces the graph.
+
+Maintenance, the cost that never went away before, mostly goes away now. Renaming a step, splitting one, adding a branch or wiring a new dependency becomes a one-sentence request rather than a refactor.
+
+This also settles the one-shot case. Overengineering means paying more for structure than it returns. When the structure costs almost nothing to produce, that argument goes away: a pipeline for a quick investigation takes about as long to get as a notebook. And even a one-off analysis gets something back from it:
+
+- **Investigations are rarely one-shot.** "Just this once" turns into "can you rerun it with last month's data?" or "what if we exclude this group?". With a pipeline, that's a small edit and a partial rerun, not a hunt through an old notebook.
+- **The exploration itself is iterative.** Even within a single afternoon, caching means each change reruns only what it touches, so the pipeline pays off before the question is even answered.
+- **The answer can be checked.** A one-off conclusion still informs a decision. The graph shows exactly how it was reached, so someone else can trust it, challenge it or reproduce it.
+- **Nothing to clean up afterwards.** If the work does turn out to matter, it's already in a shape that can be shared, versioned and deployed. Nobody has to rewrite it later.
+
+### A quick example
+
+A manager asks: *"Which region had the biggest drop in sales last quarter?"* That's a one-off question, the kind you used to answer in a scratch notebook. Instead, the analyst asks the agent:
+
+> Read `data/sales.csv`, compare each region's sales last quarter with the quarter before, and plot the change.
+
+The agent writes two small files:
+
+```r
+# _targets.R
+library(targets)
+tar_source()
+tar_option_set(packages = c("readr", "dplyr", "ggplot2"))
+
+list(
+  tar_target(sales_file, "data/sales.csv", format = "file"),
+  tar_target(sales, read_sales(sales_file)),
+  tar_target(change, quarter_change(sales)),
+  tar_target(change_plot, plot_change(change))
+)
+```
+
+```r
+# R/functions.R
+read_sales <- function(path) {
+  readr::read_csv(path) |>
+    dplyr::mutate(quarter = lubridate::floor_date(date, "quarter"))
+}
+
+quarter_change <- function(sales) {
+  last_two <- sort(unique(sales$quarter), decreasing = TRUE)[1:2]
+  sales |>
+    dplyr::filter(quarter %in% last_two) |>
+    dplyr::summarise(total = sum(amount), .by = c(region, quarter)) |>
+    dplyr::summarise(
+      change = total[quarter == last_two[1]] / total[quarter == last_two[2]] - 1,
+      .by = region
+    )
+}
+
+plot_change <- function(change) {
+  ggplot2::ggplot(change, ggplot2::aes(reorder(region, change), change)) +
+    ggplot2::geom_col() +
+    ggplot2::coord_flip() +
+    ggplot2::labs(x = NULL, y = "Change vs previous quarter")
+}
+```
+
+It runs `tar_make()`, and the board shows four green nodes. Clicking `change_plot` shows the answer: East, down 50%. Writing the prompt took about as long as writing the first notebook cell.
+
+Then the follow-up comes, as it always does: *"Can you leave out refunds?"* The analyst says so in one sentence. The agent adds a filter to `read_sales()`, the board marks `sales`, `change` and `change_plot` as outdated, and `tar_make()` reruns just those. The answer changes: without refunds, East is actually up 8%, and the biggest drop is South's, down 18%. East's "drop" was a wave of refunds, not lost sales. That twist is the whole point: the follow-up wasn't a detail, it reversed the conclusion, and it cost one sentence and a partial rerun. The question was answered twice, and both answers are reproducible and ready to share. The notebook would have needed scrolling back, editing a cell and remembering which cells to rerun.
+
+## 2. targetfy is the way in: start where people already are
+
+The cultural barrier is real: nobody wakes up thinking their code is a DAG. targetfy doesn't ask them to. They keep exploring the way they always have, in a script or a notebook (`.R`, `.qmd`, `.Rmd`, `.ipynb`), and convert it once it holds something worth keeping. targetfy turns it into an equivalent `_targets.R` plus functions. It **checks the result by running both versions and comparing their outputs**, so the switch costs nothing in trust. Then it offers improvements: branching, storage formats, parallel workers, rendering the report.
+
+This also teaches without lecturing. The analyst sees their own work redrawn as a graph, and the DAG perspective becomes something they discover rather than something they have to be convinced of.
+
+## 3. targetsboard puts the code back next to the output
+
+This is the notebook advantage pipelines lacked, and targetsboard restores it at the level of the graph:
+
+- **The DAG is live.** Statuses update while the pipeline runs, so you watch your analysis build itself, step by step, the way you watched a notebook run cell by cell.
+- **Click a node and see its value**, its settings and the code of its function. That gives you code close to the output, organised by dependency instead of by scroll position.
+- **"Why is this outdated?" and "What will rerun?" get direct answers.** The relationships between assets that are impossible for a person to track become visible.
+- **A failed target can be reproduced** (`tar_board_code()`), so debugging no longer means rebuilding state by hand.
+- **The agent reads the same board** (`tar_board_state()`). You and the AI share one view of the pipeline, so "why did this fail?" becomes a conversation about the same object.
+
+## 4. A pipeline is already production code
+
+Because a targets project is functions plus a graph, it fits the engineering practices notebooks shut out, and an AI agent can do the chores that used to make them a burden:
+
+**Organisation**
+
+- **One graph instead of a folder of notebooks.** The chains and forks that were numbering conventions become explicit edges in `_targets.R`. `train_lr`, `train_rf` and `train_xgb` are branches of the same graph, the intermediate files are targets that targets tracks itself, and targetsboard shows which ones are outdated. No `-v2`, `-OLD` or `-FINAL`: there is one current version, and git keeps the history.
+
+**Reproducibility**
+
+- **No hidden state.** Each target runs from its declared inputs only, never from whatever happens to be in memory, and targets tracks the code and data each one depends on. Results are reproducible by construction, and when something changes, only the outdated targets rerun instead of everything from the start.
+
+**Engineering**
+
+- **Version control.** `_targets.R` and `R/` are plain text. Diffs show logic only, since results live in the store (which is kept out of git), so code review reads like review of any other code.
+- **Deployment without a rewrite.** `tar_make()` runs without a person present, in CI (`tar_github_actions()` sets up a GitHub Actions workflow) or on a schedule, and reruns only what changed. What you developed is what you deploy.
+- **Documentation.** Each step is a function, so it can carry roxygen documentation of its arguments and return value, and the graph documents how the steps connect.
+- **Unit tests.** Functions can be called on their own, so `testthat` tests them like package code. Asking the AI for tests is now a one-sentence request.
+- **Logging.** targets records every target's run in its metadata: when it ran, how long it took, its warnings and its error. That record persists between runs instead of scrolling away.
+- **Profiling.** The same metadata gives time and storage size per target, so the slow or heavy steps show up without guessing, and targetsboard shows them on the graph.
+- **Debugging.** A failed target can be re-entered with its exact inputs (`tar_workspace()`, or `tar_board_code()` from the board), instead of rebuilding memory by hand.
+
+**Security and sharing**
+
+- **Less room for leaks.** Exploration happens in the console, so what you look at isn't saved into a shared file. Results live in the store, which stays out of git, and secrets come from environment variables (`.Renviron`) instead of being written into code. The report contains only the results it reads on purpose with `tar_read()`. This doesn't make leaks impossible, but sharing the code no longer means sharing the data.
+
+## The two loops, resolved
+
+- **Loop type 1 (meaningful comparison) becomes a fork in the graph.** Different models, parameters or subsets become branches (`pattern = map(...)`, `tar_map()`). The comparison is part of the analysis: it is cached, visible as sibling nodes on the board, and reproducible. You stop overwriting cells and start keeping the alternatives side by side.
+- **Loop type 2 (finding your way) moves outside, where it belongs.** It lives in the console, a scratch file or the conversation with the AI. The pipeline only receives the result. Caching is what makes this cheap: when you tweak one step, only that step and what depends on it rerun. You no longer pay the notebook's "run everything from the top" cost for exploring. Trial and error stops costing compute and stops leaving residue in the record.
+
+## The report, freed from the code
+
+Once the logic lives in the DAG, the notebook can go back to what it does best: being the **final report**. With `tar_quarto()`, the document becomes one more node in the graph. It reads finished results with `tar_read()`, holds no computation of its own, and rerenders only when something it uses changes. Code is either factored out entirely (a report for readers focused on results and text) or included on purpose where it is the subject (a discussion of the method). Nobody has to scroll past setup chunks to find the paragraph that matters.

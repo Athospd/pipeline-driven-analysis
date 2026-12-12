@@ -1,0 +1,29 @@
+# Pipelines in the age of AI
+
+There's an obvious objection to everything so far. If AI can write the pipeline, why not let it do the whole analysis? An agent can read the data, write the code, run it and hand over the report, and the analyst never needs to look at a script. On this view, pipelines solve a problem that's about to disappear.
+
+The objection gets one thing right: AI has made code cheap. An agent can produce ten notebooks, scripts and reports in an hour. But cheap code doesn't make the analysis cheap. It moves the cost. Writing was never the scarce resource; understanding is. The question is no longer "who will write this?" but "what is there, what does it do, and why should I believe it?" The more code AI generates, the harder that question gets, so the flood argues for more structure on top of the code, not less. The DAG is to AI-generated analysis what version control is to AI-generated software: the thing that keeps a growing pile of work legible.
+
+## The other extreme
+
+The objection, taken all the way, leads to the opposite of the notebook. The notebook is one extreme: everything done by hand, with no structure. The other extreme is the analysis handed entirely to AI. Agents write the code, choose the scope, run everything, and even review their own work adversarially, with no human watching.
+
+This extreme has problems of its own, and they mirror the notebook's. With no control panel, the codebase and the scope grow without bound: each agent run adds scripts, side analyses, extra models and new reports, and nothing forces anyone to stop and ask whether the question is still the one the client asked. Assumptions drift silently between runs, a filter here, a join key there, and no one notices, because no one is looking at a stable structure. The adversarial review doesn't close the gap. A reviewer agent catches some errors, but it shares the author agent's blind spots, its training and often its framing of the problem. A review with no outside point of reference proves consistency, not correctness.
+
+In the end, nobody can say what the product is. Ask "what exactly did we deliver, and why should I believe it?" and the answer is a pile of generated artefacts. The author can't defend it and the client can't audit it.
+
+## The pipeline as the checkpoint
+
+The pipeline sits between the two extremes. AI does the work, but inside a structure a person can read and control. That's what makes it more than a technical convenience: it's the grounded checkpoint for everyone involved in the analysis.
+
+It starts with size. Nobody will read 2,000 lines of generated code, but anyone can read a graph of fifteen named steps. The graph is how a person keeps a mental model of work they didn't type. And it isn't a summary you have to take on faith, because it lets you drill down. Start with the whole graph, with families of branches folded into one box, to see the shape of the analysis. Unfold the part that looks suspicious. Click a node to see its value, its settings and the code of its function. Open the code only for the step you doubt. A notebook or a script has one level of detail: all of it, top to bottom. A DAG has as many as you need, so reviewing AI-generated work becomes a top-down search instead of a full read. This is what "human in the loop" can realistically mean when the AI writes faster than anyone can read: not reviewing every line, but supervising at the level of the graph and zooming in where something looks off.
+
+The graph also gives control over time: what *was* done (what ran, when, with which code and data, recorded in the metadata and in git), what *is* true now (what's up to date and what's outdated, shown on the board), and what *can be* redone (what a change will rerun, before you run it). A pile of AI-generated notebooks gives you none of these.
+
+It changes how you work with the agent, too. The analyst and the AI point at the same named nodes: "rerun `change` without refunds", "why is `model_rf` outdated?". Instructions get precise instead of vague. The structure also acts as a guardrail: an agent's change can only affect the targets downstream of it, and caching means a wrong turn doesn't throw away hours of correct work. Mistakes stay local and visible.
+
+Most of all, the pipeline keeps a person accountable in a way they can actually honour. AI can do the work, but a person still signs the conclusion, and you can't take responsibility for what you can't inspect. A conclusion in a report should be traceable: this number came from this model, trained on these features, built from this data. The DAG is that trace, ready to show to a manager, a reviewer or an auditor. "The AI did it" isn't an explanation.
+
+So the pipeline serves both sides of a data product. For the author, it's a stable map of what exists, what changed and what's outdated, with natural places to stop the agent, check a step and approve it before going on. Scope growth becomes visible: a new branch in the graph is a decision, not an accident. For the client, it's a deliverable that explains itself: the named steps show how each conclusion was reached, and any of them can be rerun, checked or challenged. For both, it's a contract: the shared reference point of what was agreed, reviewed and delivered, which doesn't move unless someone moves it on purpose.
+
+AI removed the cost of building pipelines just when we started needing them most. Between the notebook nobody can follow and the agent nobody supervises, the pipeline is the part both the author and the client can stand on.
