@@ -48,7 +48,7 @@ ul.task-list li input[type="checkbox"] {
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-ba76710c152a9e70589c0ebadcc5f94a.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-ec2e4cff152ba00cc60021b4f60683a4.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-54e38d2e0f610b3390ed99cf4ef1ac37.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -224,7 +224,7 @@ ul.task-list li input[type="checkbox"] {
 
 
 <p>The two tables below sum up the trade: what the notebook gave us, what it cost us in control, and how far the pipeline-driven approach goes in each case.</p>
-<p>Status in the last column: <span class="st st-yes" role="img" aria-label="solved">✓</span> solved or done better, <span class="st st-part" role="img" aria-label="partly">–</span> closes the gap partly, <span class="st st-no" role="img" aria-label="still lacking">!</span> still lacking.</p>
+<p>Status in the last column: <span class="status-mark st-yes" role="img" aria-label="solved">✓</span> solved or done better, <span class="status-mark st-part" role="img" aria-label="partly">–</span> closes the gap partly, <span class="status-mark st-no" role="img" aria-label="still lacking">!</span> still lacking.</p>
 <section id="the-notebooks-advantages" class="level2" data-number="8.1">
 <h2 data-number="8.1" class="anchored" data-anchor-id="the-notebooks-advantages"><span class="header-section-number">8.1</span> The notebook’s advantages</h2>
 <div class="glance">
@@ -245,27 +245,27 @@ ul.task-list li input[type="checkbox"] {
 <tr class="odd">
 <td>Immediate feedback</td>
 <td>Run a cell, see the result below it. Objects stay in memory.</td>
-<td><span class="st st-part" role="img" aria-label="partly">–</span> targetsboard shows each target’s value and code in one click, with live statuses. Exploring still happens in the console, and caching keeps reruns short.</td>
+<td><span class="status-mark st-part" role="img" aria-label="partly">–</span> targetsboard shows each target’s value and code in one click, with live statuses. Exploring still happens in the console, and caching keeps reruns short.</td>
 </tr>
 <tr class="even">
 <td>Readable order</td>
 <td>Cells run top to bottom, like a story.</td>
-<td><span class="st st-yes" role="img" aria-label="solved">✓</span> The graph shows the real order, at any level of detail. The story moves to the report.</td>
+<td><span class="status-mark st-yes" role="img" aria-label="solved">✓</span> The graph shows the real order, at any level of detail. The story moves to the report.</td>
 </tr>
 <tr class="odd">
 <td>Almost no entry cost</td>
 <td>Open a file and start.</td>
-<td><span class="st st-part" role="img" aria-label="partly">–</span> The AI writes the structure, and targetfy converts existing notebooks. You still need a project folder and the habit of thinking in steps.</td>
+<td><span class="status-mark st-part" role="img" aria-label="partly">–</span> The AI writes the structure, and targetfy converts existing notebooks. You still need a project folder and the habit of thinking in steps.</td>
 </tr>
 <tr class="even">
 <td>Code, text and results together</td>
 <td>Notes, decisions and outputs share one file.</td>
-<td><span class="st st-no" role="img" aria-label="still lacking">!</span> The report keeps text and results together. During development, notes and decisions live apart from the code.</td>
+<td><span class="status-mark st-no" role="img" aria-label="still lacking">!</span> The report keeps text and results together. During development, notes and decisions live apart from the code.</td>
 </tr>
 <tr class="odd">
 <td>One file to share</td>
 <td>A rendered notebook is one document.</td>
-<td><span class="st st-yes" role="img" aria-label="solved">✓</span> So is the report. The board shares as one HTML page, and the pipeline is plain text in git.</td>
+<td><span class="status-mark st-yes" role="img" aria-label="solved">✓</span> So is the report. The board shares as one HTML page, and the pipeline is plain text in git.</td>
 </tr>
 </tbody>
 </table>
@@ -291,42 +291,42 @@ ul.task-list li input[type="checkbox"] {
 <tr class="odd">
 <td><strong>Organization:</strong> loose chunks</td>
 <td>Nothing has to be designed, so nothing is.</td>
-<td><span class="st st-yes" role="img" aria-label="solved">✓</span> Each step is a named function and target. The graph is the outline.</td>
+<td><span class="status-mark st-yes" role="img" aria-label="solved">✓</span> Each step is a named function and target. The graph is the outline.</td>
 </tr>
 <tr class="even">
 <td><strong>Organization:</strong> a folder of numbered notebooks</td>
 <td>Dependencies become a naming convention plus intermediate files.</td>
-<td><span class="st st-yes" role="img" aria-label="solved">✓</span> One pipeline records every chain and fork, and git replaces <code>-v2</code> copies.</td>
+<td><span class="status-mark st-yes" role="img" aria-label="solved">✓</span> One pipeline records every chain and fork, and git replaces <code>-v2</code> copies.</td>
 </tr>
 <tr class="odd">
 <td><strong>Reproducibility:</strong> hidden state</td>
 <td>Results depend on cells run out of order, edited or deleted.</td>
-<td><span class="st st-yes" role="img" aria-label="solved">✓</span> Each target runs only from its declared inputs.</td>
+<td><span class="status-mark st-yes" role="img" aria-label="solved">✓</span> Each target runs only from its declared inputs.</td>
 </tr>
 <tr class="even">
 <td><strong>Reproducibility:</strong> untracked dependencies</td>
 <td>The real graph isn’t recorded.</td>
-<td><span class="st st-yes" role="img" aria-label="solved">✓</span> The framework builds it from the code, and the board explains what’s outdated.</td>
+<td><span class="status-mark st-yes" role="img" aria-label="solved">✓</span> The framework builds it from the code, and the board explains what’s outdated.</td>
 </tr>
 <tr class="odd">
 <td><strong>Reproducibility:</strong> “Restart and run all”</td>
 <td>Nobody knows what a change affects, so everything reruns.</td>
-<td><span class="st st-yes" role="img" aria-label="solved">✓</span> Only outdated targets rerun, and you can see which first.</td>
+<td><span class="status-mark st-yes" role="img" aria-label="solved">✓</span> Only outdated targets rerun, and you can see which first.</td>
 </tr>
 <tr class="even">
 <td><strong>Engineering:</strong> hard to version and deploy</td>
 <td>Code, outputs and metadata share one file. Production means a rewrite.</td>
-<td><span class="st st-yes" role="img" aria-label="solved">✓</span> Plain-text code that runs in CI or on a schedule. What you develop is what you deploy.</td>
+<td><span class="status-mark st-yes" role="img" aria-label="solved">✓</span> Plain-text code that runs in CI or on a schedule. What you develop is what you deploy.</td>
 </tr>
 <tr class="odd">
 <td><strong>Engineering:</strong> no docs, tests, logs or debugging</td>
 <td>A cell reads and writes global state.</td>
-<td><span class="st st-yes" role="img" aria-label="solved">✓</span> Functions take docs and tests, every step is logged, and failures are reproducible. <span class="st st-no" role="img" aria-label="still lacking">!</span> No memory profiling per target.</td>
+<td><span class="status-mark st-yes" role="img" aria-label="solved">✓</span> Functions take docs and tests, every step is logged, and failures are reproducible. <span class="status-mark st-no" role="img" aria-label="still lacking">!</span> No memory profiling per target.</td>
 </tr>
 <tr class="even">
 <td><strong>Security:</strong> secrets left in the file</td>
 <td>Outputs are saved, including whatever you printed.</td>
-<td><span class="st st-part" role="img" aria-label="partly">–</span> Results stay out of git and secrets come from the environment. Hard-coded tokens can still leak.</td>
+<td><span class="status-mark st-part" role="img" aria-label="partly">–</span> Results stay out of git and secrets come from the environment. Hard-coded tokens can still leak.</td>
 </tr>
 </tbody>
 </table>
