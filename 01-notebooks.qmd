@@ -30,7 +30,7 @@ The advantages were still real, though, and we couldn't give them up:
 - **Immediate feedback, right under the code.** You write a few lines, run them and see the result straight away (a table, a plot, an error), sitting under the code that produced it. Objects stay in memory between cells, so you can inspect, filter and try things without rerunning anything upstream. The gap between an idea and its evidence is a few seconds, and exploring feels like a conversation with the data.
 - **Readable order.** Cells run top to bottom, so the document can be read as a story: load, clean, explore, model, conclude. A newcomer can follow it without learning any framework.
 - **Almost no entry cost.** There are no project structure, configuration or functions to design first. You open a file and start, and that matters most at the beginning, when you don't yet know where the analysis is going.
-- **Code, prose and results in one place.** Notes, equations, decisions and outputs live together. Thinking is written down where it happens, and the same file can turn into a report.
+- **Code, text and results in one place.** Notes, equations, decisions and outputs live together. Thinking is written down where it happens, and the same file can turn into a report.
 - **One file to share.** A rendered notebook travels as a single document that shows what was done and what came out, readable by people who will never run it.
 
 These advantages all share one root: **a short distance between the person, the code and the result.** Any approach that wants to replace notebooks has to keep that distance short, or people will go back to notebooks, whatever the approach's other merits.
@@ -111,7 +111,7 @@ The problems listed above don't come from somewhere else. They are the other sid
 
 **Engineering**
 
-- **"The Monolith": One file for everything.** Code, prose and outputs (often with images and metadata embedded) share one file, so a diff mixes logic changes with re-rendered results and execution counters, and code review becomes noise. Merge conflicts are painful. Going to production means pulling the logic out of the cells and rewriting it as scripts or functions that can be scheduled, tested and run without a person: the notebook is never what gets deployed, only the starting point for a rewrite.
+- **"The Monolith": One file for everything.** Code, text and outputs (often with images and metadata embedded) share one file, so a diff mixes logic changes with re-rendered results and execution counters, and code review becomes noise. Merge conflicts are painful. Going to production means pulling the logic out of the cells and rewriting it as scripts or functions that can be scheduled, tested and run without a person: the notebook is never what gets deployed, only the starting point for a rewrite.
 - **Cells aren't units, so engineering practices don't fit.** Data engineering relies on practices built around functions with clear inputs and outputs, and a cell is not one: it reads and writes the shared global state.
   - *Documentation* is free-form markdown, not documentation attached to a function's arguments and return value.
   - *Unit tests* have nothing to call: you can't test a cell in isolation, so logic gets copied into a test file or isn't tested at all.
