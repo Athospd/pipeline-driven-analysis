@@ -48,7 +48,7 @@ ul.task-list li input[type="checkbox"] {
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-ba76710c152a9e70589c0ebadcc5f94a.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-aa3c53760edf9716aebf34e20aa57751.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-883994e3c6524b0e4b04b98133cb6b5d.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -260,7 +260,52 @@ ul.task-list li input[type="checkbox"] {
   4-report.ipynb
   data_clean.csv
   features_v3.parquet</code></pre>
-<!-- Image placeholder: the lab/ folder redrawn as a DAG. data_clean.csv and features_v3.parquet appear as nodes between notebooks: 01-dataprep → data_clean.csv → 2-feat → features_v3.parquet → 3-train-lr / 3-train-rf / 3-train-xgb (fork) → 4-report. The stale copies (01-dataprep-v2, 01-dataprep-OLD, 2-feat-new-vars, 3-train-xgb-final-FINAL) float beside the graph, greyed out, with dashed question-mark edges, because nothing says where they belong. -->
+<div id="fig-lab-dag" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-lab-dag-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<svg class="tb-diagram mono" viewbox="0 0 800 320" role="img" aria-label="The lab folder redrawn as a graph. A main chain runs from 01-dataprep to data_clean.csv to 2-feat to features_v3.parquet, then forks into 3-train-lr, 3-train-rf and 3-train-xgb, which all feed 4-report. Four stale copies, 01-dataprep-v2, 01-dataprep-OLD, 2-feat-new-vars and 3-train-xgb-final-FINAL, float beside the graph, greyed out, joined to it only by dashed lines marked with question marks.">
+  <defs>
+    <marker id="lab-ah" viewbox="0 0 10 10" refx="9" refy="5" markerwidth="7" markerheight="7" orient="auto"><path class="head" d="M0,0 L10,5 L0,10 z"></path></marker>
+  </defs>
+  <!-- main chain -->
+  <g class="node"><rect x="10" y="130" width="100" height="34" rx="6"></rect><text x="60" y="147">01-dataprep</text></g>
+  <g class="node file"><rect x="135" y="130" width="112" height="34" rx="2"></rect><text x="191" y="147">data_clean.csv</text></g>
+  <g class="node"><rect x="272" y="130" width="76" height="34" rx="6"></rect><text x="310" y="147">2-feat</text></g>
+  <g class="node file"><rect x="373" y="130" width="150" height="34" rx="2"></rect><text x="448" y="147">features_v3.parquet</text></g>
+  <g class="node fork"><rect x="555" y="62" width="104" height="34" rx="6"></rect><text x="607" y="79">3-train-lr</text></g>
+  <g class="node fork"><rect x="555" y="130" width="104" height="34" rx="6"></rect><text x="607" y="147">3-train-rf</text></g>
+  <g class="node fork"><rect x="555" y="198" width="104" height="34" rx="6"></rect><text x="607" y="215">3-train-xgb</text></g>
+  <g class="node"><rect x="690" y="130" width="100" height="34" rx="6"></rect><text x="740" y="147">4-report</text></g>
+  <path class="edge" d="M110,147 H133" marker-end="url(#lab-ah)"></path>
+  <path class="edge" d="M247,147 H270" marker-end="url(#lab-ah)"></path>
+  <path class="edge" d="M348,147 H371" marker-end="url(#lab-ah)"></path>
+  <path class="edge" d="M523,147 C540,147 540,79 553,79" marker-end="url(#lab-ah)"></path>
+  <path class="edge" d="M523,147 H553" marker-end="url(#lab-ah)"></path>
+  <path class="edge" d="M523,147 C540,147 540,215 553,215" marker-end="url(#lab-ah)"></path>
+  <path class="edge" d="M659,79 C676,79 676,147 688,147" marker-end="url(#lab-ah)"></path>
+  <path class="edge" d="M659,147 H688" marker-end="url(#lab-ah)"></path>
+  <path class="edge" d="M659,215 C676,215 676,147 688,147" marker-end="url(#lab-ah)"></path>
+  <!-- stale copies -->
+  <g class="node ghost"><rect x="10" y="40" width="130" height="30" rx="6"></rect><text x="75" y="55">01-dataprep-v2</text></g>
+  <g class="node ghost"><rect x="10" y="236" width="138" height="30" rx="6"></rect><text x="79" y="251">01-dataprep-OLD</text></g>
+  <g class="node ghost"><rect x="240" y="236" width="138" height="30" rx="6"></rect><text x="309" y="251">2-feat-new-vars</text></g>
+  <g class="node ghost"><rect x="560" y="276" width="190" height="30" rx="6"></rect><text x="655" y="291">3-train-xgb-final-FINAL</text></g>
+  <path class="stale" d="M140,55 C170,55 185,100 190,128"></path>
+  <text class="q" x="178" y="80">?</text>
+  <path class="stale" d="M148,251 C175,251 188,200 191,166"></path>
+  <text class="q" x="178" y="214">?</text>
+  <path class="stale" d="M378,251 C420,251 445,200 448,166"></path>
+  <text class="q" x="436" y="214">?</text>
+  <path class="stale" d="M750,291 C770,291 745,200 740,166"></path>
+  <text class="q" x="766" y="232">?</text>
+  <text class="note" x="300" y="22">The real graph exists, but only in the author's memory.</text>
+</svg>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-lab-dag-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;1.1: The <code>lab/</code> folder redrawn as the graph it really is. The working chain and fork are there, but nothing records them, and the stale copies hang beside the graph with no way to tell where they belong.
+</figcaption>
+</figure>
+</div>
 <p>The folder is a DAG with chains (01 → 2 → 3) and forks (3-train-lr, -rf, -xgb), but nothing enforces or records it. Which dataprep feeds <code>2-feat</code>? Was <code>features_v3.parquet</code> written by <code>2-feat</code> or <code>2-feat-new-vars</code>, and before or after the last change to dataprep? Is <code>3-train-rf</code> still current or abandoned? The answers live only in the author’s memory. Outdated versions sit next to working ones, and a newcomer, or the author six months later, can’t tell them apart without running everything in some guessed order.</p></li>
 </ul>
 <p><strong>Reproducibility</strong></p>
