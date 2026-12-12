@@ -1,6 +1,6 @@
 # Notebooks belong to the report
 
-Notebooks are remarkably good for final reports, and that's why they still play a central role in this setup. Prose, figures, tables and equations in one document, rendered to HTML, PDF, Word or slides, with the results woven into the text: nothing does this better. The pipeline-driven approach doesn't replace the notebook. It gives it the job it was always best at: telling the story of an analysis that is already done, **for humans**. The pipeline is where the work gets done, by the analyst and the AI; the report is where people read it.
+Notebooks are remarkably good for final reports, and that's why they still play a central role in this setup. Prose, figures, tables and equations in one document, rendered to HTML, PDF, Word or slides, with the results woven into the text: nothing does this better. The pipeline-driven approach doesn't replace the notebook. It gives it the job it was always best at: telling the story of an analysis that is already done, **for humans**. The pipeline is where the work gets done, by the analyst and the AI. The report is where people read it.
 
 ## The storytelling illusion
 
@@ -12,7 +12,7 @@ The storytelling notebooks promise works at the end of an analysis, not along th
 
 The DAG approach solves this:
 
-- **Keep the notebook for the report.** The analysis lives in the pipeline; the document only tells the story.
+- **Keep the notebook for the report.** The analysis lives in the pipeline, and the document only tells the story.
 - **Code is a choice, not a leftover.** Fold it, move it out of the document, or show it on purpose where it is the subject.
 - **The report is just another node.** With `tar_quarto()`, it reads finished results with `tar_read()`, holds no computation of its own, and rerenders only when something it uses changes.
 

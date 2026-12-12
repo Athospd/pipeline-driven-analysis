@@ -10,7 +10,7 @@ AI has changed who writes data analysis code. An agent can produce in an afterno
 
 This book argues that the way to take that control back is to work **pipeline-driven**: to treat every analysis as what it already is, a graph of named steps with explicit inputs and outputs, and to let the tools keep track of it. The graph is the human-sized view of the work. It shows what exists, what is up to date and what will rerun, and it lets you drill down into exactly the step you doubt, however much code sits behind it. The AI can write as much code as it likes, and the human stays in charge.
 
-Notebooks don't disappear in this setup; they go back to what they do best, telling the finished story to people. And the old objection to pipelines, that they cost too much to build and maintain, is gone too, for the same reason control is at risk: AI now writes the code.
+Notebooks don't disappear in this setup. They go back to what they do best, telling the finished story to people. And the old objection to pipelines, that they cost too much to build and maintain, is gone too, for the same reason control is at risk: AI now writes the code.
 
 The examples use R, with {targets} for the pipeline, targetfy to turn existing scripts and notebooks into one, and targetsboard to watch it live. The ideas carry over to any language.
 

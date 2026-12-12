@@ -6,24 +6,24 @@ That way of working also took something from us, quietly: control. Not all at on
 
 **Organization**
 
-- loose chunks of code;
-- missing or loose headers and markdown;
-- chains and forks of notebooks loose in a folder, with outdated versions mixed in among the working ones and nothing recording how they depend on each other.
+- loose chunks of code
+- missing or loose headers and markdown
+- chains and forks of notebooks loose in a folder, with outdated versions mixed in among the working ones and nothing recording how they depend on each other
 
 **Reproducibility**
 
-- circular references that make the work impossible to reproduce;
-- relationships and dependencies between assets that no person can keep track of;
-- the need to run everything from the start and rebuild it all from scratch, which wastes time and computation.
+- circular references that make the work impossible to reproduce
+- relationships and dependencies between assets that no person can keep track of
+- the need to run everything from the start and rebuild it all from scratch, which wastes time and computation
 
 **Engineering**
 
-- code that is hard to put under version control and hard to promote to production;
-- no room for standard engineering practices: documentation, unit tests, logging, profiling, debugging.
+- code that is hard to put under version control and hard to promote to production
+- no room for standard engineering practices: documentation, unit tests, logging, profiling, debugging
 
 **Security and sharing**
 
-- passwords, tokens and personal or sensitive data left in the file, ready to leak.
+- passwords, tokens and personal or sensitive data left in the file, ready to leak
 
 The advantages were still real, though, and we couldn't give them up:
 
@@ -106,7 +106,7 @@ The problems listed above don't come from somewhere else. They are the other sid
 
 **Reproducibility**
 
-- **Live state becomes hidden state.** Memory that persists between cells is what makes exploring fast, but it also means a result can depend on a cell that was run, edited, deleted or run out of order. This is where the circular references and results nobody can reproduce come from. The notebook shows the code; it doesn't show what is in memory.
+- **Live state becomes hidden state.** Memory that persists between cells is what makes exploring fast, but it also means a result can depend on a cell that was run, edited, deleted or run out of order. This is where the circular references and results nobody can reproduce come from. The notebook shows the code, but not what is in memory.
 - **"Restart and run all", just to be safe.** Everyone knows the move: you change one cell, and since you can't tell what else it affects, you rerun the whole notebook from the start, waiting minutes or hours for steps that didn't change. The cause is the readable order itself. The top-to-bottom layout suggests the analysis is a line, but the real dependencies form a graph: one cell reads from three earlier ones and skips the rest. The page doesn't record any of this, so nobody can tell what depends on what, and rerunning everything becomes the only safe option.
 
 **Engineering**
