@@ -70,7 +70,7 @@ Reports are nodes like any other. Each one reads only what it needs from the pip
 
 Each report reads only the targets it needs, so it rerenders only when they change. A change to the final model doesn't rebuild the data-quality report, and a fix to the cleaning step updates everything downstream, reports included.
 
-Adding one is a single prompt to the AI agent:
+Adding one is a single prompt to the AI agent. For example, in our R + {targets} setup:
 
 > Add a data-quality report after `sales`: row counts per region and month, missing values, and the range of amounts per region.
 
