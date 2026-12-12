@@ -164,7 +164,17 @@
     "href": "06-lowering-the-cost.html#a-pipeline-is-already-production-code",
     "title": "6  In practice: how AI, targetfy and targetsboard lower the cost of pipelines",
     "section": "6.5 A pipeline is already production code",
-    "text": "6.5 A pipeline is already production code\nA pipeline is functions plus a graph, so it fits the engineering practices notebooks shut out, and the AI does the chores:\n\nVersion control. Plain-text code, with results kept out of git, so diffs show logic only.\nDeployment without a rewrite. It runs in CI or on a schedule. What you develop is what you deploy.\nDocs and tests. Each step is a function, so it can be documented and unit-tested, each a one-sentence request to the AI.\nLogs and profiling. The metadata records each step’s time, size, warnings and errors.\nFewer leaks. Exploration stays in the console, results stay out of git, and secrets come from the environment.\n\nThe two loops from Chapter 3 fall into place too: comparisons become forks in the graph, and trial and error stays in the console or the chat. And the notebook goes back to being the report, one more node in the graph, as Chapter 5 showed.\n\n\n\n\nDamiani, Athos Petri. 2026a. targetfy: Convert R Scripts and Notebooks into a Verified targets Pipeline. https://github.com/Athospd/targetfy.\n\n\nDamiani, Athos Petri. 2026b. targetsboard: A Live Board for targets Pipelines. https://github.com/Athospd/targetsboard.",
+    "text": "6.5 A pipeline is already production code\nA pipeline is functions plus a graph, so it fits the engineering practices notebooks shut out, and the AI does the chores:\n\nVersion control. Plain-text code, with results kept out of git, so diffs show logic only.\nDeployment without a rewrite. It runs in CI or on a schedule. What you develop is what you deploy.\nDocs and tests. Each step is a function, so it can be documented and unit-tested, each a one-sentence request to the AI.\nLogs and profiling. The metadata records each step’s time, size, warnings and errors.\nFewer leaks. Exploration stays in the console, results stay out of git, and secrets come from the environment.\n\nThe two loops from Chapter 3 fall into place too: comparisons become forks in the graph, and trial and error stays in the console or the chat. And the notebook goes back to being the report, one more node in the graph, as Chapter 5 showed.",
+    "crumbs": [
+      "<span class='chapter-number'>6</span>  <span class='chapter-title'>In practice: how AI, targetfy and targetsboard lower the cost of pipelines</span>"
+    ]
+  },
+  {
+    "objectID": "06-lowering-the-cost.html#the-quickest-way-to-start",
+    "href": "06-lowering-the-cost.html#the-quickest-way-to-start",
+    "title": "6  In practice: how AI, targetfy and targetsboard lower the cost of pipelines",
+    "section": "6.6 The quickest way to start",
+    "text": "6.6 The quickest way to start\nTo be honest, the quickest way to get started is to open an AI agent in your project folder and give it the URL of this book:\n\nKick off a pipeline-driven analysis of my_data.csv, following what https://athospd.github.io/pipeline-driven-analysis/ recommends.\n\nOr, more explicitly:\n\nRead about {targets} and targetsboard, and make me an EDA of my_data.csv using them. Then launch the board.\n\n\n\n\n\nDamiani, Athos Petri. 2026a. targetfy: Convert R Scripts and Notebooks into a Verified targets Pipeline. https://github.com/Athospd/targetfy.\n\n\nDamiani, Athos Petri. 2026b. targetsboard: A Live Board for targets Pipelines. https://github.com/Athospd/targetsboard.",
     "crumbs": [
       "<span class='chapter-number'>6</span>  <span class='chapter-title'>In practice: how AI, targetfy and targetsboard lower the cost of pipelines</span>"
     ]
