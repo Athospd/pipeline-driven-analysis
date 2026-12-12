@@ -20,6 +20,9 @@ book:
     - 07-taking-back-control.qmd
     - 08-at-a-glance.qmd
     - 09-conclusion.qmd
+    - references.qmd
+
+bibliography: references.bib
 
 format:
   html:

@@ -65,3 +65,8 @@ pre.sourceCode, div.sourceCode { border: none; border-radius: 6px; }
 .tb-diagram .node.report text { font-weight: 600; }
 .tb-diagram .edge.reads { stroke: $primary; stroke-width: 2; }
 .tb-diagram .head-reads { fill: $primary; }
+.tb-diagram .zone { fill: mix($primary, $body-bg, 12%); stroke: none; }
+.tb-diagram .frame { fill: none; stroke: $secondary; stroke-width: 1; }
+.tb-diagram text.zone-label { font-size: 12px; font-weight: 600; fill: $primary; }
+.tb-diagram .node.plain rect { fill: none; stroke: none; }
+.tb-diagram .node.plain text { font-size: 15px; }
