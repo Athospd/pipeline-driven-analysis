@@ -102,7 +102,7 @@ div.csl-indent {
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-ba76710c152a9e70589c0ebadcc5f94a.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-27dbf437117583af488095b4bcfd69a0.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-f4867d2fdf261edaf32b00d6d06a3a96.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -403,6 +403,16 @@ Figure&nbsp;6.1: What targetfy does, at its smallest. Each assignment in the scr
 <li><strong>A failed target can be reproduced</strong> (<code>tar_board_code()</code>), so debugging no longer means rebuilding state by hand.</li>
 <li><strong>The agent reads the same board</strong> (<code>tar_board_state()</code>). You and the AI share one view of the pipeline, so “why did this fail?” becomes a conversation about the same object.</li>
 </ul>
+<div id="fig-targetsboard" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Screenshot of targetsboard in a dark theme: a control panel on the left with Run all and Stop buttons and a run in progress, and a pipeline graph in the centre that flows from raw to clean, fans out to models, plots and trends, and ends at effects_plot. A legend lists 11 up to date, 7 outdated, 0 errored and 1 running.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-targetsboard-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="images/targetsboard-nord.png" class="img-fluid figure-img" alt="Screenshot of targetsboard in a dark theme: a control panel on the left with Run all and Stop buttons and a run in progress, and a pipeline graph in the centre that flows from raw to clean, fans out to models, plots and trends, and ends at effects_plot. A legend lists 11 up to date, 7 outdated, 0 errored and 1 running.">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-targetsboard-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;6.2: targetsboard during a run, in the Nord theme, dark mode. The graph fills in as targets finish: <code>ozone_model</code> is running (4 of 5 branches done), the legend counts each status, and the left panel shows the run’s progress.
+</figcaption>
+</figure>
+</div>
 </section>
 <section id="a-pipeline-is-already-production-code" class="level2" data-number="6.5">
 <h2 data-number="6.5" class="anchored" data-anchor-id="a-pipeline-is-already-production-code"><span class="header-section-number">6.5</span> A pipeline is already production code</h2>
