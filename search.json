@@ -64,7 +64,7 @@
     "href": "05-report.html",
     "title": "5  Notebooks belong to the report",
     "section": "",
-    "text": "5.1 The storytelling illusion\nNotebooks are remarkably good for final reports, and that’s why they still play a central role in this setup. Prose, figures, tables and equations in one document, rendered to HTML, PDF, Word or slides, with the results woven into the text: nothing does this better. The pipeline-driven approach doesn’t replace the notebook. It gives it the job it was always best at: telling the story of an analysis that is already done, for humans. The pipeline is where the work gets done, by the analyst and the AI. The report is where people read it.\nThe storytelling notebooks promise works at the end of an analysis, not along the way:\nThe DAG approach solves this:",
+    "text": "5.1 The storytelling illusion\nNotebooks are remarkably good for final reports, and that’s why they still play a central role in this setup. Prose and results woven into one document, rendered to any format: nothing does this better. The pipeline-driven approach doesn’t replace the notebook. It gives it the job it was always best at: telling the story of an analysis that is already done, for humans. The pipeline is where the work gets done, by the analyst and the AI. The report is where people read it.\nThe storytelling notebooks promise works at the end of an analysis, not along the way:\nThe DAG approach solves this:",
     "crumbs": [
       "<span class='chapter-number'>5</span>  <span class='chapter-title'>Notebooks belong to the report</span>"
     ]
