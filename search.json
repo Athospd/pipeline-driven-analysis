@@ -258,5 +258,16 @@
     "crumbs": [
       "References"
     ]
+  },
+  {
+    "objectID": "glossary.html",
+    "href": "glossary.html",
+    "title": "Appendix A: Glossary",
+    "section": "",
+    "text": "Agent. An AI model that works inside your project: it reads files, writes code and runs commands on your behalf, rather than only answering in a chat.\nBranch. One of several parallel versions of a step, such as the same model fitted to each region. A comparison becomes a set of branches side by side (in {targets}, pattern = map(...) or tar_map()).\nComparison loop. Going back to change something and rerun it to compare alternatives: other models, other parameters, other subsets. In a pipeline, it becomes a fork.\nDAG. Directed acyclic graph: steps connected by arrows that only point forward, so nothing depends on itself. Every data analysis has this shape, whether or not anything records it.\nEdge. An arrow in the DAG: one step uses the output of another.\nExploration loop. Trial and error while finding your way: fixing, retrying, undoing. In a pipeline, it happens outside the graph (in the console or the chat), and only its result lands in a step.\nFork. A point where the graph splits into branches.\nMetadata. The framework’s record of each step’s run: when it ran, how long it took, its size, warnings and errors.\nNode. A box in the DAG. In this book, each node is a step.\nNotebook. A document that mixes code, text and outputs, run cell by cell (Jupyter, Quarto, R Markdown). In this book, it goes back to being the report.\nOutdated / up to date. A step is outdated when its code, its inputs or a step upstream has changed since it last ran. Only outdated steps rerun. The rest are up to date and are skipped.\nPipeline. An analysis written as a DAG of named steps that a tool runs and tracks, rather than as a script run top to bottom.\nReport. The document written for people: one more node in the graph, reading finished results and holding no computation of its own (in {targets}, tar_quarto()).\nStep / target. One unit of the pipeline: a named result, the code that produces it, and the inputs it needs. “Target” is the {targets} word for it.\nStore. Where the framework keeps each step’s saved result, so it doesn’t have to recompute it (in {targets}, the _targets/ folder). It stays out of git.\ntargetfy. A skill for AI agents that converts R scripts and notebooks into an equivalent {targets} pipeline, and checks the conversion by running both (Damiani 2026a).\ntargetsboard. A live board for {targets} pipelines: the graph, each step’s status, value and code, and why a step is outdated (Damiani 2026b).\n\n\n\n\nDamiani, Athos Petri. 2026a. targetfy: Convert R Scripts and Notebooks into a Verified targets Pipeline. https://github.com/Athospd/targetfy.\n\n\nDamiani, Athos Petri. 2026b. targetsboard: A Live Board for targets Pipelines. https://github.com/Athospd/targetsboard.",
+    "crumbs": [
+      "Appendices",
+      "<span class='chapter-number'>A</span>  <span class='chapter-title'>Glossary</span>"
+    ]
   }
 ]
