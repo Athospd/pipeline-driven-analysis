@@ -14,11 +14,7 @@ Notebooks don't disappear in this setup. They go back to what they do best, tell
 
 The examples use R, with {targets} for the pipeline, [targetfy](https://github.com/Athospd/targetfy) [@damiani2026targetfy] to turn existing scripts and notebooks into one, and [targetsboard](https://github.com/Athospd/targetsboard) [@damiani2026targetsboard] to watch it live. The ideas carry over to any language.
 
-If you just want to get going, open an AI agent in your project folder and give it the URL of this book:
-
-> Kick off a pipeline-driven analysis of `my_data.csv`, following what <https://athospd.github.io/pipeline-driven-analysis/> recommends.
-
-Or, more explicitly:
+If you just want to get going, open an AI agent in your project folder and ask:
 
 > Read about {targets} and targetsboard, and make me an EDA of `my_data.csv` using them. Then launch the board.
 

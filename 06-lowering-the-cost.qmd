@@ -4,11 +4,7 @@ Control is only worth having if it's affordable. This chapter shows how AI, targ
 
 ## The quickest way to start
 
-Before the details, the short version. To be honest, the quickest way to get started is to open an AI agent in your project folder and give it the URL of this book:
-
-> Kick off a pipeline-driven analysis of `my_data.csv`, following what <https://athospd.github.io/pipeline-driven-analysis/> recommends.
-
-Or, more explicitly:
+Before the details, the short version. To be honest, the quickest way to get started is to open an AI agent in your project folder and ask:
 
 > Read about {targets} and targetsboard, and make me an EDA of `my_data.csv` using them. Then launch the board.
 
