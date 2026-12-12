@@ -128,6 +128,8 @@ This is the notebook advantage pipelines lacked, and [targetsboard](https://gith
 - **A failed target can be reproduced** (`tar_board_code()`), so debugging no longer means rebuilding state by hand.
 - **The agent reads the same board** (`tar_board_state()`). You and the AI share one view of the pipeline, so "why did this fail?" becomes a conversation about the same object.
 
+![targetsboard during a run, in the Nord theme, dark mode. The graph fills in as targets finish: `ozone_model` is running (4 of 5 branches done), the legend counts each status, and the left panel shows the run's progress.](images/targetsboard-nord.png){#fig-targetsboard fig-alt="Screenshot of targetsboard in a dark theme: a control panel on the left with Run all and Stop buttons and a run in progress, and a pipeline graph in the centre that flows from raw to clean, fans out to models, plots and trends, and ends at effects_plot. A legend lists 11 up to date, 7 outdated, 0 errored and 1 running."}
+
 ## A pipeline is already production code
 
 Because a targets project is functions plus a graph, it fits the engineering practices notebooks shut out, and an AI agent can do the chores that used to make them a burden:
