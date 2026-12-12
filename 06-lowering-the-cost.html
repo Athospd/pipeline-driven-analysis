@@ -271,7 +271,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <h2 data-number="6.1" class="anchored" data-anchor-id="the-trade-that-used-to-be-unfair"><span class="header-section-number">6.1</span> The trade that used to be unfair</h2>
 <p>Notebooks won because they shortened the feedback loop. Pipeline tools offered more: a real dependency graph, caching, reproducibility, and reruns that touch only what changed. But you paid for all of it up front:</p>
 <ul>
-<li><strong>Learning curve.</strong> You had to learn <code>tar_target()</code>, patterns, <code>tar_map()</code>, storage formats, cues and the rules of the store before you got any value back.</li>
+<li><strong>Learning curve.</strong> You had to learn the framework’s concepts before you got any value back. In R with {targets}, for instance: <code>tar_target()</code>, patterns, <code>tar_map()</code>, storage formats, cues and the rules of the store.</li>
 <li><strong>Restructuring.</strong> You had to turn a script into pure functions with explicit inputs and outputs, by hand, often in code that was already working.</li>
 <li><strong>Maintenance.</strong> Every rename, new step or changed dependency meant editing <code>_targets.R</code> and keeping it in sync with <code>R/</code>.</li>
 <li><strong>Distant feedback.</strong> The output lived in a store, not under the code. You ran <code>tar_make()</code>, then <code>tar_load()</code>, then inspected. When something failed, you had to rebuild the failing state yourself.</li>

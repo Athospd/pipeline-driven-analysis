@@ -104,7 +104,7 @@
     "href": "06-lowering-the-cost.html#the-trade-that-used-to-be-unfair",
     "title": "6  In practice: how AI, targetfy and targetsboard lower the cost of pipelines",
     "section": "",
-    "text": "Learning curve. You had to learn tar_target(), patterns, tar_map(), storage formats, cues and the rules of the store before you got any value back.\nRestructuring. You had to turn a script into pure functions with explicit inputs and outputs, by hand, often in code that was already working.\nMaintenance. Every rename, new step or changed dependency meant editing _targets.R and keeping it in sync with R/.\nDistant feedback. The output lived in a store, not under the code. You ran tar_make(), then tar_load(), then inspected. When something failed, you had to rebuild the failing state yourself.",
+    "text": "Learning curve. You had to learn the framework’s concepts before you got any value back. In R with {targets}, for instance: tar_target(), patterns, tar_map(), storage formats, cues and the rules of the store.\nRestructuring. You had to turn a script into pure functions with explicit inputs and outputs, by hand, often in code that was already working.\nMaintenance. Every rename, new step or changed dependency meant editing _targets.R and keeping it in sync with R/.\nDistant feedback. The output lived in a store, not under the code. You ran tar_make(), then tar_load(), then inspected. When something failed, you had to rebuild the failing state yourself.",
     "crumbs": [
       "<span class='chapter-number'>6</span>  <span class='chapter-title'>In practice: how AI, targetfy and targetsboard lower the cost of pipelines</span>"
     ]
