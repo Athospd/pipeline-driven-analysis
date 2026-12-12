@@ -27,7 +27,26 @@ ul.task-list li input[type="checkbox"] {
   margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
   vertical-align: middle;
 }
-</style>
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
 
 
 <script src="site_libs/quarto-nav/quarto-nav.js"></script>
@@ -247,11 +266,19 @@ ul.task-list li input[type="checkbox"] {
 <p>AI has changed who writes data analysis code. An agent can produce in an afternoon more scripts, notebooks, models and reports than an analyst used to write in a month. The cost of producing analysis has collapsed. The cost of understanding it hasn’t, and that is where we are losing control: over what was done, what is still valid, what a change will affect, and whether we can stand behind the conclusion we sign.</p>
 <p>This book argues that the way to take that control back is to work <strong>pipeline-driven</strong>: to treat every analysis as what it already is, a graph of named steps with explicit inputs and outputs, and to let the tools keep track of it. The graph is the human-sized view of the work. It shows what exists, what is up to date and what will rerun, and it lets you drill down into exactly the step you doubt, however much code sits behind it. The AI can write as much code as it likes, and the human stays in charge.</p>
 <p>Notebooks don’t disappear in this setup. They go back to what they do best, telling the finished story to people. And the old objection to pipelines, that they cost too much to build and maintain, is gone too, for the same reason control is at risk: AI now writes the code.</p>
-<p>The examples use R, with {targets} for the pipeline, targetfy to turn existing scripts and notebooks into one, and targetsboard to watch it live. The ideas carry over to any language.</p>
+<p>The examples use R, with {targets} for the pipeline, <a href="https://github.com/Athospd/targetfy">targetfy</a> <span class="citation" data-cites="damiani2026targetfy">(<a href="references.html#ref-damiani2026targetfy" role="doc-biblioref">Damiani 2026a</a>)</span> to turn existing scripts and notebooks into one, and <a href="https://github.com/Athospd/targetsboard">targetsboard</a> <span class="citation" data-cites="damiani2026targetsboard">(<a href="references.html#ref-damiani2026targetsboard" role="doc-biblioref">Damiani 2026b</a>)</span> to watch it live. The ideas carry over to any language.</p>
 <!-- GIF placeholder: a pipeline-driven analysis performed with AI, targetfy and targetsboard -->
 <p>If this illustration has made you want to adopt it as your main data analysis workflow from now on, you can skip this book. If you still can’t see yourself letting go of your good old notebook companion, this read is for you.</p>
 
 
+<div id="refs" class="references csl-bib-body hanging-indent" role="list" style="display: none">
+<div id="ref-damiani2026targetfy" class="csl-entry" role="listitem">
+Damiani, Athos Petri. 2026a. <em>Targetfy: Convert r Scripts and Notebooks into a Verified <span class="nocase">targets</span> Pipeline</em>. Released. <a href="https://github.com/Athospd/targetfy">https://github.com/Athospd/targetfy</a>.
+</div>
+<div id="ref-damiani2026targetsboard" class="csl-entry" role="listitem">
+Damiani, Athos Petri. 2026b. <em>Targetsboard: A Live Board for <span class="nocase">targets</span> Pipelines</em>. Released. <a href="https://github.com/Athospd/targetsboard">https://github.com/Athospd/targetsboard</a>.
+</div>
+</div>
 </section>
 
 </main> <!-- /main -->

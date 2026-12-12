@@ -61,7 +61,26 @@ div.sourceCode
 @media screen {
 pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
 }
-</style>
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
 
 
 <script src="site_libs/quarto-nav/quarto-nav.js"></script>
@@ -336,12 +355,12 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </section>
 <section id="targetfy-is-the-way-in-start-where-people-already-are" class="level2" data-number="6.3">
 <h2 data-number="6.3" class="anchored" data-anchor-id="targetfy-is-the-way-in-start-where-people-already-are"><span class="header-section-number">6.3</span> targetfy is the way in: start where people already are</h2>
-<p>The cultural barrier is real: nobody wakes up thinking their code is a DAG. targetfy doesn’t ask them to. They keep exploring the way they always have, in a script or a notebook (<code>.R</code>, <code>.qmd</code>, <code>.Rmd</code>, <code>.ipynb</code>), and convert it once it holds something worth keeping. targetfy turns it into an equivalent <code>_targets.R</code> plus functions. It <strong>checks the result by running both versions and comparing their outputs</strong>, so the switch costs nothing in trust. Then it offers improvements: branching, storage formats, parallel workers, rendering the report.</p>
+<p>The cultural barrier is real: nobody wakes up thinking their code is a DAG. <a href="https://github.com/Athospd/targetfy">targetfy</a> <span class="citation" data-cites="damiani2026targetfy">(<a href="references.html#ref-damiani2026targetfy" role="doc-biblioref">Damiani 2026a</a>)</span> doesn’t ask them to. They keep exploring the way they always have, in a script or a notebook (<code>.R</code>, <code>.qmd</code>, <code>.Rmd</code>, <code>.ipynb</code>), and convert it once it holds something worth keeping. targetfy turns it into an equivalent <code>_targets.R</code> plus functions. It <strong>checks the result by running both versions and comparing their outputs</strong>, so the switch costs nothing in trust. Then it offers improvements: branching, storage formats, parallel workers, rendering the report.</p>
 <p>This also teaches without lecturing. The analyst sees their own work redrawn as a graph, and the DAG perspective becomes something they discover rather than something they have to be convinced of.</p>
 </section>
 <section id="targetsboard-puts-the-code-back-next-to-the-output" class="level2" data-number="6.4">
 <h2 data-number="6.4" class="anchored" data-anchor-id="targetsboard-puts-the-code-back-next-to-the-output"><span class="header-section-number">6.4</span> targetsboard puts the code back next to the output</h2>
-<p>This is the notebook advantage pipelines lacked, and targetsboard restores it at the level of the graph:</p>
+<p>This is the notebook advantage pipelines lacked, and <a href="https://github.com/Athospd/targetsboard">targetsboard</a> <span class="citation" data-cites="damiani2026targetsboard">(<a href="references.html#ref-damiani2026targetsboard" role="doc-biblioref">Damiani 2026b</a>)</span> restores it at the level of the graph:</p>
 <ul>
 <li><strong>The DAG is live.</strong> Statuses update while the pipeline runs, so you watch your analysis build itself, step by step, the way you watched a notebook run cell by cell.</li>
 <li><strong>Click a node and see its value</strong>, its settings and the code of its function. That gives you code close to the output, organised by dependency instead of by scroll position.</li>
@@ -388,6 +407,14 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <p>Once the logic lives in the DAG, the notebook can go back to what it does best: being the <strong>final report</strong>. The document becomes one more node in the graph (<code>tar_quarto()</code> in R). It reads finished results, holds no computation of its own, and rerenders only when something it uses changes. Code is either factored out entirely (a report for readers focused on results and text) or included on purpose where it is the subject (a discussion of the method). Nobody has to scroll past setup chunks to find the paragraph that matters.</p>
 
 
+<div id="refs" class="references csl-bib-body hanging-indent" role="list" style="display: none">
+<div id="ref-damiani2026targetfy" class="csl-entry" role="listitem">
+Damiani, Athos Petri. 2026a. <em>Targetfy: Convert r Scripts and Notebooks into a Verified <span class="nocase">targets</span> Pipeline</em>. Released. <a href="https://github.com/Athospd/targetfy">https://github.com/Athospd/targetfy</a>.
+</div>
+<div id="ref-damiani2026targetsboard" class="csl-entry" role="listitem">
+Damiani, Athos Petri. 2026b. <em>Targetsboard: A Live Board for <span class="nocase">targets</span> Pipelines</em>. Released. <a href="https://github.com/Athospd/targetsboard">https://github.com/Athospd/targetsboard</a>.
+</div>
+</div>
 </section>
 
 </main> <!-- /main -->
