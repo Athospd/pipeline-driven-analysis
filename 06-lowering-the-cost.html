@@ -287,7 +287,8 @@ div.csl-indent {
   </ul></li>
   <li><a href="#targetfy-is-the-way-in-start-where-people-already-are" id="toc-targetfy-is-the-way-in-start-where-people-already-are" class="nav-link" data-scroll-target="#targetfy-is-the-way-in-start-where-people-already-are"><span class="header-section-number">6.4</span> targetfy is the way in: start where people already are</a></li>
   <li><a href="#targetsboard-puts-the-code-back-next-to-the-output" id="toc-targetsboard-puts-the-code-back-next-to-the-output" class="nav-link" data-scroll-target="#targetsboard-puts-the-code-back-next-to-the-output"><span class="header-section-number">6.5</span> targetsboard puts the code back next to the output</a></li>
-  <li><a href="#a-pipeline-is-already-production-code" id="toc-a-pipeline-is-already-production-code" class="nav-link" data-scroll-target="#a-pipeline-is-already-production-code"><span class="header-section-number">6.6</span> A pipeline is already production code</a></li>
+  <li><a href="#beyond-r" id="toc-beyond-r" class="nav-link" data-scroll-target="#beyond-r"><span class="header-section-number">6.6</span> Beyond R</a></li>
+  <li><a href="#a-pipeline-is-already-production-code" id="toc-a-pipeline-is-already-production-code" class="nav-link" data-scroll-target="#a-pipeline-is-already-production-code"><span class="header-section-number">6.7</span> A pipeline is already production code</a></li>
   </ul>
 <div class="toc-actions"><ul><li><a href="https://github.com/Athospd/pipeline-driven-analysis/edit/main/06-lowering-the-cost.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/Athospd/pipeline-driven-analysis/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></nav>
     </div>
@@ -454,8 +455,61 @@ Figure&nbsp;6.2: targetsboard with a target selected.
 </figure>
 </div>
 </section>
-<section id="a-pipeline-is-already-production-code" class="level2" data-number="6.6">
-<h2 data-number="6.6" class="anchored" data-anchor-id="a-pipeline-is-already-production-code"><span class="header-section-number">6.6</span> A pipeline is already production code</h2>
+<section id="beyond-r" class="level2" data-number="6.6">
+<h2 data-number="6.6" class="anchored" data-anchor-id="beyond-r"><span class="header-section-number">6.6</span> Beyond R</h2>
+<p>The approach isn’t tied to R. What you need is a tool where you declare the steps and their inputs, and it builds the DAG, caches the results and reruns only what changed. An AI agent can write the pipeline definition in any of these just as well:</p>
+<div class="glance">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 22%">
+<col style="width: 30%">
+<col style="width: 48%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Language / platform</th>
+<th>Frameworks</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>R</td>
+<td><strong>{targets}</strong></td>
+<td>The reference point of this book. targetfy and targetsboard are R-only for now.</td>
+</tr>
+<tr class="even">
+<td>Python</td>
+<td><strong>Snakemake</strong>, <strong>Dagster</strong>, <strong>Kedro</strong>, <strong>Hamilton</strong></td>
+<td>Snakemake is the closest in spirit: file-based, and it reruns only what changed. Dagster’s assets track what’s stale. <strong>Airflow</strong> and <strong>Prefect</strong> are orchestrators first, a better fit for running a pipeline in production than for building one.</td>
+</tr>
+<tr class="odd">
+<td>SQL</td>
+<td><strong>dbt</strong>, <strong>SQLMesh</strong></td>
+<td>Each model is a query, and references between models build the DAG. SQLMesh adds change detection closer to “rerun only what changed”.</td>
+</tr>
+<tr class="even">
+<td>Bioinformatics</td>
+<td><strong>Nextflow</strong>, <strong>Snakemake</strong></td>
+<td>The standard in the field, with resumable runs.</td>
+</tr>
+<tr class="odd">
+<td>Databricks</td>
+<td><strong>Lakeflow Spark Declarative Pipelines</strong>, <strong>Lakeflow Jobs</strong></td>
+<td>Declarative Pipelines are a DAG of tables in Python or SQL. Jobs chain notebooks and scripts across languages.</td>
+</tr>
+<tr class="even">
+<td>Any language</td>
+<td><strong>DVC</strong>, <strong>Make</strong></td>
+<td>Steps declared as commands with inputs and outputs. Simple and language-agnostic, with less help inside each step.</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Whatever the tool, the method is the same: factor the loops out, declare the steps, and keep a view of the graph.</p>
+</section>
+<section id="a-pipeline-is-already-production-code" class="level2" data-number="6.7">
+<h2 data-number="6.7" class="anchored" data-anchor-id="a-pipeline-is-already-production-code"><span class="header-section-number">6.7</span> A pipeline is already production code</h2>
 <p>A pipeline is functions plus a graph, so it fits the engineering practices notebooks shut out, and the AI does the chores:</p>
 <ul>
 <li><strong>Version control.</strong> Plain-text code, with results kept out of git, so diffs show logic only.</li>
