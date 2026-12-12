@@ -136,7 +136,7 @@ This is the notebook advantage pipelines lacked, and [targetsboard](https://gith
 
 ## Beyond R
 
-The approach isn't tied to R. What you need is a tool where you declare the steps and their inputs, and it builds the DAG, caches the results and reruns only what changed. An AI agent can write the pipeline definition in any of these just as well:
+The approach isn't tied to R. What you need is a tool where you declare the steps and their inputs, and it builds the DAG, caches the results and reruns only what changed. An AI agent can write the pipeline definition in any of these just as well. I have never applied the approach in another language myself, but these are the tools I would look at first:
 
 ::: {.glance}
 | Language / platform | Frameworks | Notes |
