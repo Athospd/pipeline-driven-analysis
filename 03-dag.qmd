@@ -1,4 +1,4 @@
-# Every data analysis is a DAG
+# Every data analysis is a DAG {#sec-dag}
 
 Every piece of data analysis code is actually a DAG. The loops we see in practice come in two kinds, and they are very different in nature:
 
