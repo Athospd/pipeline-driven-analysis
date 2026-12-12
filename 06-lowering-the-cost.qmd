@@ -15,7 +15,7 @@ So the comparison was never "DAG vs. notebook". It was "a DAG plus all that fric
 
 ## AI takes on the framework's cognitive load
 
-The analyst no longer needs to master the framework. They need to understand the idea: their analysis is a DAG of steps. An agent with good knowledge of targets writes the `tar_target()` calls, chooses dynamic or static branching, picks storage formats, factors steps into functions, and keeps `_targets.R` in sync when the analysis grows. The analyst states the intent ("fit these three models on each region and compare them"). The agent produces the graph.
+The analyst no longer needs to master the framework. They need to understand the idea: their analysis is a DAG of steps. An agent that knows the framework writes the step definitions, chooses how to branch, picks storage formats, factors steps into functions, and keeps the pipeline definition in sync as the analysis grows (in R with {targets}: the `tar_target()` calls and `_targets.R`). The analyst states the intent ("fit these three models on each region and compare them"). The agent produces the graph.
 
 Maintenance, the cost that never went away before, mostly goes away now. Renaming a step, splitting one, adding a branch or wiring a new dependency becomes a one-sentence request rather than a refactor.
 
@@ -28,7 +28,7 @@ This also settles the one-shot case. Overengineering means paying more for struc
 
 ### A quick example
 
-A manager asks: *"Which region had the biggest drop in sales last quarter?"* That's a one-off question, the kind you used to answer in a scratch notebook. Instead, the analyst asks the agent:
+A manager asks: *"Which region had the biggest drop in sales last quarter?"* That's a one-off question, the kind you used to answer in a scratch notebook. Here is how it goes in our R + {targets} setup. The analyst asks the agent:
 
 > Read `data/sales.csv`, compare each region's sales last quarter with the quarter before, and plot the change.
 
@@ -100,31 +100,31 @@ Because a targets project is functions plus a graph, it fits the engineering pra
 
 **Organisation**
 
-- **One graph instead of a folder of notebooks.** The chains and forks that were numbering conventions become explicit edges in `_targets.R`. `train_lr`, `train_rf` and `train_xgb` are branches of the same graph, the intermediate files are targets that targets tracks itself, and targetsboard shows which ones are outdated. No `-v2`, `-OLD` or `-FINAL`: there is one current version, and git keeps the history.
+- **One graph instead of a folder of notebooks.** The chains and forks that were numbering conventions become explicit edges in the pipeline definition (`_targets.R` in R). `train_lr`, `train_rf` and `train_xgb` are branches of the same graph, the intermediate files are steps the framework tracks itself, and targetsboard shows which ones are outdated. No `-v2`, `-OLD` or `-FINAL`: there is one current version, and git keeps the history.
 
 **Reproducibility**
 
-- **No hidden state.** Each target runs from its declared inputs only, never from whatever happens to be in memory, and targets tracks the code and data each one depends on. Results are reproducible by construction, and when something changes, only the outdated targets rerun instead of everything from the start.
+- **No hidden state.** Each target runs from its declared inputs only, never from whatever happens to be in memory, and the framework tracks the code and data each one depends on. Results are reproducible by construction, and when something changes, only the outdated targets rerun instead of everything from the start.
 
 **Engineering**
 
-- **Version control.** `_targets.R` and `R/` are plain text. Diffs show logic only, since results live in the store (which is kept out of git), so code review reads like review of any other code.
-- **Deployment without a rewrite.** `tar_make()` runs without a person present, in CI (`tar_github_actions()` sets up a GitHub Actions workflow) or on a schedule, and reruns only what changed. What you developed is what you deploy.
-- **Documentation.** Each step is a function, so it can carry roxygen documentation of its arguments and return value, and the graph documents how the steps connect.
-- **Unit tests.** Functions can be called on their own, so `testthat` tests them like package code. Asking the AI for tests is now a one-sentence request.
-- **Logging.** targets records every target's run in its metadata: when it ran, how long it took, its warnings and its error. That record persists between runs instead of scrolling away.
+- **Version control.** The pipeline definition and its functions are plain text (`_targets.R` and `R/` in R). Diffs show logic only, since results live in the store (which is kept out of git), so code review reads like review of any other code.
+- **Deployment without a rewrite.** The pipeline runs without a person present, in CI or on a schedule, and reruns only what changed (in R, `tar_make()`, and `tar_github_actions()` sets up a GitHub Actions workflow). What you developed is what you deploy.
+- **Documentation.** Each step is a function, so it can carry documentation of its arguments and return value (roxygen in R), and the graph documents how the steps connect.
+- **Unit tests.** Functions can be called on their own, so they can be tested like any other code (`testthat` in R). Asking the AI for tests is now a one-sentence request.
+- **Logging.** The framework records every step's run in its metadata: when it ran, how long it took, its warnings and its error. That record persists between runs instead of scrolling away.
 - **Profiling.** The same metadata gives time and storage size per target, so the slow or heavy steps show up without guessing, and targetsboard shows them on the graph.
-- **Debugging.** A failed target can be re-entered with its exact inputs (`tar_workspace()`, or `tar_board_code()` from the board), instead of rebuilding memory by hand.
+- **Debugging.** A failed step can be re-entered with its exact inputs, instead of rebuilding memory by hand (in R, `tar_workspace()`, or `tar_board_code()` from the board).
 
 **Security and sharing**
 
-- **Less room for leaks.** Exploration happens in the console, so what you look at isn't saved into a shared file. Results live in the store, which stays out of git, and secrets come from environment variables (`.Renviron`) instead of being written into code. The report contains only the results it reads on purpose with `tar_read()`. This doesn't make leaks impossible, but sharing the code no longer means sharing the data.
+- **Less room for leaks.** Exploration happens in the console, so what you look at isn't saved into a shared file. Results live in the store, which stays out of git, and secrets come from environment variables (`.Renviron` in R) instead of being written into code. The report contains only the results it reads on purpose. This doesn't make leaks impossible, but sharing the code no longer means sharing the data.
 
 ## The two loops, resolved
 
-- **Loop type 1 (meaningful comparison) becomes a fork in the graph.** Different models, parameters or subsets become branches (`pattern = map(...)`, `tar_map()`). The comparison is part of the analysis: it is cached, visible as sibling nodes on the board, and reproducible. You stop overwriting cells and start keeping the alternatives side by side.
+- **Loop type 1 (meaningful comparison) becomes a fork in the graph.** Different models, parameters or subsets become branches (in {targets}, `pattern = map(...)` or `tar_map()`). The comparison is part of the analysis: it is cached, visible as sibling nodes on the board, and reproducible. You stop overwriting cells and start keeping the alternatives side by side.
 - **Loop type 2 (finding your way) moves outside, where it belongs.** It lives in the console, a scratch file or the conversation with the AI. The pipeline only receives the result. Caching is what makes this cheap: when you tweak one step, only that step and what depends on it rerun. You no longer pay the notebook's "run everything from the top" cost for exploring. Trial and error stops costing compute and stops leaving residue in the record.
 
 ## The report, freed from the code
 
-Once the logic lives in the DAG, the notebook can go back to what it does best: being the **final report**. With `tar_quarto()`, the document becomes one more node in the graph. It reads finished results with `tar_read()`, holds no computation of its own, and rerenders only when something it uses changes. Code is either factored out entirely (a report for readers focused on results and text) or included on purpose where it is the subject (a discussion of the method). Nobody has to scroll past setup chunks to find the paragraph that matters.
+Once the logic lives in the DAG, the notebook can go back to what it does best: being the **final report**. The document becomes one more node in the graph (`tar_quarto()` in R). It reads finished results, holds no computation of its own, and rerenders only when something it uses changes. Code is either factored out entirely (a report for readers focused on results and text) or included on purpose where it is the subject (a discussion of the method). Nobody has to scroll past setup chunks to find the paragraph that matters.
