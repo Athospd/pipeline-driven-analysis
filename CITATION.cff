@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "If you use this book, please cite it as below."
+type: software
+title: "Pipeline-driven data analysis in the AI era: with applications in R"
+authors:
+  - family-names: Damiani
+    given-names: Athos Petri
+version: "1.0"
+date-released: 2026-12-12
+license: CC-BY-NC-SA-4.0
+url: "https://athospd.github.io/pipeline-driven-analysis/"
+repository-code: "https://github.com/Athospd/pipeline-driven-analysis"
+preferred-citation:
+  type: book
+  title: "Pipeline-driven data analysis in the AI era: with applications in R"
+  authors:
+    - family-names: Damiani
+      given-names: Athos Petri
+  year: 2026
+  url: "https://athospd.github.io/pipeline-driven-analysis/"

@@ -8,7 +8,14 @@ project:
 book:
   title: "Pipeline-driven data analysis in the AI era"
   subtitle: "with applications in R"
+  author: "Athos Petri Damiani"
   date: 2026-12-12
+  description: "Why pipelines give humans back control over AI-scale data analysis."
+  site-url: https://athospd.github.io/pipeline-driven-analysis/
+  repo-url: https://github.com/Athospd/pipeline-driven-analysis
+  repo-actions: [edit, issue]
+  open-graph: true
+  twitter-card: true
   chapters:
     - index.qmd
     - 01-notebooks.qmd
@@ -23,6 +30,13 @@ book:
     - references.qmd
 
 bibliography: references.bib
+
+license: "CC BY-NC-SA"
+google-scholar: true
+citation:
+  type: book
+  version: "1.0"
+  url: https://athospd.github.io/pipeline-driven-analysis/
 
 format:
   html:
