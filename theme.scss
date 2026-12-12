@@ -81,3 +81,6 @@ div.quarto-figure { margin-bottom: 2rem; }
 .st-yes { background: $primary; }
 .st-part { background: $secondary; }
 .st-no { background: #a0522d; }
+
+// Smaller text in the At a glance tables.
+.glance table { font-size: 0.85rem; line-height: 1.45; }
