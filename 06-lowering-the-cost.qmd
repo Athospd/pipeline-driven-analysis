@@ -128,7 +128,7 @@ This is the notebook advantage pipelines lacked, and [targetsboard](https://gith
 - **Debugging is one click away.** When a step fails, the board shows the error and gives you the exact code to rerun it with the same inputs. Paste it into the console and you are right where it broke.
 - **The agent reads the same board** (`tar_board_state()`). You and the AI share one view of the pipeline, so "why did this fail?" becomes a conversation about the same object.
 
-![targetsboard during a run.](images/targetsboard-nord.png){#fig-targetsboard fig-alt="Screenshot of targetsboard in a dark theme: a control panel on the left with Run all and Stop buttons and a run in progress, and a pipeline graph in the centre that flows from raw to clean, fans out to models, plots and trends, and ends at effects_plot. A legend lists 11 up to date, 7 outdated, 0 errored and 1 running."}
+![targetsboard with a target selected.](images/targetsboard-nord.png){#fig-targetsboard fig-alt="Screenshot of targetsboard in a dark theme: a control panel on the left, the pipeline graph in the centre with the ozone_plot node selected, and on the right the Value pane, which says the target is up to date and previews its plot, Hotter days, more ozone, ozone against temperature by month."}
 
 ## A pipeline is already production code
 
