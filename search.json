@@ -114,57 +114,7 @@
     "href": "06-lowering-the-cost.html",
     "title": "6  In practice: how AI, targetfy and targetsboard lower the cost of pipelines",
     "section": "",
-    "text": "6.1 The trade that used to be unfair\nControl is only worth having if it’s affordable. This chapter shows how AI, targetfy and targetsboard make the pipeline cheap enough for every analysis, even a one-off.\nNotebooks won because they shortened the feedback loop. Pipeline tools offered more (a real dependency graph, caching, reproducibility), but you paid up front:\nSo the notebook kept winning by default.",
-    "crumbs": [
-      "<span class='chapter-number'>6</span>  <span class='chapter-title'>In practice: how AI, targetfy and targetsboard lower the cost of pipelines</span>"
-    ]
-  },
-  {
-    "objectID": "06-lowering-the-cost.html#the-trade-that-used-to-be-unfair",
-    "href": "06-lowering-the-cost.html#the-trade-that-used-to-be-unfair",
-    "title": "6  In practice: how AI, targetfy and targetsboard lower the cost of pipelines",
-    "section": "",
-    "text": "Learning curve. The framework’s concepts came before any value (in R with {targets}: tar_target(), patterns, storage formats, cues).\nRestructuring. Working scripts had to be rewritten into functions by hand.\nMaintenance. Every new step or rename meant editing the pipeline definition.\nDistant feedback. Outputs lived in a store, not under the code.",
-    "crumbs": [
-      "<span class='chapter-number'>6</span>  <span class='chapter-title'>In practice: how AI, targetfy and targetsboard lower the cost of pipelines</span>"
-    ]
-  },
-  {
-    "objectID": "06-lowering-the-cost.html#ai-takes-on-the-frameworks-cognitive-load",
-    "href": "06-lowering-the-cost.html#ai-takes-on-the-frameworks-cognitive-load",
-    "title": "6  In practice: how AI, targetfy and targetsboard lower the cost of pipelines",
-    "section": "6.2 AI takes on the framework’s cognitive load",
-    "text": "6.2 AI takes on the framework’s cognitive load\nThe analyst no longer needs to master the framework, only the idea that their analysis is a DAG of steps. An AI agent writes the step definitions, branches and functions, and keeps them in sync as the analysis grows. The analyst states the intent (“fit these three models on each region and compare them”), and the agent produces the graph. Renaming, splitting or adding a step becomes a one-sentence request rather than a refactor.\nThis also settles the one-shot case. When structure costs almost nothing, it can’t be overengineering, and even a one-off analysis gets something back:\n\nInvestigations are rarely one-shot. “Just this once” turns into “can you rerun it with last month’s data?”. That’s a small edit and a partial rerun.\nThe exploration itself is iterative. You rerun after every change, many times in a single afternoon, and caching means each rerun recomputes only what the change touches. You can prompt the AI freely, try things and throw them away, without fear of losing what already works. The pipeline pays off before the question is even answered.\nThe answer can be checked. The graph shows how it was reached, so others can trust or challenge it.\nNothing to clean up afterwards. If the work turns out to matter, it’s already shareable and deployable.\n\n\n6.2.1 A quick example\nA manager asks: “Which region had the biggest drop in sales last quarter?” That’s a one-off question, the kind you used to answer in a scratch notebook. Here is how it goes in our R + {targets} setup. The analyst asks the agent:\n\nRead data/sales.csv, compare each region’s sales last quarter with the quarter before, and plot the change.\n\nThe agent writes two small files:\n# _targets.R\nlibrary(targets)\ntar_source()\ntar_option_set(packages = c(\"readr\", \"dplyr\", \"ggplot2\"))\n\nlist(\n  tar_target(sales_file, \"data/sales.csv\", format = \"file\"),\n  tar_target(sales, read_sales(sales_file)),\n  tar_target(change, quarter_change(sales)),\n  tar_target(change_plot, plot_change(change))\n)\n# R/functions.R\nread_sales &lt;- function(path) {\n  readr::read_csv(path) |&gt;\n    dplyr::mutate(quarter = lubridate::floor_date(date, \"quarter\"))\n}\n\nquarter_change &lt;- function(sales) {\n  last_two &lt;- sort(unique(sales$quarter), decreasing = TRUE)[1:2]\n  sales |&gt;\n    dplyr::filter(quarter %in% last_two) |&gt;\n    dplyr::summarise(total = sum(amount), .by = c(region, quarter)) |&gt;\n    dplyr::summarise(\n      change = total[quarter == last_two[1]] / total[quarter == last_two[2]] - 1,\n      .by = region\n    )\n}\n\nplot_change &lt;- function(change) {\n  ggplot2::ggplot(change, ggplot2::aes(reorder(region, change), change)) +\n    ggplot2::geom_col() +\n    ggplot2::coord_flip() +\n    ggplot2::labs(x = NULL, y = \"Change vs previous quarter\")\n}\nIt runs tar_make(), and the board shows four green nodes. Clicking change_plot shows the answer: East, down 50%.\nThen the follow-up comes: “Can you leave out refunds?” The agent adds a filter to read_sales(), the board marks sales, change and change_plot as outdated, and only those rerun. Now East is up 8%, and the biggest drop is South’s, down 18%. East’s “drop” was a wave of refunds. The follow-up reversed the conclusion, and it cost one sentence and a partial rerun.",
-    "crumbs": [
-      "<span class='chapter-number'>6</span>  <span class='chapter-title'>In practice: how AI, targetfy and targetsboard lower the cost of pipelines</span>"
-    ]
-  },
-  {
-    "objectID": "06-lowering-the-cost.html#targetfy-is-the-way-in-start-where-people-already-are",
-    "href": "06-lowering-the-cost.html#targetfy-is-the-way-in-start-where-people-already-are",
-    "title": "6  In practice: how AI, targetfy and targetsboard lower the cost of pipelines",
-    "section": "6.3 targetfy is the way in: start where people already are",
-    "text": "6.3 targetfy is the way in: start where people already are\nNobody wakes up thinking their code is a DAG, and targetfy (Damiani 2026a) doesn’t ask them to. They keep exploring in a script or notebook (.R, .qmd, .Rmd, .ipynb). When it holds something worth keeping, targetfy converts it into an equivalent pipeline. It runs both versions and compares their outputs, so the switch costs nothing in trust. And seeing their own work redrawn as a graph, people discover the DAG view instead of being argued into it.\n\n\n\n\n  \n    \n    \n  \n\n  \n  A script\n  \n  a &lt;- 1\n  b &lt;- a\n\n  \n  \n  targetfy\n\n  \n  A pipeline\n  a\n  b\n  \n  tar_target(a, 1)\n  tar_target(b, a)\n\n  checked: both versions run, and a and b come out the same\n\n\n\nFigure 6.1: What targetfy does, at its smallest. Each assignment in the script becomes a step, and each variable a step reads becomes an edge.",
-    "crumbs": [
-      "<span class='chapter-number'>6</span>  <span class='chapter-title'>In practice: how AI, targetfy and targetsboard lower the cost of pipelines</span>"
-    ]
-  },
-  {
-    "objectID": "06-lowering-the-cost.html#targetsboard-puts-the-code-back-next-to-the-output",
-    "href": "06-lowering-the-cost.html#targetsboard-puts-the-code-back-next-to-the-output",
-    "title": "6  In practice: how AI, targetfy and targetsboard lower the cost of pipelines",
-    "section": "6.4 targetsboard puts the code back next to the output",
-    "text": "6.4 targetsboard puts the code back next to the output\nThis is the notebook advantage pipelines lacked, and targetsboard (Damiani 2026b) restores it at the level of the graph:\n\nThe DAG is live. You watch the analysis build itself, step by step, like a notebook running cell by cell.\nClick a node and see its value, its settings and its code, organised by dependency instead of by scroll position.\n“Why is this outdated?” and “What will rerun?” get direct answers.\nDebugging is one click away. When a step fails, the board shows the error and gives you the exact code to rerun it with the same inputs. Paste it into the console and you are right where it broke.\nThe agent reads the same board, so you and the AI talk about the same object.\n\n\n\n\n\n\n\nFigure 6.2: targetsboard with a target selected.",
-    "crumbs": [
-      "<span class='chapter-number'>6</span>  <span class='chapter-title'>In practice: how AI, targetfy and targetsboard lower the cost of pipelines</span>"
-    ]
-  },
-  {
-    "objectID": "06-lowering-the-cost.html#a-pipeline-is-already-production-code",
-    "href": "06-lowering-the-cost.html#a-pipeline-is-already-production-code",
-    "title": "6  In practice: how AI, targetfy and targetsboard lower the cost of pipelines",
-    "section": "6.5 A pipeline is already production code",
-    "text": "6.5 A pipeline is already production code\nA pipeline is functions plus a graph, so it fits the engineering practices notebooks shut out, and the AI does the chores:\n\nVersion control. Plain-text code, with results kept out of git, so diffs show logic only.\nDeployment without a rewrite. It runs in CI or on a schedule. What you develop is what you deploy.\nDocs and tests. Each step is a function, so it can be documented and unit-tested, each a one-sentence request to the AI.\nLogs and profiling. The metadata records each step’s time, size, warnings and errors.\nFewer leaks. Exploration stays in the console, results stay out of git, and secrets come from the environment.\n\nThe two loops from Chapter 3 fall into place too: comparisons become forks in the graph, and trial and error stays in the console or the chat. And the notebook goes back to being the report, one more node in the graph, as Chapter 5 showed.",
+    "text": "6.1 The quickest way to start\nControl is only worth having if it’s affordable. This chapter shows how AI, targetfy and targetsboard make the pipeline cheap enough for every analysis, even a one-off.\nTo be honest, the quickest way to get started is to open an AI agent in your project folder and give it the URL of this book:\nOr, more explicitly:",
     "crumbs": [
       "<span class='chapter-number'>6</span>  <span class='chapter-title'>In practice: how AI, targetfy and targetsboard lower the cost of pipelines</span>"
     ]
@@ -173,8 +123,58 @@
     "objectID": "06-lowering-the-cost.html#the-quickest-way-to-start",
     "href": "06-lowering-the-cost.html#the-quickest-way-to-start",
     "title": "6  In practice: how AI, targetfy and targetsboard lower the cost of pipelines",
-    "section": "6.6 The quickest way to start",
-    "text": "6.6 The quickest way to start\nTo be honest, the quickest way to get started is to open an AI agent in your project folder and give it the URL of this book:\n\nKick off a pipeline-driven analysis of my_data.csv, following what https://athospd.github.io/pipeline-driven-analysis/ recommends.\n\nOr, more explicitly:\n\nRead about {targets} and targetsboard, and make me an EDA of my_data.csv using them. Then launch the board.\n\n\n\n\n\nDamiani, Athos Petri. 2026a. targetfy: Convert R Scripts and Notebooks into a Verified targets Pipeline. https://github.com/Athospd/targetfy.\n\n\nDamiani, Athos Petri. 2026b. targetsboard: A Live Board for targets Pipelines. https://github.com/Athospd/targetsboard.",
+    "section": "",
+    "text": "Kick off a pipeline-driven analysis of my_data.csv, following what https://athospd.github.io/pipeline-driven-analysis/ recommends.\n\n\n\nRead about {targets} and targetsboard, and make me an EDA of my_data.csv using them. Then launch the board.",
+    "crumbs": [
+      "<span class='chapter-number'>6</span>  <span class='chapter-title'>In practice: how AI, targetfy and targetsboard lower the cost of pipelines</span>"
+    ]
+  },
+  {
+    "objectID": "06-lowering-the-cost.html#the-trade-that-used-to-be-unfair",
+    "href": "06-lowering-the-cost.html#the-trade-that-used-to-be-unfair",
+    "title": "6  In practice: how AI, targetfy and targetsboard lower the cost of pipelines",
+    "section": "6.2 The trade that used to be unfair",
+    "text": "6.2 The trade that used to be unfair\nNotebooks won because they shortened the feedback loop. Pipeline tools offered more (a real dependency graph, caching, reproducibility), but you paid up front:\n\nLearning curve. The framework’s concepts came before any value (in R with {targets}: tar_target(), patterns, storage formats, cues).\nRestructuring. Working scripts had to be rewritten into functions by hand.\nMaintenance. Every new step or rename meant editing the pipeline definition.\nDistant feedback. Outputs lived in a store, not under the code.\n\nSo the notebook kept winning by default.",
+    "crumbs": [
+      "<span class='chapter-number'>6</span>  <span class='chapter-title'>In practice: how AI, targetfy and targetsboard lower the cost of pipelines</span>"
+    ]
+  },
+  {
+    "objectID": "06-lowering-the-cost.html#ai-takes-on-the-frameworks-cognitive-load",
+    "href": "06-lowering-the-cost.html#ai-takes-on-the-frameworks-cognitive-load",
+    "title": "6  In practice: how AI, targetfy and targetsboard lower the cost of pipelines",
+    "section": "6.3 AI takes on the framework’s cognitive load",
+    "text": "6.3 AI takes on the framework’s cognitive load\nThe analyst no longer needs to master the framework, only the idea that their analysis is a DAG of steps. An AI agent writes the step definitions, branches and functions, and keeps them in sync as the analysis grows. The analyst states the intent (“fit these three models on each region and compare them”), and the agent produces the graph. Renaming, splitting or adding a step becomes a one-sentence request rather than a refactor.\nThis also settles the one-shot case. When structure costs almost nothing, it can’t be overengineering, and even a one-off analysis gets something back:\n\nInvestigations are rarely one-shot. “Just this once” turns into “can you rerun it with last month’s data?”. That’s a small edit and a partial rerun.\nThe exploration itself is iterative. You rerun after every change, many times in a single afternoon, and caching means each rerun recomputes only what the change touches. You can prompt the AI freely, try things and throw them away, without fear of losing what already works. The pipeline pays off before the question is even answered.\nThe answer can be checked. The graph shows how it was reached, so others can trust or challenge it.\nNothing to clean up afterwards. If the work turns out to matter, it’s already shareable and deployable.\n\n\n6.3.1 A quick example\nA manager asks: “Which region had the biggest drop in sales last quarter?” That’s a one-off question, the kind you used to answer in a scratch notebook. Here is how it goes in our R + {targets} setup. The analyst asks the agent:\n\nRead data/sales.csv, compare each region’s sales last quarter with the quarter before, and plot the change.\n\nThe agent writes two small files:\n# _targets.R\nlibrary(targets)\ntar_source()\ntar_option_set(packages = c(\"readr\", \"dplyr\", \"ggplot2\"))\n\nlist(\n  tar_target(sales_file, \"data/sales.csv\", format = \"file\"),\n  tar_target(sales, read_sales(sales_file)),\n  tar_target(change, quarter_change(sales)),\n  tar_target(change_plot, plot_change(change))\n)\n# R/functions.R\nread_sales &lt;- function(path) {\n  readr::read_csv(path) |&gt;\n    dplyr::mutate(quarter = lubridate::floor_date(date, \"quarter\"))\n}\n\nquarter_change &lt;- function(sales) {\n  last_two &lt;- sort(unique(sales$quarter), decreasing = TRUE)[1:2]\n  sales |&gt;\n    dplyr::filter(quarter %in% last_two) |&gt;\n    dplyr::summarise(total = sum(amount), .by = c(region, quarter)) |&gt;\n    dplyr::summarise(\n      change = total[quarter == last_two[1]] / total[quarter == last_two[2]] - 1,\n      .by = region\n    )\n}\n\nplot_change &lt;- function(change) {\n  ggplot2::ggplot(change, ggplot2::aes(reorder(region, change), change)) +\n    ggplot2::geom_col() +\n    ggplot2::coord_flip() +\n    ggplot2::labs(x = NULL, y = \"Change vs previous quarter\")\n}\nIt runs tar_make(), and the board shows four green nodes. Clicking change_plot shows the answer: East, down 50%.\nThen the follow-up comes: “Can you leave out refunds?” The agent adds a filter to read_sales(), the board marks sales, change and change_plot as outdated, and only those rerun. Now East is up 8%, and the biggest drop is South’s, down 18%. East’s “drop” was a wave of refunds. The follow-up reversed the conclusion, and it cost one sentence and a partial rerun.",
+    "crumbs": [
+      "<span class='chapter-number'>6</span>  <span class='chapter-title'>In practice: how AI, targetfy and targetsboard lower the cost of pipelines</span>"
+    ]
+  },
+  {
+    "objectID": "06-lowering-the-cost.html#targetfy-is-the-way-in-start-where-people-already-are",
+    "href": "06-lowering-the-cost.html#targetfy-is-the-way-in-start-where-people-already-are",
+    "title": "6  In practice: how AI, targetfy and targetsboard lower the cost of pipelines",
+    "section": "6.4 targetfy is the way in: start where people already are",
+    "text": "6.4 targetfy is the way in: start where people already are\nNobody wakes up thinking their code is a DAG, and targetfy (Damiani 2026a) doesn’t ask them to. They keep exploring in a script or notebook (.R, .qmd, .Rmd, .ipynb). When it holds something worth keeping, targetfy converts it into an equivalent pipeline. It runs both versions and compares their outputs, so the switch costs nothing in trust. And seeing their own work redrawn as a graph, people discover the DAG view instead of being argued into it.\n\n\n\n\n  \n    \n    \n  \n\n  \n  A script\n  \n  a &lt;- 1\n  b &lt;- a\n\n  \n  \n  targetfy\n\n  \n  A pipeline\n  a\n  b\n  \n  tar_target(a, 1)\n  tar_target(b, a)\n\n  checked: both versions run, and a and b come out the same\n\n\n\nFigure 6.1: What targetfy does, at its smallest. Each assignment in the script becomes a step, and each variable a step reads becomes an edge.",
+    "crumbs": [
+      "<span class='chapter-number'>6</span>  <span class='chapter-title'>In practice: how AI, targetfy and targetsboard lower the cost of pipelines</span>"
+    ]
+  },
+  {
+    "objectID": "06-lowering-the-cost.html#targetsboard-puts-the-code-back-next-to-the-output",
+    "href": "06-lowering-the-cost.html#targetsboard-puts-the-code-back-next-to-the-output",
+    "title": "6  In practice: how AI, targetfy and targetsboard lower the cost of pipelines",
+    "section": "6.5 targetsboard puts the code back next to the output",
+    "text": "6.5 targetsboard puts the code back next to the output\nThis is the notebook advantage pipelines lacked, and targetsboard (Damiani 2026b) restores it at the level of the graph:\n\nThe DAG is live. You watch the analysis build itself, step by step, like a notebook running cell by cell.\nClick a node and see its value, its settings and its code, organised by dependency instead of by scroll position.\n“Why is this outdated?” and “What will rerun?” get direct answers.\nDebugging is one click away. When a step fails, the board shows the error and gives you the exact code to rerun it with the same inputs. Paste it into the console and you are right where it broke.\nThe agent reads the same board, so you and the AI talk about the same object.\n\n\n\n\n\n\n\nFigure 6.2: targetsboard with a target selected.",
+    "crumbs": [
+      "<span class='chapter-number'>6</span>  <span class='chapter-title'>In practice: how AI, targetfy and targetsboard lower the cost of pipelines</span>"
+    ]
+  },
+  {
+    "objectID": "06-lowering-the-cost.html#a-pipeline-is-already-production-code",
+    "href": "06-lowering-the-cost.html#a-pipeline-is-already-production-code",
+    "title": "6  In practice: how AI, targetfy and targetsboard lower the cost of pipelines",
+    "section": "6.6 A pipeline is already production code",
+    "text": "6.6 A pipeline is already production code\nA pipeline is functions plus a graph, so it fits the engineering practices notebooks shut out, and the AI does the chores:\n\nVersion control. Plain-text code, with results kept out of git, so diffs show logic only.\nDeployment without a rewrite. It runs in CI or on a schedule. What you develop is what you deploy.\nDocs and tests. Each step is a function, so it can be documented and unit-tested, each a one-sentence request to the AI.\nLogs and profiling. The metadata records each step’s time, size, warnings and errors.\nFewer leaks. Exploration stays in the console, results stay out of git, and secrets come from the environment.\n\nThe two loops from Chapter 3 fall into place too: comparisons become forks in the graph, and trial and error stays in the console or the chat. And the notebook goes back to being the report, one more node in the graph, as Chapter 5 showed.\n\n\n\n\nDamiani, Athos Petri. 2026a. targetfy: Convert R Scripts and Notebooks into a Verified targets Pipeline. https://github.com/Athospd/targetfy.\n\n\nDamiani, Athos Petri. 2026b. targetsboard: A Live Board for targets Pipelines. https://github.com/Athospd/targetsboard.",
     "crumbs": [
       "<span class='chapter-number'>6</span>  <span class='chapter-title'>In practice: how AI, targetfy and targetsboard lower the cost of pipelines</span>"
     ]
