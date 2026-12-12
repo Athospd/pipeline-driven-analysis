@@ -8,8 +8,8 @@ Notebooks won because they shortened the feedback loop. Pipeline tools offered m
 
 - **Learning curve.** You had to learn the framework's concepts before you got any value back. In R with {targets}, for instance: `tar_target()`, patterns, `tar_map()`, storage formats, cues and the rules of the store.
 - **Restructuring.** You had to turn a script into pure functions with explicit inputs and outputs, by hand, often in code that was already working.
-- **Maintenance.** Every rename, new step or changed dependency meant editing `_targets.R` and keeping it in sync with `R/`.
-- **Distant feedback.** The output lived in a store, not under the code. You ran `tar_make()`, then `tar_load()`, then inspected. When something failed, you had to rebuild the failing state yourself.
+- **Maintenance.** Every rename, new step or changed dependency meant editing the pipeline definition and keeping it in sync with the code. In R with {targets}, that's `_targets.R` and the functions in `R/`.
+- **Distant feedback.** The output lived in a store, not under the code. You ran the pipeline, loaded the result, then inspected it (`tar_make()`, then `tar_load()`, in {targets}). When something failed, you had to rebuild the failing state yourself.
 
 So the comparison was never "DAG vs. notebook". It was "a DAG plus all that friction" against "a notebook with no friction", and the notebook kept winning by default.
 
