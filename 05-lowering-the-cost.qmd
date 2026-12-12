@@ -11,7 +11,7 @@ Notebooks won because they shortened the feedback loop. Pipeline tools offered m
 
 So the comparison was never "DAG vs. notebook". It was "a DAG plus all that friction" against "a notebook with no friction", and the notebook kept winning by default.
 
-## 1. AI takes on the framework's cognitive load
+## AI takes on the framework's cognitive load
 
 The analyst no longer needs to master the framework. They need to understand the idea: their analysis is a DAG of steps. An agent with good knowledge of targets writes the `tar_target()` calls, chooses dynamic or static branching, picks storage formats, factors steps into functions, and keeps `_targets.R` in sync when the analysis grows. The analyst states the intent ("fit these three models on each region and compare them"). The agent produces the graph.
 
@@ -76,13 +76,13 @@ It runs `tar_make()`, and the board shows four green nodes. Clicking `change_plo
 
 Then the follow-up comes, as it always does: *"Can you leave out refunds?"* The analyst says so in one sentence. The agent adds a filter to `read_sales()`, the board marks `sales`, `change` and `change_plot` as outdated, and `tar_make()` reruns just those. The answer changes: without refunds, East is actually up 8%, and the biggest drop is South's, down 18%. East's "drop" was a wave of refunds, not lost sales. That twist is the whole point: the follow-up wasn't a detail, it reversed the conclusion, and it cost one sentence and a partial rerun. The question was answered twice, and both answers are reproducible and ready to share. The notebook would have needed scrolling back, editing a cell and remembering which cells to rerun.
 
-## 2. targetfy is the way in: start where people already are
+## targetfy is the way in: start where people already are
 
 The cultural barrier is real: nobody wakes up thinking their code is a DAG. targetfy doesn't ask them to. They keep exploring the way they always have, in a script or a notebook (`.R`, `.qmd`, `.Rmd`, `.ipynb`), and convert it once it holds something worth keeping. targetfy turns it into an equivalent `_targets.R` plus functions. It **checks the result by running both versions and comparing their outputs**, so the switch costs nothing in trust. Then it offers improvements: branching, storage formats, parallel workers, rendering the report.
 
 This also teaches without lecturing. The analyst sees their own work redrawn as a graph, and the DAG perspective becomes something they discover rather than something they have to be convinced of.
 
-## 3. targetsboard puts the code back next to the output
+## targetsboard puts the code back next to the output
 
 This is the notebook advantage pipelines lacked, and targetsboard restores it at the level of the graph:
 
@@ -92,7 +92,7 @@ This is the notebook advantage pipelines lacked, and targetsboard restores it at
 - **A failed target can be reproduced** (`tar_board_code()`), so debugging no longer means rebuilding state by hand.
 - **The agent reads the same board** (`tar_board_state()`). You and the AI share one view of the pipeline, so "why did this fail?" becomes a conversation about the same object.
 
-## 4. A pipeline is already production code
+## A pipeline is already production code
 
 Because a targets project is functions plus a graph, it fits the engineering practices notebooks shut out, and an AI agent can do the chores that used to make them a burden:
 
