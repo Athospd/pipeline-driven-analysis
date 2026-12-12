@@ -6,7 +6,7 @@ Control is only worth having if it's affordable. This chapter shows how the thre
 
 Notebooks won because they shortened the feedback loop. Pipeline tools offered more: a real dependency graph, caching, reproducibility, and reruns that touch only what changed. But you paid for all of it up front:
 
-- **Learning curve.** You had to learn `tar_target()`, patterns, `tar_map()`, storage formats, cues and the rules of the store before you got any value back.
+- **Learning curve.** You had to learn the framework's concepts before you got any value back. In R with {targets}, for instance: `tar_target()`, patterns, `tar_map()`, storage formats, cues and the rules of the store.
 - **Restructuring.** You had to turn a script into pure functions with explicit inputs and outputs, by hand, often in code that was already working.
 - **Maintenance.** Every rename, new step or changed dependency meant editing `_targets.R` and keeping it in sync with `R/`.
 - **Distant feedback.** The output lived in a store, not under the code. You ran `tar_make()`, then `tar_load()`, then inspected. When something failed, you had to rebuild the failing state yourself.
