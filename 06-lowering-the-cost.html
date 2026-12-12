@@ -102,7 +102,7 @@ div.csl-indent {
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-ba76710c152a9e70589c0ebadcc5f94a.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-d4655e0825c382e75f5d1cddd3a58deb.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-ec2e4cff152ba00cc60021b4f60683a4.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -252,8 +252,6 @@ div.csl-indent {
   <li><a href="#targetfy-is-the-way-in-start-where-people-already-are" id="toc-targetfy-is-the-way-in-start-where-people-already-are" class="nav-link" data-scroll-target="#targetfy-is-the-way-in-start-where-people-already-are"><span class="header-section-number">6.3</span> targetfy is the way in: start where people already are</a></li>
   <li><a href="#targetsboard-puts-the-code-back-next-to-the-output" id="toc-targetsboard-puts-the-code-back-next-to-the-output" class="nav-link" data-scroll-target="#targetsboard-puts-the-code-back-next-to-the-output"><span class="header-section-number">6.4</span> targetsboard puts the code back next to the output</a></li>
   <li><a href="#a-pipeline-is-already-production-code" id="toc-a-pipeline-is-already-production-code" class="nav-link" data-scroll-target="#a-pipeline-is-already-production-code"><span class="header-section-number">6.5</span> A pipeline is already production code</a></li>
-  <li><a href="#the-two-loops-resolved" id="toc-the-two-loops-resolved" class="nav-link" data-scroll-target="#the-two-loops-resolved"><span class="header-section-number">6.6</span> The two loops, resolved</a></li>
-  <li><a href="#the-report-freed-from-the-code" id="toc-the-report-freed-from-the-code" class="nav-link" data-scroll-target="#the-report-freed-from-the-code"><span class="header-section-number">6.7</span> The report, freed from the code</a></li>
   </ul>
 </nav>
     </div>
@@ -285,28 +283,27 @@ div.csl-indent {
 </header>
 
 
-<p>Control is only worth having if it’s affordable. This chapter shows how the three tools make the pipeline cheap enough to use for every analysis, even a one-off, while keeping what made notebooks easy.</p>
+<p>Control is only worth having if it’s affordable. This chapter shows how AI, targetfy and targetsboard make the pipeline cheap enough for every analysis, even a one-off.</p>
 <section id="the-trade-that-used-to-be-unfair" class="level2" data-number="6.1">
 <h2 data-number="6.1" class="anchored" data-anchor-id="the-trade-that-used-to-be-unfair"><span class="header-section-number">6.1</span> The trade that used to be unfair</h2>
-<p>Notebooks won because they shortened the feedback loop. Pipeline tools offered more: a real dependency graph, caching, reproducibility, and reruns that touch only what changed. But you paid for all of it up front:</p>
+<p>Notebooks won because they shortened the feedback loop. Pipeline tools offered more (a real dependency graph, caching, reproducibility), but you paid up front:</p>
 <ul>
-<li><strong>Learning curve.</strong> You had to learn the framework’s concepts before you got any value back. In R with {targets}, for instance: <code>tar_target()</code>, patterns, <code>tar_map()</code>, storage formats, cues and the rules of the store.</li>
-<li><strong>Restructuring.</strong> You had to turn a script into pure functions with explicit inputs and outputs, by hand, often in code that was already working.</li>
-<li><strong>Maintenance.</strong> Every rename, new step or changed dependency meant editing the pipeline definition and keeping it in sync with the code. In R with {targets}, that’s <code>_targets.R</code> and the functions in <code>R/</code>.</li>
-<li><strong>Distant feedback.</strong> The output lived in a store, not under the code. You ran the pipeline, loaded the result, then inspected it (<code>tar_make()</code>, then <code>tar_load()</code>, in {targets}). When something failed, you had to rebuild the failing state yourself.</li>
+<li><strong>Learning curve.</strong> The framework’s concepts came before any value (in R with {targets}: <code>tar_target()</code>, patterns, storage formats, cues).</li>
+<li><strong>Restructuring.</strong> Working scripts had to be rewritten into functions by hand.</li>
+<li><strong>Maintenance.</strong> Every new step or rename meant editing the pipeline definition.</li>
+<li><strong>Distant feedback.</strong> Outputs lived in a store, not under the code.</li>
 </ul>
-<p>So the comparison was never “DAG vs.&nbsp;notebook”. It was “a DAG plus all that friction” against “a notebook with no friction”, and the notebook kept winning by default.</p>
+<p>So the notebook kept winning by default.</p>
 </section>
 <section id="ai-takes-on-the-frameworks-cognitive-load" class="level2" data-number="6.2">
 <h2 data-number="6.2" class="anchored" data-anchor-id="ai-takes-on-the-frameworks-cognitive-load"><span class="header-section-number">6.2</span> AI takes on the framework’s cognitive load</h2>
-<p>The analyst no longer needs to master the framework. They need to understand the idea: their analysis is a DAG of steps. An AI agent that knows the framework writes the step definitions, chooses how to branch, picks storage formats, factors steps into functions, and keeps the pipeline definition in sync as the analysis grows (in R with {targets}: the <code>tar_target()</code> calls and <code>_targets.R</code>). The analyst states the intent (“fit these three models on each region and compare them”). The agent produces the graph.</p>
-<p>Maintenance, the cost that never went away before, mostly goes away now. Renaming a step, splitting one, adding a branch or wiring a new dependency becomes a one-sentence request rather than a refactor.</p>
-<p>This also settles the one-shot case. Overengineering means paying more for structure than it returns. When the structure costs almost nothing to produce, that argument goes away: a pipeline for a quick investigation takes about as long to get as a notebook. And even a one-off analysis gets something back from it:</p>
+<p>The analyst no longer needs to master the framework, only the idea that their analysis is a DAG of steps. An AI agent writes the step definitions, branches and functions, and keeps them in sync as the analysis grows. The analyst states the intent (“fit these three models on each region and compare them”), and the agent produces the graph. Renaming, splitting or adding a step becomes a one-sentence request rather than a refactor.</p>
+<p>This also settles the one-shot case. When structure costs almost nothing, it can’t be overengineering, and even a one-off analysis gets something back:</p>
 <ul>
-<li><strong>Investigations are rarely one-shot.</strong> “Just this once” turns into “can you rerun it with last month’s data?” or “what if we exclude this group?”. With a pipeline, that’s a small edit and a partial rerun, not a hunt through an old notebook.</li>
+<li><strong>Investigations are rarely one-shot.</strong> “Just this once” turns into “can you rerun it with last month’s data?”. That’s a small edit and a partial rerun.</li>
 <li><strong>The exploration itself is iterative.</strong> You rerun after every change, many times in a single afternoon, and caching means each rerun recomputes only what the change touches. You can prompt the AI freely, try things and throw them away, without fear of losing what already works. The pipeline pays off before the question is even answered.</li>
-<li><strong>The answer can be checked.</strong> A one-off conclusion still informs a decision. The graph shows exactly how it was reached, so someone else can trust it, challenge it or reproduce it.</li>
-<li><strong>Nothing to clean up afterwards.</strong> If the work does turn out to matter, it’s already in a shape that can be shared, versioned and deployed. Nobody has to rewrite it later.</li>
+<li><strong>The answer can be checked.</strong> The graph shows how it was reached, so others can trust or challenge it.</li>
+<li><strong>Nothing to clean up afterwards.</strong> If the work turns out to matter, it’s already shareable and deployable.</li>
 </ul>
 <section id="a-quick-example" class="level3" data-number="6.2.1">
 <h3 data-number="6.2.1" class="anchored" data-anchor-id="a-quick-example"><span class="header-section-number">6.2.1</span> A quick example</h3>
@@ -349,13 +346,13 @@ div.csl-indent {
 <span id="cb2-21"><a href="#cb2-21" aria-hidden="true" tabindex="-1"></a>    ggplot2<span class="sc">::</span><span class="fu">coord_flip</span>() <span class="sc">+</span></span>
 <span id="cb2-22"><a href="#cb2-22" aria-hidden="true" tabindex="-1"></a>    ggplot2<span class="sc">::</span><span class="fu">labs</span>(<span class="at">x =</span> <span class="cn">NULL</span>, <span class="at">y =</span> <span class="st">"Change vs previous quarter"</span>)</span>
 <span id="cb2-23"><a href="#cb2-23" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>It runs <code>tar_make()</code>, and the board shows four green nodes. Clicking <code>change_plot</code> shows the answer: East, down 50%. Writing the prompt took about as long as writing the first notebook cell.</p>
-<p>Then the follow-up comes, as it always does: <em>“Can you leave out refunds?”</em> The analyst says so in one sentence. The agent adds a filter to <code>read_sales()</code>, the board marks <code>sales</code>, <code>change</code> and <code>change_plot</code> as outdated, and <code>tar_make()</code> reruns just those. The answer changes: without refunds, East is actually up 8%, and the biggest drop is South’s, down 18%. East’s “drop” was a wave of refunds, not lost sales. That twist is the whole point: the follow-up wasn’t a detail, it reversed the conclusion, and it cost one sentence and a partial rerun. The question was answered twice, and both answers are reproducible and ready to share. The notebook would have needed scrolling back, editing a cell and remembering which cells to rerun.</p>
+<p>It runs <code>tar_make()</code>, and the board shows four green nodes. Clicking <code>change_plot</code> shows the answer: East, down 50%.</p>
+<p>Then the follow-up comes: <em>“Can you leave out refunds?”</em> The agent adds a filter to <code>read_sales()</code>, the board marks <code>sales</code>, <code>change</code> and <code>change_plot</code> as outdated, and only those rerun. Now East is up 8%, and the biggest drop is South’s, down 18%. East’s “drop” was a wave of refunds. The follow-up reversed the conclusion, and it cost one sentence and a partial rerun.</p>
 </section>
 </section>
 <section id="targetfy-is-the-way-in-start-where-people-already-are" class="level2" data-number="6.3">
 <h2 data-number="6.3" class="anchored" data-anchor-id="targetfy-is-the-way-in-start-where-people-already-are"><span class="header-section-number">6.3</span> targetfy is the way in: start where people already are</h2>
-<p>The cultural barrier is real: nobody wakes up thinking their code is a DAG. <a href="https://github.com/Athospd/targetfy">targetfy</a> <span class="citation" data-cites="damiani2026targetfy">(<a href="references.html#ref-damiani2026targetfy" role="doc-biblioref">Damiani 2026a</a>)</span> doesn’t ask them to. They keep exploring the way they always have, in a script or a notebook (<code>.R</code>, <code>.qmd</code>, <code>.Rmd</code>, <code>.ipynb</code>), and convert it once it holds something worth keeping. targetfy turns it into an equivalent <code>_targets.R</code> plus functions. It <strong>checks the result by running both versions and comparing their outputs</strong>, so the switch costs nothing in trust. Then it offers improvements: branching, storage formats, parallel workers, rendering the report.</p>
+<p>Nobody wakes up thinking their code is a DAG, and <a href="https://github.com/Athospd/targetfy">targetfy</a> <span class="citation" data-cites="damiani2026targetfy">(<a href="references.html#ref-damiani2026targetfy" role="doc-biblioref">Damiani 2026a</a>)</span> doesn’t ask them to. They keep exploring in a script or notebook (<code>.R</code>, <code>.qmd</code>, <code>.Rmd</code>, <code>.ipynb</code>). When it holds something worth keeping, targetfy converts it into an equivalent pipeline. It <strong>runs both versions and compares their outputs</strong>, so the switch costs nothing in trust. And seeing their own work redrawn as a graph, people discover the DAG view instead of being argued into it.</p>
 <div id="fig-targetfy" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-targetfy-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -391,17 +388,16 @@ Figure&nbsp;6.1: What targetfy does, at its smallest. Each assignment in the scr
 </figcaption>
 </figure>
 </div>
-<p>This also teaches without lecturing. The analyst sees their own work redrawn as a graph, and the DAG perspective becomes something they discover rather than something they have to be convinced of.</p>
 </section>
 <section id="targetsboard-puts-the-code-back-next-to-the-output" class="level2" data-number="6.4">
 <h2 data-number="6.4" class="anchored" data-anchor-id="targetsboard-puts-the-code-back-next-to-the-output"><span class="header-section-number">6.4</span> targetsboard puts the code back next to the output</h2>
 <p>This is the notebook advantage pipelines lacked, and <a href="https://github.com/Athospd/targetsboard">targetsboard</a> <span class="citation" data-cites="damiani2026targetsboard">(<a href="references.html#ref-damiani2026targetsboard" role="doc-biblioref">Damiani 2026b</a>)</span> restores it at the level of the graph:</p>
 <ul>
-<li><strong>The DAG is live.</strong> Statuses update while the pipeline runs, so you watch your analysis build itself, step by step, the way you watched a notebook run cell by cell.</li>
-<li><strong>Click a node and see its value</strong>, its settings and the code of its function. That gives you code close to the output, organised by dependency instead of by scroll position.</li>
-<li><strong>“Why is this outdated?” and “What will rerun?” get direct answers.</strong> The relationships between assets that are impossible for a person to track become visible.</li>
+<li><strong>The DAG is live.</strong> You watch the analysis build itself, step by step, like a notebook running cell by cell.</li>
+<li><strong>Click a node and see its value</strong>, its settings and its code, organised by dependency instead of by scroll position.</li>
+<li><strong>“Why is this outdated?” and “What will rerun?” get direct answers.</strong></li>
 <li><strong>Debugging is one click away.</strong> When a step fails, the board shows the error and gives you the exact code to rerun it with the same inputs. Paste it into the console and you are right where it broke.</li>
-<li><strong>The agent reads the same board</strong> (<code>tar_board_state()</code>). You and the AI share one view of the pipeline, so “why did this fail?” becomes a conversation about the same object.</li>
+<li><strong>The agent reads the same board</strong>, so you and the AI talk about the same object.</li>
 </ul>
 <div id="fig-targetsboard" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Screenshot of targetsboard in a dark theme: a control panel on the left, the pipeline graph in the centre with the ozone_plot node selected, and on the right the Value pane, which says the target is up to date and previews its plot, Hotter days, more ozone, ozone against temperature by month.">
 <figure class="quarto-float quarto-float-fig figure">
@@ -416,40 +412,15 @@ Figure&nbsp;6.2: targetsboard with a target selected.
 </section>
 <section id="a-pipeline-is-already-production-code" class="level2" data-number="6.5">
 <h2 data-number="6.5" class="anchored" data-anchor-id="a-pipeline-is-already-production-code"><span class="header-section-number">6.5</span> A pipeline is already production code</h2>
-<p>Because a targets project is functions plus a graph, it fits the engineering practices notebooks shut out, and an AI agent can do the chores that used to make them a burden:</p>
-<p><strong>Organisation</strong></p>
+<p>A pipeline is functions plus a graph, so it fits the engineering practices notebooks shut out, and the AI does the chores:</p>
 <ul>
-<li><strong>One graph instead of a folder of notebooks.</strong> The chains and forks that were numbering conventions become explicit edges in the pipeline definition (<code>_targets.R</code> in R). <code>train_lr</code>, <code>train_rf</code> and <code>train_xgb</code> are branches of the same graph, the intermediate files are steps the framework tracks itself, and targetsboard shows which ones are outdated. No <code>-v2</code>, <code>-OLD</code> or <code>-FINAL</code>: there is one current version, and git keeps the history.</li>
+<li><strong>Version control.</strong> Plain-text code, with results kept out of git, so diffs show logic only.</li>
+<li><strong>Deployment without a rewrite.</strong> It runs in CI or on a schedule. What you develop is what you deploy.</li>
+<li><strong>Docs and tests.</strong> Each step is a function, so it can be documented and unit-tested, each a one-sentence request to the AI.</li>
+<li><strong>Logs and profiling.</strong> The metadata records each step’s time, size, warnings and errors.</li>
+<li><strong>Fewer leaks.</strong> Exploration stays in the console, results stay out of git, and secrets come from the environment.</li>
 </ul>
-<p><strong>Reproducibility</strong></p>
-<ul>
-<li><strong>No hidden state.</strong> Each target runs from its declared inputs only, never from whatever happens to be in memory, and the framework tracks the code and data each one depends on. Results are reproducible by construction, and when something changes, only the outdated targets rerun instead of everything from the start.</li>
-</ul>
-<p><strong>Engineering</strong></p>
-<ul>
-<li><strong>Version control.</strong> The pipeline definition and its functions are plain text (<code>_targets.R</code> and <code>R/</code> in R). Diffs show logic only, since results live in the store (which is kept out of git), so code review reads like review of any other code.</li>
-<li><strong>Deployment without a rewrite.</strong> The pipeline runs without a person present, in CI or on a schedule, and reruns only what changed (in R, <code>tar_make()</code>, and <code>tar_github_actions()</code> sets up a GitHub Actions workflow). What you developed is what you deploy.</li>
-<li><strong>Documentation.</strong> Each step is a function, so it can carry documentation of its arguments and return value (roxygen in R), and the graph documents how the steps connect.</li>
-<li><strong>Unit tests.</strong> Functions can be called on their own, so they can be tested like any other code (<code>testthat</code> in R). Asking the AI for tests is now a one-sentence request.</li>
-<li><strong>Logging.</strong> The framework records every step’s run in its metadata: when it ran, how long it took, its warnings and its error. That record persists between runs instead of scrolling away.</li>
-<li><strong>Profiling.</strong> The same metadata gives time and storage size per target, so the slow or heavy steps show up without guessing, and targetsboard shows them on the graph.</li>
-<li><strong>Debugging.</strong> A failed step can be re-entered with its exact inputs, instead of rebuilding memory by hand (in R, <code>tar_workspace()</code>, or <code>tar_board_code()</code> from the board).</li>
-</ul>
-<p><strong>Security and sharing</strong></p>
-<ul>
-<li><strong>Less room for leaks.</strong> Exploration happens in the console, so what you look at isn’t saved into a shared file. Results live in the store, which stays out of git, and secrets come from environment variables (<code>.Renviron</code> in R) instead of being written into code. The report contains only the results it reads on purpose. This doesn’t make leaks impossible, but sharing the code no longer means sharing the data.</li>
-</ul>
-</section>
-<section id="the-two-loops-resolved" class="level2" data-number="6.6">
-<h2 data-number="6.6" class="anchored" data-anchor-id="the-two-loops-resolved"><span class="header-section-number">6.6</span> The two loops, resolved</h2>
-<ul>
-<li><strong>Loop type 1 (meaningful comparison) becomes a fork in the graph.</strong> Different models, parameters or subsets become branches (in {targets}, <code>pattern = map(...)</code> or <code>tar_map()</code>). The comparison is part of the analysis: it is cached, visible as sibling nodes on the board, and reproducible. You stop overwriting cells and start keeping the alternatives side by side.</li>
-<li><strong>Loop type 2 (finding your way) moves outside, where it belongs.</strong> It lives in the console, a scratch file or the conversation with the AI. The pipeline only receives the result. Caching is what makes this cheap: when you tweak one step, only that step and what depends on it rerun. You no longer pay the notebook’s “run everything from the top” cost for exploring. Trial and error stops costing compute and stops leaving residue in the record.</li>
-</ul>
-</section>
-<section id="the-report-freed-from-the-code" class="level2" data-number="6.7">
-<h2 data-number="6.7" class="anchored" data-anchor-id="the-report-freed-from-the-code"><span class="header-section-number">6.7</span> The report, freed from the code</h2>
-<p>Once the logic lives in the DAG, the notebook can go back to what it does best: being the <strong>final report</strong>. The document becomes one more node in the graph (<code>tar_quarto()</code> in R). It reads finished results, holds no computation of its own, and rerenders only when something it uses changes. Code is either factored out entirely (a report for readers focused on results and text) or included on purpose where it is the subject (a discussion of the method). Nobody has to scroll past setup chunks to find the paragraph that matters.</p>
+<p>The two loops from <a href="03-dag.html" class="quarto-xref"><span>Chapter 3</span></a> fall into place too: comparisons become forks in the graph, and trial and error stays in the console or the chat. And the notebook goes back to being the report, one more node in the graph, as <a href="05-report.html" class="quarto-xref"><span>Chapter 5</span></a> showed.</p>
 
 
 <div id="refs" class="references csl-bib-body hanging-indent" role="list" style="display: none">
