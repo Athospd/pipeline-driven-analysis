@@ -70,3 +70,6 @@ pre.sourceCode, div.sourceCode { border: none; border-radius: 6px; }
 .tb-diagram text.zone-label { font-size: 12px; font-weight: 600; fill: $primary; }
 .tb-diagram .node.plain rect { fill: none; stroke: none; }
 .tb-diagram .node.plain text { font-size: 15px; }
+
+// A little air between chapters in the sidebar; wrapped titles stay tight.
+#quarto-sidebar .sidebar-item { margin-bottom: 0.6rem; }
