@@ -75,3 +75,9 @@ pre.sourceCode, div.sourceCode { border: none; border-radius: 6px; }
 #quarto-sidebar .sidebar-item { margin-bottom: 0.6rem; }
 // A little room between a figure's caption and the text after it.
 div.quarto-figure { margin-bottom: 2rem; }
+
+// Status marks in the At a glance tables, in theme colours instead of emoji.
+.st { display: inline-block; width: 1.3em; height: 1.3em; line-height: 1.3em; border-radius: 50%; text-align: center; font-size: 0.8em; font-weight: 700; color: $body-bg; vertical-align: 0.1em; }
+.st-yes { background: $primary; }
+.st-part { background: $secondary; }
+.st-no { background: #a0522d; }
