@@ -245,28 +245,28 @@ div.csl-indent {
 <ol type="1">
 <li><strong>The loop of comparison.</strong> You go back to a point in the code, change something and rerun it, in order to make a real comparison that adds value to the analysis, such as testing different ML models. This loop can be untangled and recast without a loop by <strong>forking</strong>. For example:
 <ul>
-<li>fitting a logistic regression, a random forest and XGBoost on the same training set and comparing their AUC;</li>
-<li>running the same model with and without outlier removal, to show how much the outliers move the estimates;</li>
-<li>comparing imputation strategies for missing values (drop rows, median, multiple imputation) before the final model;</li>
-<li>repeating the analysis per region, per year or per customer segment;</li>
-<li>a sensitivity analysis: rerunning the result with different cut-offs, priors or time windows.</li>
+<li>fitting a logistic regression, a random forest and XGBoost on the same training set and comparing their AUC</li>
+<li>running the same model with and without outlier removal, to show how much the outliers move the estimates</li>
+<li>comparing imputation strategies for missing values (drop rows, median, multiple imputation) before the final model</li>
+<li>repeating the analysis per region, per year or per customer segment</li>
+<li>a sensitivity analysis: rerunning the result with different cut-offs, priors or time windows</li>
 </ul>
 In each case, every version is a result you want to keep and show side by side, so each one becomes a branch of the graph rather than an overwrite of the previous run.</li>
 <li><strong>The loop of finding your way.</strong> You keep iterating with an experimental mindset: trial and error, or undoing something you regret. This is how a data scientist naturally analyses data, but these iterations add nothing to the analysis, and what was done in them isn’t worth tracking. It is simply the person building a path towards a goal as they go. This loop <strong>has to live outside the notebook</strong>. The notebook didn’t cause it. The notebook just gets damaged and dirty as a side effect of how people naturally work with code. For example:
 <ul>
-<li>fixing a date column that failed to parse, then fixing the column’s time zone, then the locale;</li>
-<li>trying three ways to reshape a table until it has the shape the next step needs;</li>
-<li>adjusting a plot’s colours, labels and axis limits until it reads well;</li>
-<li>writing a join, finding duplicated rows, going back to fix the key, and running it again;</li>
-<li>filtering the data to a strange case to understand it, then removing the filter;</li>
-<li>typos, wrong column names, the package you forgot to load.</li>
+<li>fixing a date column that failed to parse, then fixing the column’s time zone, then the locale</li>
+<li>trying three ways to reshape a table until it has the shape the next step needs</li>
+<li>adjusting a plot’s colours, labels and axis limits until it reads well</li>
+<li>writing a join, finding duplicated rows, going back to fix the key, and running it again</li>
+<li>filtering the data to a strange case to understand it, then removing the filter</li>
+<li>typos, wrong column names, the package you forgot to load</li>
 </ul>
-None of these attempts matters once the step works. Only the final version belongs in the analysis; the path to it doesn’t.</li>
+None of these attempts matters once the step works. Only the final version belongs in the analysis, not the path to it.</li>
 </ol>
 <div id="fig-loop-to-dag" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-loop-to-dag-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<svg class="tb-diagram" viewbox="0 0 780 300" role="img" aria-label="On the left, a notebook analysis where the model step loops back on itself to try another model, and the preparation step has a dashed loop of trial and error. On the right, the same analysis as a DAG: data, then prep, then three model branches side by side, joined by a compare step; the trial and error sits outside the graph.">
+<svg class="tb-diagram" viewbox="0 0 780 300" role="img" aria-label="On the left, a notebook analysis where the model step loops back on itself to try another model, and the preparation step has a dashed loop of trial and error. On the right, the same analysis as a DAG: data, then prep, then three model branches side by side, joined by a compare step. The trial and error sits outside the graph.">
   <defs>
     <marker id="ah" viewbox="0 0 10 10" refx="9" refy="5" markerwidth="7" markerheight="7" orient="auto-start-reverse"><path class="head" d="M0,0 L10,5 L0,10 z"></path></marker>
     <marker id="ah-loop" viewbox="0 0 10 10" refx="9" refy="5" markerwidth="7" markerheight="7" orient="auto-start-reverse"><path class="head-loop" d="M0,0 L10,5 L0,10 z"></path></marker>
@@ -320,7 +320,7 @@ Figure&nbsp;3.1: The same analysis twice. A comparison loop (1) is unrolled into
 </figure>
 </div>
 <p>Whatever the nature of the loop, it can always be factored out of the analysis workflow: a comparison loop is unrolled into forks, and an exploration loop moves outside, leaving only its final result. What remains has no loops, which makes it a DAG.</p>
-<p>That matters for control. A DAG can be drawn, read and checked: every step has a name, every result has a known origin, and the effect of any change can be traced before it happens. A pile of scripts can’t be summarised like that; a graph can. Seeing the analysis as a DAG is the first step to taking control of it back, whoever or whatever writes the code.</p>
+<p>That matters for control. A DAG can be drawn, read and checked: every step has a name, every result has a known origin, and the effect of any change can be traced before it happens. A pile of scripts can’t be summarised like that, but a graph can. Seeing the analysis as a DAG is the first step to taking control of it back, whoever or whatever writes the code.</p>
 <section id="what-about-the-data-science-cycle" class="level2" data-number="3.1">
 <h2 data-number="3.1" class="anchored" data-anchor-id="what-about-the-data-science-cycle"><span class="header-section-number">3.1</span> What about the data science cycle?</h2>
 <p>If you’re part of the R community, you know the picture below: the data science cycle from <em>R for Data Science</em> <span class="citation" data-cites="wickham2023r4ds">(<a href="references.html#ref-wickham2023r4ds" role="doc-biblioref">Wickham et al. 2023</a>)</span>. So after a chapter about removing loops, you might be asking yourself: what about the loop in the data science cycle?</p>
@@ -371,12 +371,12 @@ Figure&nbsp;3.1: The same analysis twice. A comparison loop (1) is unrolled into
 </svg>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-r4ds-cycle-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;3.2: Top: the data science cycle from <span class="citation" data-cites="wickham2023r4ds">Wickham et al. (<a href="references.html#ref-wickham2023r4ds" role="doc-biblioref">2023</a>)</span>. Bottom: the pipeline that cycle leaves behind. The cycle describes how the analyst’s understanding grows; the DAG records what that understanding produced.
+Figure&nbsp;3.2: Top: the data science cycle from <span class="citation" data-cites="wickham2023r4ds">Wickham et al. (<a href="references.html#ref-wickham2023r4ds" role="doc-biblioref">2023</a>)</span>. Bottom: the pipeline that cycle leaves behind. The cycle describes how the analyst’s understanding grows, and the DAG records what that understanding produced.
 </figcaption>
 </figure>
 </div>
-<p>That cycle is still right, and nothing in this book asks you to give it up. The loop in its middle is not one of the loops we factored out above. It doesn’t describe the code; it describes <strong>you</strong>: how understanding grows, one question at a time. You look at a plot, it suggests a transformation; the model’s residuals send you back to the plot. That loop lives in your head, and it should.</p>
-<p>What the pipeline changes is what each turn of the cycle leaves behind. In a notebook, every turn rewrites or appends cells, and the history of your thinking gets tangled with the code that produces the results. In a pipeline, each turn either stays in the console, when it was just trial and error, or lands in the graph as something worth keeping: a new transformation, a plot, another model branch to compare. The cycle is how you build the DAG; the DAG is what the cycle leaves behind. You keep iterating as freely as ever, and the record of what you found stays clean.</p>
+<p>That cycle is still right, and nothing in this book asks you to give it up. The loop in its middle is not one of the loops we factored out above. It doesn’t describe the code. It describes <strong>you</strong>: how understanding grows, one question at a time. You look at a plot, it suggests a transformation, and the model’s residuals send you back to the plot. That loop lives in your head, and it should.</p>
+<p>What the pipeline changes is what each turn of the cycle leaves behind. In a notebook, every turn rewrites or appends cells, and the history of your thinking gets tangled with the code that produces the results. In a pipeline, each turn either stays in the console, when it was just trial and error, or lands in the graph as something worth keeping: a new transformation, a plot, another model branch to compare. The cycle is how you build the DAG, and the DAG is what the cycle leaves behind. You keep iterating as freely as ever, and the record of what you found stays clean.</p>
 
 
 <div id="refs" class="references csl-bib-body hanging-indent" role="list" style="display: none">

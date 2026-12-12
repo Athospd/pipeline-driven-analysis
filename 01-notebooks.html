@@ -220,24 +220,24 @@ ul.task-list li input[type="checkbox"] {
 <p>That way of working also took something from us, quietly: control. Not all at once, and not because anyone was careless, but because the notebook hides exactly what you need to stay in charge of an analysis: what depends on what, what state the results came from, and which version is the real one. These are the problems it brought:</p>
 <p><strong>Organization</strong></p>
 <ul>
-<li>loose chunks of code;</li>
-<li>missing or loose headers and markdown;</li>
-<li>chains and forks of notebooks loose in a folder, with outdated versions mixed in among the working ones and nothing recording how they depend on each other.</li>
+<li>loose chunks of code</li>
+<li>missing or loose headers and markdown</li>
+<li>chains and forks of notebooks loose in a folder, with outdated versions mixed in among the working ones and nothing recording how they depend on each other</li>
 </ul>
 <p><strong>Reproducibility</strong></p>
 <ul>
-<li>circular references that make the work impossible to reproduce;</li>
-<li>relationships and dependencies between assets that no person can keep track of;</li>
-<li>the need to run everything from the start and rebuild it all from scratch, which wastes time and computation.</li>
+<li>circular references that make the work impossible to reproduce</li>
+<li>relationships and dependencies between assets that no person can keep track of</li>
+<li>the need to run everything from the start and rebuild it all from scratch, which wastes time and computation</li>
 </ul>
 <p><strong>Engineering</strong></p>
 <ul>
-<li>code that is hard to put under version control and hard to promote to production;</li>
-<li>no room for standard engineering practices: documentation, unit tests, logging, profiling, debugging.</li>
+<li>code that is hard to put under version control and hard to promote to production</li>
+<li>no room for standard engineering practices: documentation, unit tests, logging, profiling, debugging</li>
 </ul>
 <p><strong>Security and sharing</strong></p>
 <ul>
-<li>passwords, tokens and personal or sensitive data left in the file, ready to leak.</li>
+<li>passwords, tokens and personal or sensitive data left in the file, ready to leak</li>
 </ul>
 <p>The advantages were still real, though, and we couldn’t give them up:</p>
 <ul>
@@ -316,7 +316,7 @@ Figure&nbsp;1.1: The <code>lab/</code> folder redrawn as the graph it really is.
 </ul>
 <p><strong>Reproducibility</strong></p>
 <ul>
-<li><strong>Live state becomes hidden state.</strong> Memory that persists between cells is what makes exploring fast, but it also means a result can depend on a cell that was run, edited, deleted or run out of order. This is where the circular references and results nobody can reproduce come from. The notebook shows the code; it doesn’t show what is in memory.</li>
+<li><strong>Live state becomes hidden state.</strong> Memory that persists between cells is what makes exploring fast, but it also means a result can depend on a cell that was run, edited, deleted or run out of order. This is where the circular references and results nobody can reproduce come from. The notebook shows the code, but not what is in memory.</li>
 <li><strong>“Restart and run all”, just to be safe.</strong> Everyone knows the move: you change one cell, and since you can’t tell what else it affects, you rerun the whole notebook from the start, waiting minutes or hours for steps that didn’t change. The cause is the readable order itself. The top-to-bottom layout suggests the analysis is a line, but the real dependencies form a graph: one cell reads from three earlier ones and skips the rest. The page doesn’t record any of this, so nobody can tell what depends on what, and rerunning everything becomes the only safe option.</li>
 </ul>
 <p><strong>Engineering</strong></p>

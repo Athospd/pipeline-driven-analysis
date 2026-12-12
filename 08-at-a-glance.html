@@ -243,7 +243,7 @@ ul.task-list li input[type="checkbox"] {
 <tbody>
 <tr class="odd">
 <td>Immediate feedback, right under the code</td>
-<td>Run a cell, see the table, plot or error below it; objects stay in memory to poke at.</td>
+<td>Run a cell, see the table, plot or error below it. Objects stay in memory to poke at.</td>
 <td>➖ targetsboard shows each target’s value, settings and code with one click, and the statuses update live during a run. Exploring still happens in the console (<code>tar_load()</code> the inputs, try things), one step removed from the graph. Seeing a change means a <code>tar_make()</code>, though caching keeps it short.</td>
 </tr>
 <tr class="even">
@@ -253,7 +253,7 @@ ul.task-list li input[type="checkbox"] {
 </tr>
 <tr class="odd">
 <td>Almost no entry cost</td>
-<td>Open a file and start; nothing to design first.</td>
+<td>Open a file and start, with nothing to design first.</td>
 <td>➖ The AI writes and maintains the structure, and targetfy converts an existing notebook with checked equivalence. You still need a project folder, an agent you trust, and the habit of thinking in steps.</td>
 </tr>
 <tr class="even">
@@ -288,12 +288,12 @@ ul.task-list li input[type="checkbox"] {
 <tr class="odd">
 <td><strong>Organization:</strong> loose chunks, missing headers</td>
 <td>Nothing has to be designed first, so nothing ever is.</td>
-<td>✅ Each step is a named function and target; the graph is the outline.</td>
+<td>✅ Each step is a named function and target, and the graph is the outline.</td>
 </tr>
 <tr class="even">
 <td><strong>Organization:</strong> notebooks loose in a folder (<code>01-dataprep</code>, <code>3-train-xgb-FINAL</code>, …)</td>
 <td>A big notebook gets split, and dependencies become a numbering convention plus intermediate files.</td>
-<td>✅ One <code>_targets.R</code> records every chain and fork; intermediate files are tracked targets; the board shows what’s outdated; git keeps the history instead of <code>-v2</code> copies.</td>
+<td>✅ One <code>_targets.R</code> records every chain and fork. Intermediate files are tracked targets, the board shows what’s outdated, and git keeps the history instead of <code>-v2</code> copies.</td>
 </tr>
 <tr class="odd">
 <td><strong>Reproducibility:</strong> hidden state and circular references</td>
@@ -302,7 +302,7 @@ ul.task-list li input[type="checkbox"] {
 </tr>
 <tr class="even">
 <td><strong>Reproducibility:</strong> dependencies nobody can track</td>
-<td>The page looks like a line; the real dependency graph isn’t recorded.</td>
+<td>The page looks like a line, but the real dependency graph isn’t recorded.</td>
 <td>✅ targets builds the graph from the code itself, and the board answers “why is this outdated?”</td>
 </tr>
 <tr class="odd">
@@ -312,13 +312,13 @@ ul.task-list li input[type="checkbox"] {
 </tr>
 <tr class="even">
 <td><strong>Engineering:</strong> hard to version and to deploy</td>
-<td>Code, outputs and metadata share one file; diffs are noise; production means a rewrite.</td>
-<td>✅ Plain-text code with results kept in the store; <code>tar_make()</code> runs in CI or on a schedule. What you developed is what you deploy.</td>
+<td>Code, outputs and metadata share one file. Diffs are noise, and production means a rewrite.</td>
+<td>✅ Plain-text code with results kept in the store, and <code>tar_make()</code> runs in CI or on a schedule. What you developed is what you deploy.</td>
 </tr>
 <tr class="odd">
 <td><strong>Engineering:</strong> no documentation, tests, logging, profiling or debugging</td>
 <td>A cell isn’t a unit: it reads and writes global state.</td>
-<td>✅ Functions take roxygen docs and testthat tests; the metadata logs time, warnings and errors per target; <code>tar_workspace()</code> / <code>tar_board_code()</code> reproduce a failure. ⚠️ Memory profiling per target isn’t recorded by targets.</td>
+<td>✅ Functions take roxygen docs and testthat tests. The metadata logs time, warnings and errors per target, and <code>tar_workspace()</code> / <code>tar_board_code()</code> reproduce a failure. ⚠️ Memory profiling per target isn’t recorded by targets.</td>
 </tr>
 <tr class="even">
 <td><strong>Security and sharing:</strong> secrets and sensitive data left in the file</td>
