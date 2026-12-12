@@ -214,7 +214,7 @@
     "href": "09-conclusion.html",
     "title": "9  In one sentence",
     "section": "",
-    "text": "AI took control of data analysis away from us by producing more than we can follow, and the pipeline gives it back by turning all that output into a graph a human can read, check and steer.\nThe tools make that practical. AI removes the cost of writing and maintaining the pipeline, targetfy removes the cost of starting one, and targetsboard removes the distance between the code and its output. What remains is the DAG’s rigour with the notebook’s immediacy: the work stays in a structure people can control, and the notebook goes back to being the report, for humans.",
+    "text": "AI took control of data analysis away from us by producing more than we can follow, and the pipeline gives it back by turning all that output into a graph a human can read, check and steer.\nThe tools make that practical. AI removes the cost of writing and maintaining the pipeline, and targetsboard removes the distance between the code and its output. What remains is the DAG’s rigour with the notebook’s immediacy: the work stays in a structure people can control, and the notebook goes back to being the report, for humans.",
     "crumbs": [
       "<span class='chapter-number'>9</span>  <span class='chapter-title'>In one sentence</span>"
     ]
