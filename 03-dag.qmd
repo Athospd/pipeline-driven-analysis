@@ -81,7 +81,7 @@ That matters for control. A DAG can be drawn, read and checked: every step has a
 
 ## What about the data science cycle?
 
-If you learned data science in R, you probably carry a picture in your head: the cycle from *R for Data Science* [@wickham2023r4ds]. You import the data, tidy it, and then go round and round between transforming, visualising and modelling until you understand it, before communicating what you found.
+If you're part of the R community, chances are you've met the picture below: maybe in your first weeks with the tidyverse, on a workshop slide, or on the first pages of *R for Data Science* [@wickham2023r4ds], the book many of us learned from. It has stuck with a whole generation of R users, and for good reason. So after a chapter about removing loops, you might be asking yourself: what about the loop in the data science cycle?
 
 ::: {#fig-r4ds-cycle}
 
