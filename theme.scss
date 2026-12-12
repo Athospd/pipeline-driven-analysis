@@ -90,3 +90,6 @@ code, pre { font-variant-ligatures: none; }
 
 // Boxes sit beside the floated cover instead of running under it.
 .callout { overflow: hidden; }
+
+// The pitch video in the Preface: full width, rounded like the screenshots.
+video.pitch { width: 100%; height: auto; border-radius: 6px; margin: 0.5rem 0 1.5rem; }

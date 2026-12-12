@@ -4,6 +4,8 @@ project:
   render:
     - "*.qmd"
     - "!demo/"
+  resources:
+    - images/pitch.mp4
 
 book:
   title: "Pipeline-driven data analysis in the AI era"

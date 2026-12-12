@@ -18,7 +18,9 @@ If you just want to get going, open an AI agent in your project folder and ask:
 
 > Read about {targets} and targetsboard, and make me an EDA of `my_data.csv` using them. Then launch the board.
 
-<!-- GIF placeholder: a pipeline-driven analysis performed with AI, targetfy and targetsboard -->
+```{=html}
+<video class="pitch" src="images/pitch.mp4" autoplay muted loop playsinline aria-label="Claude is asked to build an ML pipeline that predicts customer churn. The pipeline appears on targetsboard step by step, runs, and the board previews the ROC curves, a model comparison table and a Quarto report."></video>
+```
 
 If this illustration has made you want to adopt it as your main data analysis workflow from now on, you can skip this book. If you still can't see yourself letting go of your good old notebook companion, this read is for you.  
 
