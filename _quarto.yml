@@ -9,6 +9,8 @@ book:
   title: "Pipeline-driven data analysis in the AI era"
   subtitle: "with applications in R"
   author: "Athos Petri Damiani"
+  cover-image: images/cover.webp
+  cover-image-alt: "Sketch of a small olive-green bird on a leafy branch, with a pale sun, mountains and water behind it"
   date: 2026-12-12
   description: "Why pipelines give humans back control over AI-scale data analysis."
   site-url: https://athospd.github.io/pipeline-driven-analysis/
