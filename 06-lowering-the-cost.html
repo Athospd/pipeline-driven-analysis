@@ -285,7 +285,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <p>This also settles the one-shot case. Overengineering means paying more for structure than it returns. When the structure costs almost nothing to produce, that argument goes away: a pipeline for a quick investigation takes about as long to get as a notebook. And even a one-off analysis gets something back from it:</p>
 <ul>
 <li><strong>Investigations are rarely one-shot.</strong> “Just this once” turns into “can you rerun it with last month’s data?” or “what if we exclude this group?”. With a pipeline, that’s a small edit and a partial rerun, not a hunt through an old notebook.</li>
-<li><strong>The exploration itself is iterative.</strong> Even within a single afternoon, caching means each change reruns only what it touches, so the pipeline pays off before the question is even answered.</li>
+<li><strong>The exploration itself is iterative.</strong> You rerun after every change, many times in a single afternoon, and caching means each rerun recomputes only what the change touches. You can prompt the AI freely, try things and throw them away, without fear of losing what already works. The pipeline pays off before the question is even answered.</li>
 <li><strong>The answer can be checked.</strong> A one-off conclusion still informs a decision. The graph shows exactly how it was reached, so someone else can trust it, challenge it or reproduce it.</li>
 <li><strong>Nothing to clean up afterwards.</strong> If the work does turn out to matter, it’s already in a shape that can be shared, versioned and deployed. Nobody has to rewrite it later.</li>
 </ul>
