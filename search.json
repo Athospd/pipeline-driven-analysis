@@ -54,7 +54,7 @@
     "href": "04-report.html#a-report-anywhere-one-prompt-away",
     "title": "4  Notebooks belong to the report",
     "section": "",
-    "text": "A data-quality report right after cleaning, to check with the data owner that the inputs make sense before any modelling starts.\nA model-comparison report after the training fork, for the team to choose between the logistic regression, the random forest and XGBoost.\nA one-page summary for the client at the end, with no code at all.\nA methods appendix for a reviewer, showing the code of exactly the steps they need to audit.\n\n\n\n\nAdd a data-quality report after sales: row counts per region and month, missing values, and the refunds share.\n\n\ntarchetypes::tar_quarto(quality_report, \"quality.qmd\")",
+    "text": "A data-quality report right after cleaning, to check with the data owner that the inputs make sense before any modelling starts.\nA model-comparison report after the training fork, for the team to choose between the logistic regression, the random forest and XGBoost.\nA one-page summary for the client at the end, with no code at all.\nA methods appendix for a reviewer, showing the code of exactly the steps they need to audit.\n\n\n\n\nAdd a data-quality report after sales: row counts per region and month, missing values, and the range of amounts per region.\n\n\ntarchetypes::tar_quarto(quality_report, \"quality.qmd\")",
     "crumbs": [
       "<span class='chapter-number'>4</span>  <span class='chapter-title'>Notebooks belong to the report</span>"
     ]

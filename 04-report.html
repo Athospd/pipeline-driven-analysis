@@ -270,7 +270,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <p>Each report reads only the targets it needs, so it rerenders only when they change. A change to the final model doesn’t rebuild the data-quality report, and a fix to the cleaning step updates everything downstream, reports included.</p>
 <p>Adding one is a single request to the agent:</p>
 <blockquote class="blockquote">
-<p>Add a data-quality report after <code>sales</code>: row counts per region and month, missing values, and the refunds share.</p>
+<p>Add a data-quality report after <code>sales</code>: row counts per region and month, missing values, and the range of amounts per region.</p>
 </blockquote>
 <p>The agent writes a short <code>quality.qmd</code> that reads <code>sales</code> with <code>tar_read()</code>, and adds one line to the pipeline:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>tarchetypes<span class="sc">::</span><span class="fu">tar_quarto</span>(quality_report, <span class="st">"quality.qmd"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
