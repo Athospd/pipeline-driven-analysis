@@ -271,7 +271,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <ul>
 <li><strong>Keep the notebook for the report.</strong> The analysis lives in the pipeline, and the document only tells the story.</li>
 <li><strong>Code is a choice, not a leftover.</strong> Fold it, move it out of the document, or show it on purpose where it is the subject.</li>
-<li><strong>The report is just another node.</strong> With <code>tar_quarto()</code>, it reads finished results with <code>tar_read()</code>, holds no computation of its own, and rerenders only when something it uses changes.</li>
+<li><strong>The report is just another node.</strong> It reads finished results from the pipeline, holds no computation of its own, and rerenders only when something it uses changes. For instance, in R with {targets}, <code>tar_quarto()</code> adds the report to the pipeline, and it reads the results with <code>tar_read()</code>.</li>
 </ul>
 </section>
 <section id="a-report-anywhere-one-prompt-away" class="level2" data-number="5.2">
