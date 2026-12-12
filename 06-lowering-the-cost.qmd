@@ -8,6 +8,8 @@ Before the details, the short version. To be honest, the quickest way to get sta
 
 > Read about {targets} and targetsboard, and make me an EDA of `my_data.csv` using them. Then launch the board.
 
+You don't even need a dataset of your own to try it out: ask the agent to use one of R's built-in datasets, such as `airquality`, instead of `my_data.csv`.
+
 ## The trade that used to be unfair
 
 Notebooks won because they shortened the feedback loop. Pipeline tools offered more (a real dependency graph, caching, reproducibility), but you paid up front:
