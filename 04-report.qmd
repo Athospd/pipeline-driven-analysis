@@ -1,5 +1,40 @@
 # Notebooks belong to the report
 
-Notebooks are remarkably good for final reports. But storytelling is partly an illusion: during development we usually don't want storytelling or flowing prose. In a report, code serves one of two purposes. Either we want to show the code and discuss or evaluate it, or we want it out of the way so we can focus on the outputs and the text. We rarely want both, and the code ends up in the way: readers scroll and skip a good part of the report to find the part that matters.
+Notebooks are remarkably good for final reports. But the storytelling they promise is partly an illusion:
 
-The DAG approach solves this. Keep the notebook for the report, and let the code be folded or moved out of the document.
+- **Development doesn't want a story.** While building the analysis, we want quick results, not flowing prose. The narrative only makes sense at the end, once we know what we found.
+- **Readers want one of two things from the code.** Either they want to see it, to discuss or evaluate the method, or they want it out of the way, to focus on the outputs and the text. They rarely want both.
+- **So the code gets in the way.** Most notebooks mix both and serve neither. Readers scroll past setup chunks and helper code to find the paragraph that matters.
+
+The DAG approach solves this:
+
+- **Keep the notebook for the report.** The analysis lives in the pipeline; the document only tells the story.
+- **Code is a choice, not a leftover.** Fold it, move it out of the document, or show it on purpose where it is the subject.
+- **The report is just another node.** With `tar_quarto()`, it reads finished results with `tar_read()`, holds no computation of its own, and rerenders only when something it uses changes.
+
+<!-- Image placeholder: a pipeline drawn in the book's palette, faded to pale beige and grey on the warm paper background, with the report nodes highlighted in sage green: an "EDA report" right after the cleaning step, a "model comparison" report after the training fork, and the "final report" for the client at the end. Thin sage edges show what each report reads from the pipeline. -->
+
+## A report anywhere, one prompt away
+
+In a notebook, the report and the analysis are the same file, so there is only ever one report, and it sits at the end. In a pipeline, a report is a node like any other, so it can be plugged in at any point of the graph, wherever someone needs to read the results so far:
+
+- **A data-quality report right after cleaning**, to check with the data owner that the inputs make sense before any modelling starts.
+- **A model-comparison report after the training fork**, for the team to choose between the logistic regression, the random forest and XGBoost.
+- **A one-page summary for the client at the end**, with no code at all.
+- **A methods appendix for a reviewer**, showing the code of exactly the steps they need to audit.
+
+Each report reads only the targets it needs, so it rerenders only when they change. A change to the final model doesn't rebuild the data-quality report, and a fix to the cleaning step updates everything downstream, reports included.
+
+Adding one is a single request to the agent:
+
+> Add a data-quality report after `sales`: row counts per region and month, missing values, and the refunds share.
+
+The agent writes a short `quality.qmd` that reads `sales` with `tar_read()`, and adds one line to the pipeline:
+
+```r
+tarchetypes::tar_quarto(quality_report, "quality.qmd")
+```
+
+`tar_quarto()` finds the `tar_read()` calls in the document and connects the report to `sales` in the graph. On the board, the new node appears right next to the step it describes.
+
+Reports stop being one big document written at the end. They become checkpoints placed exactly where someone needs to read the analysis, each one a prompt away.
