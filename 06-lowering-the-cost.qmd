@@ -15,7 +15,7 @@ So the comparison was never "DAG vs. notebook". It was "a DAG plus all that fric
 
 ## AI takes on the framework's cognitive load
 
-The analyst no longer needs to master the framework. They need to understand the idea: their analysis is a DAG of steps. An agent that knows the framework writes the step definitions, chooses how to branch, picks storage formats, factors steps into functions, and keeps the pipeline definition in sync as the analysis grows (in R with {targets}: the `tar_target()` calls and `_targets.R`). The analyst states the intent ("fit these three models on each region and compare them"). The agent produces the graph.
+The analyst no longer needs to master the framework. They need to understand the idea: their analysis is a DAG of steps. An AI agent that knows the framework writes the step definitions, chooses how to branch, picks storage formats, factors steps into functions, and keeps the pipeline definition in sync as the analysis grows (in R with {targets}: the `tar_target()` calls and `_targets.R`). The analyst states the intent ("fit these three models on each region and compare them"). The agent produces the graph.
 
 Maintenance, the cost that never went away before, mostly goes away now. Renaming a step, splitting one, adding a branch or wiring a new dependency becomes a one-sentence request rather than a refactor.
 
