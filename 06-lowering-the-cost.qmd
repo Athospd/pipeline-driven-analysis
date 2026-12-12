@@ -82,6 +82,40 @@ Then the follow-up comes, as it always does: *"Can you leave out refunds?"* The 
 
 The cultural barrier is real: nobody wakes up thinking their code is a DAG. [targetfy](https://github.com/Athospd/targetfy) [@damiani2026targetfy] doesn't ask them to. They keep exploring the way they always have, in a script or a notebook (`.R`, `.qmd`, `.Rmd`, `.ipynb`), and convert it once it holds something worth keeping. targetfy turns it into an equivalent `_targets.R` plus functions. It **checks the result by running both versions and comparing their outputs**, so the switch costs nothing in trust. Then it offers improvements: branching, storage formats, parallel workers, rendering the report.
 
+::: {#fig-targetfy}
+
+```{=html}
+<svg class="tb-diagram mono" viewBox="0 0 640 190" role="img" aria-label="On the left, a script with two lines: a gets 1, b gets a. An arrow labelled targetfy points right to a pipeline of two steps, a then b. targetfy runs both versions and checks that a and b come out the same.">
+  <defs>
+    <marker id="tf-ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="head" d="M0,0 L10,5 L0,10 z"/></marker>
+    <marker id="tf-ah-primary" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path class="head-primary" d="M0,0 L10,5 L0,10 z"/></marker>
+  </defs>
+
+  <!-- Left: the script -->
+  <text class="title" x="110" y="22">A script</text>
+  <g class="node file"><rect x="30" y="55" width="160" height="80" rx="6"/></g>
+  <text x="58" y="83" style="text-anchor: start">a &lt;- 1</text>
+  <text x="58" y="109" style="text-anchor: start">b &lt;- a</text>
+
+  <!-- Middle: targetfy -->
+  <path class="untangle" d="M215,95 H300" marker-end="url(#tf-ah-primary)"/>
+  <text class="note" x="257" y="80">targetfy</text>
+
+  <!-- Right: the DAG -->
+  <text class="title" x="470" y="22">A pipeline</text>
+  <g class="node"><rect x="380" y="78" width="60" height="34" rx="6"/><text x="410" y="95">a</text></g>
+  <g class="node"><rect x="500" y="78" width="60" height="34" rx="6"/><text x="530" y="95">b</text></g>
+  <path class="edge" d="M440,95 H498" marker-end="url(#tf-ah)"/>
+  <text class="note" x="470" y="140">tar_target(a, 1)</text>
+  <text class="note" x="470" y="157">tar_target(b, a)</text>
+
+  <text class="note" x="320" y="183">checked: both versions run, and a and b come out the same</text>
+</svg>
+```
+
+What targetfy does, at its smallest. Each assignment in the script becomes a step, and each variable a step reads becomes an edge. Both versions are run, and their results compared, before the pipeline replaces the script.
+:::
+
 This also teaches without lecturing. The analyst sees their own work redrawn as a graph, and the DAG perspective becomes something they discover rather than something they have to be convinced of.
 
 ## targetsboard puts the code back next to the output

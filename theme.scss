@@ -40,7 +40,7 @@ pre.sourceCode, div.sourceCode { border: none; border-radius: 6px; }
 ::selection { background: #d9e2cf; }
 
 // Diagrams drawn as inline SVG take their colours from the theme.
-.tb-diagram { width: 100%; height: auto; font-family: $font-family-base; }
+.tb-diagram { width: 100%; height: auto; font-family: $font-family-base; font-variant-ligatures: none; }
 .tb-diagram .node rect { fill: $code-bg; stroke: $primary; stroke-width: 1.5; }
 .tb-diagram .node.fork rect { fill: mix($primary, $body-bg, 18%); }
 .tb-diagram .node.ghost rect { fill: none; stroke: $secondary; stroke-dasharray: 4 3; }
