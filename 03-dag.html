@@ -271,14 +271,14 @@ div.csl-indent {
 
 <p>Every piece of data analysis code is actually a DAG. The loops we see in practice come in two kinds, and they are very different in nature:</p>
 <ol type="1">
-<li><strong>The loop of comparison.</strong> You go back to a point in the code, change something and rerun it, in order to make a real comparison that adds value to the analysis, such as testing different ML models. This loop can be untangled and recast without a loop by <strong>forking</strong>. For example:
+<li><strong>The comparison loop.</strong> You go back to a point in the code, change something and rerun it, in order to make a real comparison that adds value to the analysis, such as testing different ML models. This loop can be untangled and recast without a loop by <strong>forking</strong>. For example:
 <ul>
 <li>fitting a logistic regression, a random forest and XGBoost on the same training set and comparing their AUC</li>
 <li>running the same model with and without outlier removal, to show how much the outliers move the estimates</li>
 <li>a sensitivity analysis: rerunning the result with different cut-offs, priors or time windows</li>
 </ul>
 In each case, every version is a result you want to keep and show side by side, so each one becomes a branch of the graph rather than an overwrite of the previous run.</li>
-<li><strong>The loop of finding your way.</strong> You keep iterating with an experimental mindset: trial and error, or undoing something you regret. This is how a data scientist naturally analyses data, but these iterations add nothing to the analysis, and what was done in them isn’t worth tracking. It is simply the person building a path towards a goal as they go. This loop <strong>has to live outside the notebook</strong>. The notebook didn’t cause it. The notebook just gets damaged and dirty as a side effect of how people naturally work with code. For example:
+<li><strong>The exploration loop.</strong> You keep iterating with an experimental mindset: trial and error, or undoing something you regret. This is how a data scientist naturally analyses data, but these iterations add nothing to the analysis, and what was done in them isn’t worth tracking. It is simply the person building a path towards a goal as they go. This loop <strong>has to live outside the notebook</strong>. The notebook didn’t cause it. The notebook just gets damaged and dirty as a side effect of how people naturally work with code. For example:
 <ul>
 <li>fixing a date column that failed to parse, then fixing the column’s time zone, then the locale</li>
 <li>adjusting a plot’s colours, labels and axis limits until it reads well</li>
