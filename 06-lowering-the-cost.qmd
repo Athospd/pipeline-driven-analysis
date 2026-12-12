@@ -80,13 +80,13 @@ Then the follow-up comes, as it always does: *"Can you leave out refunds?"* The 
 
 ## targetfy is the way in: start where people already are
 
-The cultural barrier is real: nobody wakes up thinking their code is a DAG. targetfy doesn't ask them to. They keep exploring the way they always have, in a script or a notebook (`.R`, `.qmd`, `.Rmd`, `.ipynb`), and convert it once it holds something worth keeping. targetfy turns it into an equivalent `_targets.R` plus functions. It **checks the result by running both versions and comparing their outputs**, so the switch costs nothing in trust. Then it offers improvements: branching, storage formats, parallel workers, rendering the report.
+The cultural barrier is real: nobody wakes up thinking their code is a DAG. [targetfy](https://github.com/Athospd/targetfy) [@damiani2026targetfy] doesn't ask them to. They keep exploring the way they always have, in a script or a notebook (`.R`, `.qmd`, `.Rmd`, `.ipynb`), and convert it once it holds something worth keeping. targetfy turns it into an equivalent `_targets.R` plus functions. It **checks the result by running both versions and comparing their outputs**, so the switch costs nothing in trust. Then it offers improvements: branching, storage formats, parallel workers, rendering the report.
 
 This also teaches without lecturing. The analyst sees their own work redrawn as a graph, and the DAG perspective becomes something they discover rather than something they have to be convinced of.
 
 ## targetsboard puts the code back next to the output
 
-This is the notebook advantage pipelines lacked, and targetsboard restores it at the level of the graph:
+This is the notebook advantage pipelines lacked, and [targetsboard](https://github.com/Athospd/targetsboard) [@damiani2026targetsboard] restores it at the level of the graph:
 
 - **The DAG is live.** Statuses update while the pipeline runs, so you watch your analysis build itself, step by step, the way you watched a notebook run cell by cell.
 - **Click a node and see its value**, its settings and the code of its function. That gives you code close to the output, organised by dependency instead of by scroll position.
