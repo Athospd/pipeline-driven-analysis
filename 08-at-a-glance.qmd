@@ -2,18 +2,18 @@
 
 The two tables below sum up the trade: what the notebook gave us, what it cost us in control, and how far the pipeline-driven approach goes in each case.
 
-Status in the last column: <span class="st st-yes" role="img" aria-label="solved">✓</span> solved or done better, <span class="st st-part" role="img" aria-label="partly">–</span> closes the gap partly, <span class="st st-no" role="img" aria-label="still lacking">!</span> still lacking.
+Status in the last column: <span class="status-mark st-yes" role="img" aria-label="solved">✓</span> solved or done better, <span class="status-mark st-part" role="img" aria-label="partly">–</span> closes the gap partly, <span class="status-mark st-no" role="img" aria-label="still lacking">!</span> still lacking.
 
 ## The notebook's advantages
 
 ::: {.glance}
 | Advantage | In the notebook | Pipeline-driven |
 | ---------------------- | ------------------------------ | ------------------------------------------------ |
-| Immediate feedback | Run a cell, see the result below it. Objects stay in memory. | <span class="st st-part" role="img" aria-label="partly">–</span> targetsboard shows each target's value and code in one click, with live statuses. Exploring still happens in the console, and caching keeps reruns short. |
-| Readable order | Cells run top to bottom, like a story. | <span class="st st-yes" role="img" aria-label="solved">✓</span> The graph shows the real order, at any level of detail. The story moves to the report. |
-| Almost no entry cost | Open a file and start. | <span class="st st-part" role="img" aria-label="partly">–</span> The AI writes the structure, and targetfy converts existing notebooks. You still need a project folder and the habit of thinking in steps. |
-| Code, text and results together | Notes, decisions and outputs share one file. | <span class="st st-no" role="img" aria-label="still lacking">!</span> The report keeps text and results together. During development, notes and decisions live apart from the code. |
-| One file to share | A rendered notebook is one document. | <span class="st st-yes" role="img" aria-label="solved">✓</span> So is the report. The board shares as one HTML page, and the pipeline is plain text in git. |
+| Immediate feedback | Run a cell, see the result below it. Objects stay in memory. | <span class="status-mark st-part" role="img" aria-label="partly">–</span> targetsboard shows each target's value and code in one click, with live statuses. Exploring still happens in the console, and caching keeps reruns short. |
+| Readable order | Cells run top to bottom, like a story. | <span class="status-mark st-yes" role="img" aria-label="solved">✓</span> The graph shows the real order, at any level of detail. The story moves to the report. |
+| Almost no entry cost | Open a file and start. | <span class="status-mark st-part" role="img" aria-label="partly">–</span> The AI writes the structure, and targetfy converts existing notebooks. You still need a project folder and the habit of thinking in steps. |
+| Code, text and results together | Notes, decisions and outputs share one file. | <span class="status-mark st-no" role="img" aria-label="still lacking">!</span> The report keeps text and results together. During development, notes and decisions live apart from the code. |
+| One file to share | A rendered notebook is one document. | <span class="status-mark st-yes" role="img" aria-label="solved">✓</span> So is the report. The board shares as one HTML page, and the pipeline is plain text in git. |
 :::
 
 ## The notebook's drawbacks
@@ -21,12 +21,12 @@ Status in the last column: <span class="st st-yes" role="img" aria-label="solved
 ::: {.glance}
 | Drawback | In the notebook | Pipeline-driven |
 | ---------------------- | ------------------------------ | ------------------------------------------------ |
-| **Organization:** loose chunks | Nothing has to be designed, so nothing is. | <span class="st st-yes" role="img" aria-label="solved">✓</span> Each step is a named function and target. The graph is the outline. |
-| **Organization:** a folder of numbered notebooks | Dependencies become a naming convention plus intermediate files. | <span class="st st-yes" role="img" aria-label="solved">✓</span> One pipeline records every chain and fork, and git replaces `-v2` copies. |
-| **Reproducibility:** hidden state | Results depend on cells run out of order, edited or deleted. | <span class="st st-yes" role="img" aria-label="solved">✓</span> Each target runs only from its declared inputs. |
-| **Reproducibility:** untracked dependencies | The real graph isn't recorded. | <span class="st st-yes" role="img" aria-label="solved">✓</span> The framework builds it from the code, and the board explains what's outdated. |
-| **Reproducibility:** "Restart and run all" | Nobody knows what a change affects, so everything reruns. | <span class="st st-yes" role="img" aria-label="solved">✓</span> Only outdated targets rerun, and you can see which first. |
-| **Engineering:** hard to version and deploy | Code, outputs and metadata share one file. Production means a rewrite. | <span class="st st-yes" role="img" aria-label="solved">✓</span> Plain-text code that runs in CI or on a schedule. What you develop is what you deploy. |
-| **Engineering:** no docs, tests, logs or debugging | A cell reads and writes global state. | <span class="st st-yes" role="img" aria-label="solved">✓</span> Functions take docs and tests, every step is logged, and failures are reproducible. <span class="st st-no" role="img" aria-label="still lacking">!</span> No memory profiling per target. |
-| **Security:** secrets left in the file | Outputs are saved, including whatever you printed. | <span class="st st-part" role="img" aria-label="partly">–</span> Results stay out of git and secrets come from the environment. Hard-coded tokens can still leak. |
+| **Organization:** loose chunks | Nothing has to be designed, so nothing is. | <span class="status-mark st-yes" role="img" aria-label="solved">✓</span> Each step is a named function and target. The graph is the outline. |
+| **Organization:** a folder of numbered notebooks | Dependencies become a naming convention plus intermediate files. | <span class="status-mark st-yes" role="img" aria-label="solved">✓</span> One pipeline records every chain and fork, and git replaces `-v2` copies. |
+| **Reproducibility:** hidden state | Results depend on cells run out of order, edited or deleted. | <span class="status-mark st-yes" role="img" aria-label="solved">✓</span> Each target runs only from its declared inputs. |
+| **Reproducibility:** untracked dependencies | The real graph isn't recorded. | <span class="status-mark st-yes" role="img" aria-label="solved">✓</span> The framework builds it from the code, and the board explains what's outdated. |
+| **Reproducibility:** "Restart and run all" | Nobody knows what a change affects, so everything reruns. | <span class="status-mark st-yes" role="img" aria-label="solved">✓</span> Only outdated targets rerun, and you can see which first. |
+| **Engineering:** hard to version and deploy | Code, outputs and metadata share one file. Production means a rewrite. | <span class="status-mark st-yes" role="img" aria-label="solved">✓</span> Plain-text code that runs in CI or on a schedule. What you develop is what you deploy. |
+| **Engineering:** no docs, tests, logs or debugging | A cell reads and writes global state. | <span class="status-mark st-yes" role="img" aria-label="solved">✓</span> Functions take docs and tests, every step is logged, and failures are reproducible. <span class="status-mark st-no" role="img" aria-label="still lacking">!</span> No memory profiling per target. |
+| **Security:** secrets left in the file | Outputs are saved, including whatever you printed. | <span class="status-mark st-part" role="img" aria-label="partly">–</span> Results stay out of git and secrets come from the environment. Hard-coded tokens can still leak. |
 :::

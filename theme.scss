@@ -77,10 +77,13 @@ pre.sourceCode, div.sourceCode { border: none; border-radius: 6px; }
 div.quarto-figure { margin-bottom: 2rem; }
 
 // Status marks in the At a glance tables, in theme colours instead of emoji.
-.st { display: inline-block; width: 1.3em; height: 1.3em; line-height: 1.3em; border-radius: 50%; text-align: center; font-size: 0.8em; font-weight: 700; color: $body-bg; vertical-align: 0.1em; }
-.st-yes { background: $primary; }
-.st-part { background: $secondary; }
-.st-no { background: #a0522d; }
+.status-mark.st-yes, .status-mark.st-part, .status-mark.st-no { display: inline-block; width: 1.3em; height: 1.3em; line-height: 1.3em; border-radius: 50%; text-align: center; font-size: 0.8em; font-weight: 700; color: $body-bg; vertical-align: 0.1em; }
+.status-mark.st-yes { background: $primary; }
+.status-mark.st-part { background: $secondary; }
+.status-mark.st-no { background: #a0522d; }
 
 // Smaller text in the At a glance tables.
 .glance table { font-size: 0.85rem; line-height: 1.45; }
+
+// Show code as typed: no <- or |> ligatures.
+code, pre { font-variant-ligatures: none; }
