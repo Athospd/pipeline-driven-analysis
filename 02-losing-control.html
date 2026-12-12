@@ -212,14 +212,8 @@ ul.task-list li input[type="checkbox"] {
 </nav>
 <div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
 <!-- margin-sidebar -->
-    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
-        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
-    <h2 id="toc-title">Table of contents</h2>
-   
-  <ul>
-  <li><a href="#the-other-extreme" id="toc-the-other-extreme" class="nav-link active" data-scroll-target="#the-other-extreme"><span class="header-section-number">2.1</span> The other extreme</a></li>
-  </ul>
-<div class="toc-actions"><ul><li><a href="https://github.com/Athospd/pipeline-driven-analysis/edit/main/02-losing-control.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/Athospd/pipeline-driven-analysis/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></nav>
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar zindex-bottom">
+        
     </div>
 <!-- main -->
 <main class="content" id="quarto-document-content" tabindex="-1">
@@ -249,17 +243,12 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
-<p>The notebook’s problems are a loss of control at human scale: one analyst, one folder, a few thousand lines nobody can untangle. AI multiplies that scale. Before looking at the remedy, it’s worth facing the most tempting answer to all of this: if AI can do the analysis, why worry at all? An agent can read the data, write the code, run it and hand over the report, and the analyst never needs to look at a script. On this view, the mess of the previous chapter is a problem that’s about to disappear.</p>
-<p>The objection gets one thing right: AI has made code cheap. An agent can produce ten notebooks, scripts and reports in an hour. But cheap code doesn’t make the analysis cheap. It moves the cost. Writing was never the scarce resource. Understanding is. The question is no longer “who will write this?” but “what is there, what does it do, and why should I believe it?” The more code AI generates, the harder that question gets, so the flood argues for more structure on top of the code, not less. Handing the work to AI doesn’t remove the loss of control. It speeds it up.</p>
-<section id="the-other-extreme" class="level2" data-number="2.1">
-<h2 data-number="2.1" class="anchored" data-anchor-id="the-other-extreme"><span class="header-section-number">2.1</span> The other extreme</h2>
-<p>That answer, taken all the way, leads to the opposite of the notebook. The notebook is one extreme: everything done by hand, with no structure. The other extreme is the analysis handed entirely to AI. Agents write the code, choose the scope, run everything, and even review their own work adversarially, with no human watching.</p>
-<p>This extreme has problems of its own, and they mirror the notebook’s. With no control panel, the codebase and the scope grow without bound: each agent run adds scripts, side analyses, extra models and new reports, and nothing forces anyone to stop and ask whether the question is still the one the client asked. Assumptions drift silently between runs, a filter here, a join key there, and no one notices, because no one is looking at a stable structure. The adversarial review doesn’t close the gap. A reviewer agent catches some errors, but it shares the author agent’s blind spots, its training and often its framing of the problem. A review with no outside point of reference proves consistency, not correctness.</p>
-<p>In the end, nobody can say what the product is. Ask “what exactly did we deliver, and why should I believe it?” and the answer is a pile of generated artefacts. The author can’t defend it and the client can’t audit it.</p>
-<p>The notebook and the autonomous agent fail in the same way: the person responsible for the analysis can no longer see what it is, what changed, or why it should be trusted. The rest of this book is about getting that back.</p>
+<p>The notebook’s problems are a loss of control at human scale: one analyst, one folder, a few thousand lines nobody can untangle. AI multiplies that scale, and it also offers the most tempting way out. If an agent can read the data, write the code, run it and hand over the report, why worry about any of this?</p>
+<p>The objection is right that AI has made code cheap. But cheap code doesn’t make the analysis cheap. It moves the cost. Writing was never the scarce resource. Understanding is. The more code AI generates, the harder it gets to say what is there and why anyone should believe it. Handing the work to AI doesn’t remove the loss of control. It speeds it up.</p>
+<p>Taken all the way, that answer leads to the opposite of the notebook: the analysis handed entirely to AI, with agents choosing the scope, running everything and reviewing their own work. Its problems mirror the notebook’s. Each run adds scripts, side analyses and reports, and nothing forces anyone to ask whether the question is still the one the client asked. Assumptions drift between runs, a filter here, a join key there, and no one notices. A reviewer agent catches some errors, but it shares the author agent’s blind spots, so the review proves consistency, not correctness. In the end, the author can’t defend the result and the client can’t audit it.</p>
+<p>The notebook and the autonomous agent fail in the same way: the person responsible for the analysis can no longer see what it is, what changed, or why it should be trusted. The rest of this book is about getting that back. The short answer is a pipeline that the AI builds and maintains, a board where you can see and steer it, and human-friendly reports placed wherever someone needs to read the results.</p>
 
 
-</section>
 
 </main> <!-- /main -->
 <script id="quarto-html-after-body" type="application/javascript">
@@ -755,4 +744,4 @@ ul.task-list li input[type="checkbox"] {
 
 
 
-<footer class="footer"><div class="nav-footer"><div class="nav-footer-center"><div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/Athospd/pipeline-driven-analysis/edit/main/02-losing-control.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/Athospd/pipeline-driven-analysis/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></div></div></footer></body></html>
+<footer class="footer"><div class="nav-footer"><div class="nav-footer-center"><div class="toc-actions"><ul><li><a href="https://github.com/Athospd/pipeline-driven-analysis/edit/main/02-losing-control.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/Athospd/pipeline-driven-analysis/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></div></div></footer></body></html>
