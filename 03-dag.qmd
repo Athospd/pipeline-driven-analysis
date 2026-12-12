@@ -5,8 +5,6 @@ Every piece of data analysis code is actually a DAG. The loops we see in practic
 1. **The loop of comparison.** You go back to a point in the code, change something and rerun it, in order to make a real comparison that adds value to the analysis, such as testing different ML models. This loop can be untangled and recast without a loop by **forking**. For example:
    - fitting a logistic regression, a random forest and XGBoost on the same training set and comparing their AUC
    - running the same model with and without outlier removal, to show how much the outliers move the estimates
-   - comparing imputation strategies for missing values (drop rows, median, multiple imputation) before the final model
-   - repeating the analysis per region, per year or per customer segment
    - a sensitivity analysis: rerunning the result with different cut-offs, priors or time windows
 
     In each case, every version is a result you want to keep and show side by side, so each one becomes a branch of the graph rather than an overwrite of the previous run.
@@ -16,7 +14,6 @@ Every piece of data analysis code is actually a DAG. The loops we see in practic
    - adjusting a plot's colours, labels and axis limits until it reads well
    - writing a join, finding duplicated rows, going back to fix the key, and running it again
    - filtering the data to a strange case to understand it, then removing the filter
-   - typos, wrong column names, the package you forgot to load
 
     None of these attempts matters once the step works. Only the final version belongs in the analysis, not the path to it.
 
