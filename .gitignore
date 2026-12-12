@@ -3,3 +3,5 @@
 /_archive/
 /demo/_targets/
 *.stackdump
+
+**/*.quarto_ipynb
