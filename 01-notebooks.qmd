@@ -1,4 +1,4 @@
-# Notebooks: why we couldn't let them go
+# Notebooks: control lost by hand
 
 Before AI, notebooks were useful because they kept the code close to its output and chained the whole data process, its lineage, in a roughly linear way.
 
