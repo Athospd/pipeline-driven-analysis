@@ -213,7 +213,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     <h2 id="toc-title">Table of contents</h2>
    
   <ul>
-  <li><a href="#a-report-anywhere-one-prompt-away" id="toc-a-report-anywhere-one-prompt-away" class="nav-link active" data-scroll-target="#a-report-anywhere-one-prompt-away"><span class="header-section-number">4.1</span> A report anywhere, one prompt away</a></li>
+  <li><a href="#the-storytelling-illusion" id="toc-the-storytelling-illusion" class="nav-link active" data-scroll-target="#the-storytelling-illusion"><span class="header-section-number">4.1</span> The storytelling illusion</a></li>
+  <li><a href="#a-report-anywhere-one-prompt-away" id="toc-a-report-anywhere-one-prompt-away" class="nav-link" data-scroll-target="#a-report-anywhere-one-prompt-away"><span class="header-section-number">4.2</span> A report anywhere, one prompt away</a></li>
   </ul>
 </nav>
     </div>
@@ -245,7 +246,10 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </header>
 
 
-<p>Notebooks are remarkably good for final reports. But the storytelling they promise is partly an illusion:</p>
+<p>Notebooks are remarkably good for final reports, and that’s why they still play a central role in this setup. Prose, figures, tables and equations in one document, rendered to HTML, PDF, Word or slides, with the results woven into the text: nothing does this better. The pipeline-driven approach doesn’t replace the notebook. It gives it the job it was always best at: telling the story of an analysis that is already done.</p>
+<section id="the-storytelling-illusion" class="level2" data-number="4.1">
+<h2 data-number="4.1" class="anchored" data-anchor-id="the-storytelling-illusion"><span class="header-section-number">4.1</span> The storytelling illusion</h2>
+<p>The storytelling notebooks promise works at the end of an analysis, not along the way:</p>
 <ul>
 <li><strong>Development doesn’t want a story.</strong> While building the analysis, we want quick results, not flowing prose. The narrative only makes sense at the end, once we know what we found.</li>
 <li><strong>Readers want one of two things from the code.</strong> Either they want to see it, to discuss or evaluate the method, or they want it out of the way, to focus on the outputs and the text. They rarely want both.</li>
@@ -258,8 +262,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <li><strong>The report is just another node.</strong> With <code>tar_quarto()</code>, it reads finished results with <code>tar_read()</code>, holds no computation of its own, and rerenders only when something it uses changes.</li>
 </ul>
 <!-- Image placeholder: a pipeline drawn in the book's palette, faded to pale beige and grey on the warm paper background, with the report nodes highlighted in sage green: an "EDA report" right after the cleaning step, a "model comparison" report after the training fork, and the "final report" for the client at the end. Thin sage edges show what each report reads from the pipeline. -->
-<section id="a-report-anywhere-one-prompt-away" class="level2" data-number="4.1">
-<h2 data-number="4.1" class="anchored" data-anchor-id="a-report-anywhere-one-prompt-away"><span class="header-section-number">4.1</span> A report anywhere, one prompt away</h2>
+</section>
+<section id="a-report-anywhere-one-prompt-away" class="level2" data-number="4.2">
+<h2 data-number="4.2" class="anchored" data-anchor-id="a-report-anywhere-one-prompt-away"><span class="header-section-number">4.2</span> A report anywhere, one prompt away</h2>
 <p>In a notebook, the report and the analysis are the same file, so there is only ever one report, and it sits at the end. In a pipeline, a report is a node like any other, so it can be plugged in at any point of the graph, wherever someone needs to read the results so far:</p>
 <ul>
 <li><strong>A data-quality report right after cleaning</strong>, to check with the data owner that the inputs make sense before any modelling starts.</li>
