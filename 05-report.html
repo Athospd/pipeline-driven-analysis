@@ -328,7 +328,7 @@ Figure&nbsp;5.1: Reports are nodes like any other. Each one reads only what it n
 </figure>
 </div>
 <p>Each report reads only the targets it needs, so it rerenders only when they change. A change to the final model doesn’t rebuild the data-quality report, and a fix to the cleaning step updates everything downstream, reports included.</p>
-<p>Adding one is a single prompt to the AI agent:</p>
+<p>Adding one is a single prompt to the AI agent. For example, in our R + {targets} setup:</p>
 <blockquote class="blockquote">
 <p>Add a data-quality report after <code>sales</code>: row counts per region and month, missing values, and the range of amounts per region.</p>
 </blockquote>
