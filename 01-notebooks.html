@@ -36,7 +36,7 @@ ul.task-list li input[type="checkbox"] {
 <script src="site_libs/quarto-search/fuse.min.js"></script>
 <script src="site_libs/quarto-search/quarto-search.js"></script>
 <meta name="quarto:offset" content="./">
-<link href="./02-dag.html" rel="next">
+<link href="./02-losing-control.html" rel="next">
 <link href="./index.html" rel="prev">
 <script src="site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
@@ -128,44 +128,50 @@ ul.task-list li input[type="checkbox"] {
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./02-dag.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Every data analysis is a DAG</span></span></a>
+  <a href="./02-losing-control.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Losing control at AI scale</span></span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./03-why-not.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Why the DAG view didn’t catch on</span></span></a>
+  <a href="./03-dag.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Every data analysis is a DAG</span></span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./04-report.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Notebooks belong to the report</span></span></a>
+  <a href="./04-why-not.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Why the DAG view didn’t catch on</span></span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./05-lowering-the-cost.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">How AI, targetfy and targetsboard lower the cost of pipelines</span></span></a>
+  <a href="./05-report.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Notebooks belong to the report</span></span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./06-ai-age.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Pipelines in the age of AI</span></span></a>
+  <a href="./06-lowering-the-cost.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">How AI, targetfy and targetsboard lower the cost of pipelines</span></span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./07-at-a-glance.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">At a glance</span></span></a>
+  <a href="./07-taking-back-control.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Taking back control</span></span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./08-conclusion.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">In one sentence</span></span></a>
+  <a href="./08-at-a-glance.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">At a glance</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./09-conclusion.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">In one sentence</span></span></a>
   </div>
 </li>
     </ul>
@@ -205,7 +211,7 @@ ul.task-list li input[type="checkbox"] {
 
 
 <p>Before AI, notebooks were useful because they kept the code close to its output and chained the whole data process, its lineage, in a roughly linear way.</p>
-<p>That way of working brought problems of its own:</p>
+<p>That way of working also took something from us, quietly: control. Not all at once, and not because anyone was careless, but because the notebook hides exactly what you need to stay in charge of an analysis: what depends on what, what state the results came from, and which version is the real one. These are the problems it brought:</p>
 <p><strong>Organization</strong></p>
 <ul>
 <li>loose chunks of code;</li>
@@ -278,7 +284,8 @@ ul.task-list li input[type="checkbox"] {
 <ul>
 <li><strong>Outputs saved in the file become a leak.</strong> Because a notebook keeps its outputs, whatever you looked at while exploring stays in the file: a token pasted into a cell “just to test the connection”, a printed connection string, the first rows of a table full of names, emails or health records. Exploring means looking at raw data, and the notebook quietly records all of it. Then the file gets committed, emailed or published as a report, and the sensitive data goes with it, often unnoticed, because nobody rereads every output before sharing.</li>
 </ul>
-<p>So the cure can’t be to drop the advantages. It has to keep the short distance between the person, the code and the result, while making the state and the dependencies explicit instead of hidden.</p>
+<p>So the cure can’t be to drop the advantages. It has to keep the short distance between the person, the code and the result, while making the state and the dependencies explicit instead of hidden. In other words, it has to give the analyst back control without taking away the immediacy.</p>
+<p>All of this happened at human scale, with one person writing every line. The next chapter looks at what happens when the person is no longer the one writing.</p>
 
 
 
@@ -766,8 +773,8 @@ ul.task-list li input[type="checkbox"] {
       </a>          
   </div>
   <div class="nav-page nav-page-next">
-      <a href="./02-dag.html" class="pagination-link" aria-label="Every data analysis is a DAG">
-        <span class="nav-page-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Every data analysis is a DAG</span></span> <i class="bi bi-arrow-right-short"></i>
+      <a href="./02-losing-control.html" class="pagination-link" aria-label="Losing control at AI scale">
+        <span class="nav-page-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Losing control at AI scale</span></span> <i class="bi bi-arrow-right-short"></i>
       </a>
   </div>
 </nav>

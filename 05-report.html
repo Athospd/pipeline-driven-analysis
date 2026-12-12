@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>2&nbsp; Every data analysis is a DAG – Pipeline-driven data analysis in the AI era</title>
+<title>5&nbsp; Notebooks belong to the report – Pipeline-driven data analysis in the AI era</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -26,6 +26,41 @@ ul.task-list li input[type="checkbox"] {
   margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
   vertical-align: middle;
 }
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
 </style>
 
 
@@ -36,8 +71,8 @@ ul.task-list li input[type="checkbox"] {
 <script src="site_libs/quarto-search/fuse.min.js"></script>
 <script src="site_libs/quarto-search/quarto-search.js"></script>
 <meta name="quarto:offset" content="./">
-<link href="./03-why-not.html" rel="next">
-<link href="./01-notebooks.html" rel="prev">
+<link href="./06-lowering-the-cost.html" rel="next">
+<link href="./04-why-not.html" rel="prev">
 <script src="site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
 <script src="site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
@@ -89,7 +124,7 @@ ul.task-list li input[type="checkbox"] {
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./02-dag.html"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Every data analysis is a DAG</span></a></li></ol></nav>
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./05-report.html"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Notebooks belong to the report</span></a></li></ol></nav>
         <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
       <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
@@ -128,44 +163,50 @@ ul.task-list li input[type="checkbox"] {
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./02-dag.html" class="sidebar-item-text sidebar-link active">
- <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Every data analysis is a DAG</span></span></a>
+  <a href="./02-losing-control.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Losing control at AI scale</span></span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./03-why-not.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Why the DAG view didn’t catch on</span></span></a>
+  <a href="./03-dag.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Every data analysis is a DAG</span></span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./04-report.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Notebooks belong to the report</span></span></a>
+  <a href="./04-why-not.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Why the DAG view didn’t catch on</span></span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./05-lowering-the-cost.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">How AI, targetfy and targetsboard lower the cost of pipelines</span></span></a>
+  <a href="./05-report.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Notebooks belong to the report</span></span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./06-ai-age.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Pipelines in the age of AI</span></span></a>
+  <a href="./06-lowering-the-cost.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">How AI, targetfy and targetsboard lower the cost of pipelines</span></span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./07-at-a-glance.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">At a glance</span></span></a>
+  <a href="./07-taking-back-control.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Taking back control</span></span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./08-conclusion.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">In one sentence</span></span></a>
+  <a href="./08-at-a-glance.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">At a glance</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./09-conclusion.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">In one sentence</span></span></a>
   </div>
 </li>
     </ul>
@@ -173,15 +214,22 @@ ul.task-list li input[type="checkbox"] {
 </nav>
 <div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
 <!-- margin-sidebar -->
-    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar zindex-bottom">
-        
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+  <li><a href="#the-storytelling-illusion" id="toc-the-storytelling-illusion" class="nav-link active" data-scroll-target="#the-storytelling-illusion"><span class="header-section-number">5.1</span> The storytelling illusion</a></li>
+  <li><a href="#a-report-anywhere-one-prompt-away" id="toc-a-report-anywhere-one-prompt-away" class="nav-link" data-scroll-target="#a-report-anywhere-one-prompt-away"><span class="header-section-number">5.2</span> A report anywhere, one prompt away</a></li>
+  </ul>
+</nav>
     </div>
 <!-- main -->
 <main class="content" id="quarto-document-content" tabindex="-1">
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
-<h1 class="title"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Every data analysis is a DAG</span></h1>
+<h1 class="title"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Notebooks belong to the report</span></h1>
 </div>
 
 
@@ -204,31 +252,44 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
-<p>Every piece of data analysis code is actually a DAG. The loops we see in practice come in two kinds, and they are very different in nature:</p>
-<ol type="1">
-<li><strong>The loop of comparison.</strong> You go back to a point in the code, change something and rerun it, in order to make a real comparison that adds value to the analysis, such as testing different ML models. This loop can be untangled and recast without a loop by <strong>forking</strong>. For example:
+<p>Notebooks are remarkably good for final reports, and that’s why they still play a central role in this setup. Prose, figures, tables and equations in one document, rendered to HTML, PDF, Word or slides, with the results woven into the text: nothing does this better. The pipeline-driven approach doesn’t replace the notebook. It gives it the job it was always best at: telling the story of an analysis that is already done, <strong>for humans</strong>. The pipeline is where the work gets done, by the analyst and the AI; the report is where people read it.</p>
+<section id="the-storytelling-illusion" class="level2" data-number="5.1">
+<h2 data-number="5.1" class="anchored" data-anchor-id="the-storytelling-illusion"><span class="header-section-number">5.1</span> The storytelling illusion</h2>
+<p>The storytelling notebooks promise works at the end of an analysis, not along the way:</p>
 <ul>
-<li>fitting a logistic regression, a random forest and XGBoost on the same training set and comparing their AUC;</li>
-<li>running the same model with and without outlier removal, to show how much the outliers move the estimates;</li>
-<li>comparing imputation strategies for missing values (drop rows, median, multiple imputation) before the final model;</li>
-<li>repeating the analysis per region, per year or per customer segment;</li>
-<li>a sensitivity analysis: rerunning the result with different cut-offs, priors or time windows.</li>
+<li><strong>Development doesn’t want a story.</strong> While building the analysis, we want quick results, not flowing prose. The narrative only makes sense at the end, once we know what we found.</li>
+<li><strong>Readers want one of two things from the code.</strong> Either they want to see it, to discuss or evaluate the method, or they want it out of the way, to focus on the outputs and the text. They rarely want both.</li>
+<li><strong>So the code gets in the way.</strong> Most notebooks mix both and serve neither. Readers scroll past setup chunks and helper code to find the paragraph that matters.</li>
 </ul>
-In each case, every version is a result you want to keep and show side by side, so each one becomes a branch of the graph rather than an overwrite of the previous run.</li>
-<li><strong>The loop of finding your way.</strong> You keep iterating with an experimental mindset: trial and error, or undoing something you regret. This is how a data scientist naturally analyses data, but these iterations add nothing to the analysis, and what was done in them isn’t worth tracking. It is simply the person building a path towards a goal as they go. This loop <strong>has to live outside the notebook</strong>. The notebook didn’t cause it. The notebook just gets damaged and dirty as a side effect of how people naturally work with code. For example:
+<p>The DAG approach solves this:</p>
 <ul>
-<li>fixing a date column that failed to parse, then fixing the column’s time zone, then the locale;</li>
-<li>trying three ways to reshape a table until it has the shape the next step needs;</li>
-<li>adjusting a plot’s colours, labels and axis limits until it reads well;</li>
-<li>writing a join, finding duplicated rows, going back to fix the key, and running it again;</li>
-<li>filtering the data to a strange case to understand it, then removing the filter;</li>
-<li>typos, wrong column names, the package you forgot to load.</li>
+<li><strong>Keep the notebook for the report.</strong> The analysis lives in the pipeline; the document only tells the story.</li>
+<li><strong>Code is a choice, not a leftover.</strong> Fold it, move it out of the document, or show it on purpose where it is the subject.</li>
+<li><strong>The report is just another node.</strong> With <code>tar_quarto()</code>, it reads finished results with <code>tar_read()</code>, holds no computation of its own, and rerenders only when something it uses changes.</li>
 </ul>
-None of these attempts matters once the step works. Only the final version belongs in the analysis; the path to it doesn’t.</li>
-</ol>
-<p>Whatever the nature of the loop, it can always be factored out of the analysis workflow: a comparison loop is unrolled into forks, and an exploration loop moves outside, leaving only its final result. What remains has no loops, which makes it a DAG.</p>
+<!-- Image placeholder: a pipeline drawn in the book's palette, faded to pale beige and grey on the warm paper background, with the report nodes highlighted in sage green: an "EDA report" right after the cleaning step, a "model comparison" report after the training fork, and the "final report" for the client at the end. Thin sage edges show what each report reads from the pipeline. -->
+</section>
+<section id="a-report-anywhere-one-prompt-away" class="level2" data-number="5.2">
+<h2 data-number="5.2" class="anchored" data-anchor-id="a-report-anywhere-one-prompt-away"><span class="header-section-number">5.2</span> A report anywhere, one prompt away</h2>
+<p>In a notebook, the report and the analysis are the same file, so there is only ever one report, and it sits at the end. In a pipeline, a report is a node like any other, so it can be plugged in at any point of the graph, wherever someone needs to read the results so far:</p>
+<ul>
+<li><strong>A data-quality report right after cleaning</strong>, to check with the data owner that the inputs make sense before any modelling starts.</li>
+<li><strong>A model-comparison report after the training fork</strong>, for the team to choose between the logistic regression, the random forest and XGBoost.</li>
+<li><strong>A one-page summary for the client at the end</strong>, with no code at all.</li>
+<li><strong>A methods appendix for a reviewer</strong>, showing the code of exactly the steps they need to audit.</li>
+</ul>
+<p>Each report reads only the targets it needs, so it rerenders only when they change. A change to the final model doesn’t rebuild the data-quality report, and a fix to the cleaning step updates everything downstream, reports included.</p>
+<p>Adding one is a single request to the agent:</p>
+<blockquote class="blockquote">
+<p>Add a data-quality report after <code>sales</code>: row counts per region and month, missing values, and the range of amounts per region.</p>
+</blockquote>
+<p>The agent writes a short <code>quality.qmd</code> that reads <code>sales</code> with <code>tar_read()</code>, and adds one line to the pipeline:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>tarchetypes<span class="sc">::</span><span class="fu">tar_quarto</span>(quality_report, <span class="st">"quality.qmd"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><code>tar_quarto()</code> finds the <code>tar_read()</code> calls in the document and connects the report to <code>sales</code> in the graph. On the board, the new node appears right next to the step it describes.</p>
+<p>Reports stop being one big document written at the end. They become checkpoints placed exactly where someone needs to read the analysis, each one a prompt away.</p>
 
 
+</section>
 
 </main> <!-- /main -->
 <script id="quarto-html-after-body" type="application/javascript">
@@ -709,13 +770,13 @@ None of these attempts matters once the step works. Only the final version belon
   </script>
 <nav class="page-navigation" aria-label="Page">
   <div class="nav-page nav-page-previous">
-      <a href="./01-notebooks.html" class="pagination-link" aria-label="Notebooks: why we couldn't let them go">
-        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Notebooks: why we couldn’t let them go</span></span>
+      <a href="./04-why-not.html" class="pagination-link" aria-label="Why the DAG view didn't catch on">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Why the DAG view didn’t catch on</span></span>
       </a>          
   </div>
   <div class="nav-page nav-page-next">
-      <a href="./03-why-not.html" class="pagination-link" aria-label="Why the DAG view didn't catch on">
-        <span class="nav-page-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Why the DAG view didn’t catch on</span></span> <i class="bi bi-arrow-right-short"></i>
+      <a href="./06-lowering-the-cost.html" class="pagination-link" aria-label="How AI, targetfy and targetsboard lower the cost of pipelines">
+        <span class="nav-page-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">How AI, targetfy and targetsboard lower the cost of pipelines</span></span> <i class="bi bi-arrow-right-short"></i>
       </a>
   </div>
 </nav>
