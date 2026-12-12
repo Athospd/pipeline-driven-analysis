@@ -83,7 +83,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-ba76710c152a9e70589c0ebadcc5f94a.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-883994e3c6524b0e4b04b98133cb6b5d.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-0848b6bb5003e2a0e7067ae3e5bad4d5.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -267,7 +267,50 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <li><strong>Code is a choice, not a leftover.</strong> Fold it, move it out of the document, or show it on purpose where it is the subject.</li>
 <li><strong>The report is just another node.</strong> With <code>tar_quarto()</code>, it reads finished results with <code>tar_read()</code>, holds no computation of its own, and rerenders only when something it uses changes.</li>
 </ul>
-<!-- Image placeholder: a pipeline drawn in the book's palette, faded to pale beige and grey on the warm paper background, with the report nodes highlighted in sage green: an "EDA report" right after the cleaning step, a "model comparison" report after the training fork, and the "final report" for the client at the end. Thin sage edges show what each report reads from the pipeline. -->
+<div id="fig-report-nodes" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-report-nodes-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<svg class="tb-diagram" viewbox="0 0 790 290" role="img" aria-label="A pipeline drawn faded: raw, clean, features, three model branches, compare and final model. Three report nodes stand out in sage green: an EDA report reading from clean, a model comparison reading from compare, and the final report reading from the final model.">
+  <defs>
+    <marker id="rep-ah" viewbox="0 0 10 10" refx="9" refy="5" markerwidth="7" markerheight="7" orient="auto"><path class="head" d="M0,0 L10,5 L0,10 z"></path></marker>
+    <marker id="rep-ah-reads" viewbox="0 0 10 10" refx="9" refy="5" markerwidth="6" markerheight="6" orient="auto"><path class="head-reads" d="M0,0 L10,5 L0,10 z"></path></marker>
+  </defs>
+  <g class="faded">
+    <g class="node"><rect x="10" y="130" width="60" height="34" rx="6"></rect><text x="40" y="147">raw</text></g>
+    <g class="node"><rect x="92" y="130" width="70" height="34" rx="6"></rect><text x="127" y="147">clean</text></g>
+    <g class="node"><rect x="184" y="130" width="84" height="34" rx="6"></rect><text x="226" y="147">features</text></g>
+    <g class="node fork"><rect x="292" y="62" width="92" height="34" rx="6"></rect><text x="338" y="79">model_lr</text></g>
+    <g class="node fork"><rect x="292" y="130" width="92" height="34" rx="6"></rect><text x="338" y="147">model_rf</text></g>
+    <g class="node fork"><rect x="292" y="198" width="92" height="34" rx="6"></rect><text x="338" y="215">model_xgb</text></g>
+    <g class="node"><rect x="408" y="130" width="80" height="34" rx="6"></rect><text x="448" y="147">compare</text></g>
+    <g class="node"><rect x="512" y="130" width="104" height="34" rx="6"></rect><text x="564" y="147">final_model</text></g>
+    <path class="edge" d="M70,147 H90" marker-end="url(#rep-ah)"></path>
+    <path class="edge" d="M162,147 H182" marker-end="url(#rep-ah)"></path>
+    <path class="edge" d="M268,147 C280,147 280,79 290,79" marker-end="url(#rep-ah)"></path>
+    <path class="edge" d="M268,147 H290" marker-end="url(#rep-ah)"></path>
+    <path class="edge" d="M268,147 C280,147 280,215 290,215" marker-end="url(#rep-ah)"></path>
+    <path class="edge" d="M384,79 C396,79 396,147 406,147" marker-end="url(#rep-ah)"></path>
+    <path class="edge" d="M384,147 H406" marker-end="url(#rep-ah)"></path>
+    <path class="edge" d="M384,215 C396,215 396,147 406,147" marker-end="url(#rep-ah)"></path>
+    <path class="edge" d="M488,147 H510" marker-end="url(#rep-ah)"></path>
+  </g>
+  <!-- reports -->
+  <g class="node report"><rect x="62" y="236" width="130" height="36" rx="6"></rect><text x="127" y="254">EDA report</text></g>
+  <g class="node report"><rect x="400" y="14" width="160" height="36" rx="6"></rect><text x="480" y="32">model comparison</text></g>
+  <g class="node report"><rect x="648" y="129" width="130" height="36" rx="6"></rect><text x="713" y="147">final report</text></g>
+  <path class="edge reads" d="M127,166 V232" marker-end="url(#rep-ah-reads)"></path>
+  <path class="edge reads" d="M460,128 C460,95 470,80 472,54" marker-end="url(#rep-ah-reads)"></path>
+  <path class="edge reads" d="M616,147 H644" marker-end="url(#rep-ah-reads)"></path>
+  <text class="note" x="250" y="270">for the data owner</text>
+  <text class="note" x="640" y="32">for the team</text>
+  <text class="note" x="713" y="185">for the client</text>
+</svg>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-report-nodes-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;5.1: Reports are nodes like any other. Each one reads only what it needs from the pipeline, sits where its reader needs it, and rerenders only when its inputs change.
+</figcaption>
+</figure>
+</div>
 </section>
 <section id="a-report-anywhere-one-prompt-away" class="level2" data-number="5.2">
 <h2 data-number="5.2" class="anchored" data-anchor-id="a-report-anywhere-one-prompt-away"><span class="header-section-number">5.2</span> A report anywhere, one prompt away</h2>
