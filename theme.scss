@@ -1,0 +1,40 @@
+/*-- scss:defaults --*/
+// Bucolic, chill, zen: warm paper, ink-brown text, sage accents.
+$web-font-path: "https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&family=JetBrains+Mono&display=swap";
+
+$font-family-serif: "Literata", Georgia, "Times New Roman", serif;
+$font-family-base: $font-family-serif;
+$headings-font-family: $font-family-serif;
+$font-family-monospace: "JetBrains Mono", ui-monospace, Consolas, monospace;
+$font-size-base: 1.075rem;
+$line-height-base: 1.75;
+$headings-font-weight: 600;
+
+$body-bg: #f5f0e6;        // warm paper
+$body-color: #3a3631;     // ink brown, 10.5:1 on the paper
+$primary: #5d7052;        // sage
+$link-color: #4f6146;     // darker sage, 5.9:1 for body links
+$secondary: #8a7f6e;
+
+$code-bg: #ece5d6;
+$code-color: #6b4f3a;
+$code-block-bg: #ece5d6;
+
+$table-border-color: #dcd3c2;
+$border-color: #dcd3c2;
+
+$sidebar-bg: #efe8da;
+$sidebar-fg: #4a453e;
+$footer-bg: #efe8da;
+$toc-color: #6b6459;
+
+$callout-color-note: #5d7052;
+
+/*-- scss:rules --*/
+h1, h2, h3, h4 { letter-spacing: -0.005em; color: #2f2c28; }
+.title { font-weight: 600; }
+.subtitle { font-style: italic; color: #6b6459; }
+blockquote { border-left-color: #c8bda8; color: #5a5349; font-style: italic; }
+.table > :not(caption) > * > * { background-color: transparent; }
+pre.sourceCode, div.sourceCode { border: none; border-radius: 6px; }
+::selection { background: #d9e2cf; }
