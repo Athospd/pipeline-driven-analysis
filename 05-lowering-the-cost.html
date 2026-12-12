@@ -83,7 +83,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-ba76710c152a9e70589c0ebadcc5f94a.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-dd14317bb751147fbca76cfc0986b0f4.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-77b45dc0e1c71c95f5919104f3854103.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -214,13 +214,13 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
    
   <ul>
   <li><a href="#the-trade-that-used-to-be-unfair" id="toc-the-trade-that-used-to-be-unfair" class="nav-link active" data-scroll-target="#the-trade-that-used-to-be-unfair"><span class="header-section-number">5.1</span> The trade that used to be unfair</a></li>
-  <li><a href="#ai-takes-on-the-frameworks-cognitive-load" id="toc-ai-takes-on-the-frameworks-cognitive-load" class="nav-link" data-scroll-target="#ai-takes-on-the-frameworks-cognitive-load"><span class="header-section-number">5.2</span> 1. AI takes on the framework’s cognitive load</a>
+  <li><a href="#ai-takes-on-the-frameworks-cognitive-load" id="toc-ai-takes-on-the-frameworks-cognitive-load" class="nav-link" data-scroll-target="#ai-takes-on-the-frameworks-cognitive-load"><span class="header-section-number">5.2</span> AI takes on the framework’s cognitive load</a>
   <ul class="collapse">
   <li><a href="#a-quick-example" id="toc-a-quick-example" class="nav-link" data-scroll-target="#a-quick-example"><span class="header-section-number">5.2.1</span> A quick example</a></li>
   </ul></li>
-  <li><a href="#targetfy-is-the-way-in-start-where-people-already-are" id="toc-targetfy-is-the-way-in-start-where-people-already-are" class="nav-link" data-scroll-target="#targetfy-is-the-way-in-start-where-people-already-are"><span class="header-section-number">5.3</span> 2. targetfy is the way in: start where people already are</a></li>
-  <li><a href="#targetsboard-puts-the-code-back-next-to-the-output" id="toc-targetsboard-puts-the-code-back-next-to-the-output" class="nav-link" data-scroll-target="#targetsboard-puts-the-code-back-next-to-the-output"><span class="header-section-number">5.4</span> 3. targetsboard puts the code back next to the output</a></li>
-  <li><a href="#a-pipeline-is-already-production-code" id="toc-a-pipeline-is-already-production-code" class="nav-link" data-scroll-target="#a-pipeline-is-already-production-code"><span class="header-section-number">5.5</span> 4. A pipeline is already production code</a></li>
+  <li><a href="#targetfy-is-the-way-in-start-where-people-already-are" id="toc-targetfy-is-the-way-in-start-where-people-already-are" class="nav-link" data-scroll-target="#targetfy-is-the-way-in-start-where-people-already-are"><span class="header-section-number">5.3</span> targetfy is the way in: start where people already are</a></li>
+  <li><a href="#targetsboard-puts-the-code-back-next-to-the-output" id="toc-targetsboard-puts-the-code-back-next-to-the-output" class="nav-link" data-scroll-target="#targetsboard-puts-the-code-back-next-to-the-output"><span class="header-section-number">5.4</span> targetsboard puts the code back next to the output</a></li>
+  <li><a href="#a-pipeline-is-already-production-code" id="toc-a-pipeline-is-already-production-code" class="nav-link" data-scroll-target="#a-pipeline-is-already-production-code"><span class="header-section-number">5.5</span> A pipeline is already production code</a></li>
   <li><a href="#the-two-loops-resolved" id="toc-the-two-loops-resolved" class="nav-link" data-scroll-target="#the-two-loops-resolved"><span class="header-section-number">5.6</span> The two loops, resolved</a></li>
   <li><a href="#the-report-freed-from-the-code" id="toc-the-report-freed-from-the-code" class="nav-link" data-scroll-target="#the-report-freed-from-the-code"><span class="header-section-number">5.7</span> The report, freed from the code</a></li>
   </ul>
@@ -266,7 +266,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <p>So the comparison was never “DAG vs.&nbsp;notebook”. It was “a DAG plus all that friction” against “a notebook with no friction”, and the notebook kept winning by default.</p>
 </section>
 <section id="ai-takes-on-the-frameworks-cognitive-load" class="level2" data-number="5.2">
-<h2 data-number="5.2" class="anchored" data-anchor-id="ai-takes-on-the-frameworks-cognitive-load"><span class="header-section-number">5.2</span> 1. AI takes on the framework’s cognitive load</h2>
+<h2 data-number="5.2" class="anchored" data-anchor-id="ai-takes-on-the-frameworks-cognitive-load"><span class="header-section-number">5.2</span> AI takes on the framework’s cognitive load</h2>
 <p>The analyst no longer needs to master the framework. They need to understand the idea: their analysis is a DAG of steps. An agent with good knowledge of targets writes the <code>tar_target()</code> calls, chooses dynamic or static branching, picks storage formats, factors steps into functions, and keeps <code>_targets.R</code> in sync when the analysis grows. The analyst states the intent (“fit these three models on each region and compare them”). The agent produces the graph.</p>
 <p>Maintenance, the cost that never went away before, mostly goes away now. Renaming a step, splitting one, adding a branch or wiring a new dependency becomes a one-sentence request rather than a refactor.</p>
 <p>This also settles the one-shot case. Overengineering means paying more for structure than it returns. When the structure costs almost nothing to produce, that argument goes away: a pipeline for a quick investigation takes about as long to get as a notebook. And even a one-off analysis gets something back from it:</p>
@@ -322,12 +322,12 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </section>
 </section>
 <section id="targetfy-is-the-way-in-start-where-people-already-are" class="level2" data-number="5.3">
-<h2 data-number="5.3" class="anchored" data-anchor-id="targetfy-is-the-way-in-start-where-people-already-are"><span class="header-section-number">5.3</span> 2. targetfy is the way in: start where people already are</h2>
+<h2 data-number="5.3" class="anchored" data-anchor-id="targetfy-is-the-way-in-start-where-people-already-are"><span class="header-section-number">5.3</span> targetfy is the way in: start where people already are</h2>
 <p>The cultural barrier is real: nobody wakes up thinking their code is a DAG. targetfy doesn’t ask them to. They keep exploring the way they always have, in a script or a notebook (<code>.R</code>, <code>.qmd</code>, <code>.Rmd</code>, <code>.ipynb</code>), and convert it once it holds something worth keeping. targetfy turns it into an equivalent <code>_targets.R</code> plus functions. It <strong>checks the result by running both versions and comparing their outputs</strong>, so the switch costs nothing in trust. Then it offers improvements: branching, storage formats, parallel workers, rendering the report.</p>
 <p>This also teaches without lecturing. The analyst sees their own work redrawn as a graph, and the DAG perspective becomes something they discover rather than something they have to be convinced of.</p>
 </section>
 <section id="targetsboard-puts-the-code-back-next-to-the-output" class="level2" data-number="5.4">
-<h2 data-number="5.4" class="anchored" data-anchor-id="targetsboard-puts-the-code-back-next-to-the-output"><span class="header-section-number">5.4</span> 3. targetsboard puts the code back next to the output</h2>
+<h2 data-number="5.4" class="anchored" data-anchor-id="targetsboard-puts-the-code-back-next-to-the-output"><span class="header-section-number">5.4</span> targetsboard puts the code back next to the output</h2>
 <p>This is the notebook advantage pipelines lacked, and targetsboard restores it at the level of the graph:</p>
 <ul>
 <li><strong>The DAG is live.</strong> Statuses update while the pipeline runs, so you watch your analysis build itself, step by step, the way you watched a notebook run cell by cell.</li>
@@ -338,7 +338,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </ul>
 </section>
 <section id="a-pipeline-is-already-production-code" class="level2" data-number="5.5">
-<h2 data-number="5.5" class="anchored" data-anchor-id="a-pipeline-is-already-production-code"><span class="header-section-number">5.5</span> 4. A pipeline is already production code</h2>
+<h2 data-number="5.5" class="anchored" data-anchor-id="a-pipeline-is-already-production-code"><span class="header-section-number">5.5</span> A pipeline is already production code</h2>
 <p>Because a targets project is functions plus a graph, it fits the engineering practices notebooks shut out, and an AI agent can do the chores that used to make them a burden:</p>
 <p><strong>Organisation</strong></p>
 <ul>
