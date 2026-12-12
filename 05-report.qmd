@@ -16,6 +16,15 @@ The DAG approach solves this:
 - **Code is a choice, not a leftover.** Fold it, move it out of the document, or show it on purpose where it is the subject.
 - **The report is just another node.** With `tar_quarto()`, it reads finished results with `tar_read()`, holds no computation of its own, and rerenders only when something it uses changes.
 
+## A report anywhere, one prompt away
+
+In a notebook, the report and the analysis are the same file, so there is only ever one report, and it sits at the end. In a pipeline, a report is a node like any other, so it can be plugged in at any point of the graph, wherever someone needs to read the results so far:
+
+- **A data-quality report right after cleaning**, to check with the data owner that the inputs make sense before any modelling starts.
+- **A model-comparison report after the training fork**, for the team to choose between the logistic regression, the random forest and XGBoost.
+- **A one-page summary for the client at the end**, with no code at all.
+- **A methods appendix for a reviewer**, showing the code of exactly the steps they need to audit.
+
 ::: {#fig-report-nodes}
 
 ```{=html}
@@ -58,15 +67,6 @@ The DAG approach solves this:
 
 Reports are nodes like any other. Each one reads only what it needs from the pipeline, sits where its reader needs it, and rerenders only when its inputs change.
 :::
-
-## A report anywhere, one prompt away
-
-In a notebook, the report and the analysis are the same file, so there is only ever one report, and it sits at the end. In a pipeline, a report is a node like any other, so it can be plugged in at any point of the graph, wherever someone needs to read the results so far:
-
-- **A data-quality report right after cleaning**, to check with the data owner that the inputs make sense before any modelling starts.
-- **A model-comparison report after the training fork**, for the team to choose between the logistic regression, the random forest and XGBoost.
-- **A one-page summary for the client at the end**, with no code at all.
-- **A methods appendix for a reviewer**, showing the code of exactly the steps they need to audit.
 
 Each report reads only the targets it needs, so it rerenders only when they change. A change to the final model doesn't rebuild the data-quality report, and a fix to the cleaning step updates everything downstream, reports included.
 
