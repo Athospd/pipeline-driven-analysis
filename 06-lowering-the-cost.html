@@ -102,7 +102,7 @@ div.csl-indent {
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-ba76710c152a9e70589c0ebadcc5f94a.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-5fb762c135f1c73fc2453a95d2aab632.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-27dbf437117583af488095b4bcfd69a0.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -356,6 +356,41 @@ div.csl-indent {
 <section id="targetfy-is-the-way-in-start-where-people-already-are" class="level2" data-number="6.3">
 <h2 data-number="6.3" class="anchored" data-anchor-id="targetfy-is-the-way-in-start-where-people-already-are"><span class="header-section-number">6.3</span> targetfy is the way in: start where people already are</h2>
 <p>The cultural barrier is real: nobody wakes up thinking their code is a DAG. <a href="https://github.com/Athospd/targetfy">targetfy</a> <span class="citation" data-cites="damiani2026targetfy">(<a href="references.html#ref-damiani2026targetfy" role="doc-biblioref">Damiani 2026a</a>)</span> doesn’t ask them to. They keep exploring the way they always have, in a script or a notebook (<code>.R</code>, <code>.qmd</code>, <code>.Rmd</code>, <code>.ipynb</code>), and convert it once it holds something worth keeping. targetfy turns it into an equivalent <code>_targets.R</code> plus functions. It <strong>checks the result by running both versions and comparing their outputs</strong>, so the switch costs nothing in trust. Then it offers improvements: branching, storage formats, parallel workers, rendering the report.</p>
+<div id="fig-targetfy" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-targetfy-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<svg class="tb-diagram mono" viewbox="0 0 640 190" role="img" aria-label="On the left, a script with two lines: a gets 1, b gets a. An arrow labelled targetfy points right to a pipeline of two steps, a then b. targetfy runs both versions and checks that a and b come out the same.">
+  <defs>
+    <marker id="tf-ah" viewbox="0 0 10 10" refx="9" refy="5" markerwidth="7" markerheight="7" orient="auto"><path class="head" d="M0,0 L10,5 L0,10 z"></path></marker>
+    <marker id="tf-ah-primary" viewbox="0 0 10 10" refx="8" refy="5" markerwidth="5" markerheight="5" orient="auto"><path class="head-primary" d="M0,0 L10,5 L0,10 z"></path></marker>
+  </defs>
+
+  <!-- Left: the script -->
+  <text class="title" x="110" y="22">A script</text>
+  <g class="node file"><rect x="30" y="55" width="160" height="80" rx="6"></rect></g>
+  <text x="58" y="83" style="text-anchor: start">a &lt;- 1</text>
+  <text x="58" y="109" style="text-anchor: start">b &lt;- a</text>
+
+  <!-- Middle: targetfy -->
+  <path class="untangle" d="M215,95 H300" marker-end="url(#tf-ah-primary)"></path>
+  <text class="note" x="257" y="80">targetfy</text>
+
+  <!-- Right: the DAG -->
+  <text class="title" x="470" y="22">A pipeline</text>
+  <g class="node"><rect x="380" y="78" width="60" height="34" rx="6"></rect><text x="410" y="95">a</text></g>
+  <g class="node"><rect x="500" y="78" width="60" height="34" rx="6"></rect><text x="530" y="95">b</text></g>
+  <path class="edge" d="M440,95 H498" marker-end="url(#tf-ah)"></path>
+  <text class="note" x="470" y="140">tar_target(a, 1)</text>
+  <text class="note" x="470" y="157">tar_target(b, a)</text>
+
+  <text class="note" x="320" y="183">checked: both versions run, and a and b come out the same</text>
+</svg>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-targetfy-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;6.1: What targetfy does, at its smallest. Each assignment in the script becomes a step, and each variable a step reads becomes an edge. Both versions are run, and their results compared, before the pipeline replaces the script.
+</figcaption>
+</figure>
+</div>
 <p>This also teaches without lecturing. The analyst sees their own work redrawn as a graph, and the DAG perspective becomes something they discover rather than something they have to be convinced of.</p>
 </section>
 <section id="targetsboard-puts-the-code-back-next-to-the-output" class="level2" data-number="6.4">
