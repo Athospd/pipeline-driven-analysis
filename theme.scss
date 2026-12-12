@@ -73,3 +73,5 @@ pre.sourceCode, div.sourceCode { border: none; border-radius: 6px; }
 
 // A little air between chapters in the sidebar; wrapped titles stay tight.
 #quarto-sidebar .sidebar-item { margin-bottom: 0.6rem; }
+// A little room between a figure's caption and the text after it.
+div.quarto-figure { margin-bottom: 2rem; }
