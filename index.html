@@ -104,7 +104,7 @@ div.csl-indent {
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-ba76710c152a9e70589c0ebadcc5f94a.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-56f32bfdda0b2ac2bdc4aba3c9382f8b.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-54e38d2e0f610b3390ed99cf4ef1ac37.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -338,6 +338,14 @@ div.csl-indent {
 <p>This book argues that the way to take that control back is to work <strong>pipeline-driven</strong>: to treat every analysis as what it already is, a graph of named steps with explicit inputs and outputs, and to let the tools keep track of it. The graph is the human-sized view of the work. It shows what exists, what is up to date and what will rerun, and it lets you drill down into exactly the step you doubt, however much code sits behind it. The AI can write as much code as it likes, and the human stays in charge.</p>
 <p>Notebooks don’t disappear in this setup. They go back to what they do best, telling the finished story to people. And the old objection to pipelines, that they cost too much to build and maintain, is gone too, for the same reason control is at risk: AI now writes the code.</p>
 <p>The examples use R, with {targets} for the pipeline, <a href="https://github.com/Athospd/targetfy">targetfy</a> <span class="citation" data-cites="damiani2026targetfy">(<a href="references.html#ref-damiani2026targetfy" role="doc-biblioref">Damiani 2026a</a>)</span> to turn existing scripts and notebooks into one, and <a href="https://github.com/Athospd/targetsboard">targetsboard</a> <span class="citation" data-cites="damiani2026targetsboard">(<a href="references.html#ref-damiani2026targetsboard" role="doc-biblioref">Damiani 2026b</a>)</span> to watch it live. The ideas carry over to any language.</p>
+<p>If you just want to get going, open an AI agent in your project folder and give it the URL of this book:</p>
+<blockquote class="blockquote">
+<p>Kick off a pipeline-driven analysis of <code>my_data.csv</code>, following what <a href="https://athospd.github.io/pipeline-driven-analysis/" class="uri">https://athospd.github.io/pipeline-driven-analysis/</a> recommends.</p>
+</blockquote>
+<p>Or, more explicitly:</p>
+<blockquote class="blockquote">
+<p>Read about {targets} and targetsboard, and make me an EDA of <code>my_data.csv</code> using them. Then launch the board.</p>
+</blockquote>
 <!-- GIF placeholder: a pipeline-driven analysis performed with AI, targetfy and targetsboard -->
 <p>If this illustration has made you want to adopt it as your main data analysis workflow from now on, you can skip this book. If you still can’t see yourself letting go of your good old notebook companion, this read is for you.</p>
 <section id="license" class="level2 unnumbered">
