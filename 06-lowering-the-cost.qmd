@@ -2,6 +2,16 @@
 
 Control is only worth having if it's affordable. This chapter shows how AI, targetfy and targetsboard make the pipeline cheap enough for every analysis, even a one-off.
 
+## The quickest way to start
+
+To be honest, the quickest way to get started is to open an AI agent in your project folder and give it the URL of this book:
+
+> Kick off a pipeline-driven analysis of `my_data.csv`, following what <https://athospd.github.io/pipeline-driven-analysis/> recommends.
+
+Or, more explicitly:
+
+> Read about {targets} and targetsboard, and make me an EDA of `my_data.csv` using them. Then launch the board.
+
 ## The trade that used to be unfair
 
 Notebooks won because they shortened the feedback loop. Pipeline tools offered more (a real dependency graph, caching, reproducibility), but you paid up front:
@@ -137,13 +147,3 @@ A pipeline is functions plus a graph, so it fits the engineering practices noteb
 - **Fewer leaks.** Exploration stays in the console, results stay out of git, and secrets come from the environment.
 
 The two loops from @sec-dag fall into place too: comparisons become forks in the graph, and trial and error stays in the console or the chat. And the notebook goes back to being the report, one more node in the graph, as @sec-report showed.
-
-## The quickest way to start
-
-To be honest, the quickest way to get started is to open an AI agent in your project folder and give it the URL of this book:
-
-> Kick off a pipeline-driven analysis of `my_data.csv`, following what <https://athospd.github.io/pipeline-driven-analysis/> recommends.
-
-Or, more explicitly:
-
-> Read about {targets} and targetsboard, and make me an EDA of `my_data.csv` using them. Then launch the board.
