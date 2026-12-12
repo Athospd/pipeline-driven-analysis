@@ -26,6 +26,41 @@ ul.task-list li input[type="checkbox"] {
   margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
   vertical-align: middle;
 }
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
 </style>
 
 
@@ -48,7 +83,7 @@ ul.task-list li input[type="checkbox"] {
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-ba76710c152a9e70589c0ebadcc5f94a.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-77b45dc0e1c71c95f5919104f3854103.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dd14317bb751147fbca76cfc0986b0f4.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -173,8 +208,14 @@ ul.task-list li input[type="checkbox"] {
 </nav>
 <div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
 <!-- margin-sidebar -->
-    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar zindex-bottom">
-        
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+  <li><a href="#a-report-anywhere-one-prompt-away" id="toc-a-report-anywhere-one-prompt-away" class="nav-link active" data-scroll-target="#a-report-anywhere-one-prompt-away"><span class="header-section-number">4.1</span> A report anywhere, one prompt away</a></li>
+  </ul>
+</nav>
     </div>
 <!-- main -->
 <main class="content" id="quarto-document-content" tabindex="-1">
@@ -204,10 +245,40 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
-<p>Notebooks are remarkably good for final reports. But storytelling is partly an illusion: during development we usually don’t want storytelling or flowing prose. In a report, code serves one of two purposes. Either we want to show the code and discuss or evaluate it, or we want it out of the way so we can focus on the outputs and the text. We rarely want both, and the code ends up in the way: readers scroll and skip a good part of the report to find the part that matters.</p>
-<p>The DAG approach solves this. Keep the notebook for the report, and let the code be folded or moved out of the document.</p>
+<p>Notebooks are remarkably good for final reports. But the storytelling they promise is partly an illusion:</p>
+<ul>
+<li><strong>Development doesn’t want a story.</strong> While building the analysis, we want quick results, not flowing prose. The narrative only makes sense at the end, once we know what we found.</li>
+<li><strong>Readers want one of two things from the code.</strong> Either they want to see it, to discuss or evaluate the method, or they want it out of the way, to focus on the outputs and the text. They rarely want both.</li>
+<li><strong>So the code gets in the way.</strong> Most notebooks mix both and serve neither. Readers scroll past setup chunks and helper code to find the paragraph that matters.</li>
+</ul>
+<p>The DAG approach solves this:</p>
+<ul>
+<li><strong>Keep the notebook for the report.</strong> The analysis lives in the pipeline; the document only tells the story.</li>
+<li><strong>Code is a choice, not a leftover.</strong> Fold it, move it out of the document, or show it on purpose where it is the subject.</li>
+<li><strong>The report is just another node.</strong> With <code>tar_quarto()</code>, it reads finished results with <code>tar_read()</code>, holds no computation of its own, and rerenders only when something it uses changes.</li>
+</ul>
+<!-- Image placeholder: a pipeline drawn in the book's palette, faded to pale beige and grey on the warm paper background, with the report nodes highlighted in sage green: an "EDA report" right after the cleaning step, a "model comparison" report after the training fork, and the "final report" for the client at the end. Thin sage edges show what each report reads from the pipeline. -->
+<section id="a-report-anywhere-one-prompt-away" class="level2" data-number="4.1">
+<h2 data-number="4.1" class="anchored" data-anchor-id="a-report-anywhere-one-prompt-away"><span class="header-section-number">4.1</span> A report anywhere, one prompt away</h2>
+<p>In a notebook, the report and the analysis are the same file, so there is only ever one report, and it sits at the end. In a pipeline, a report is a node like any other, so it can be plugged in at any point of the graph, wherever someone needs to read the results so far:</p>
+<ul>
+<li><strong>A data-quality report right after cleaning</strong>, to check with the data owner that the inputs make sense before any modelling starts.</li>
+<li><strong>A model-comparison report after the training fork</strong>, for the team to choose between the logistic regression, the random forest and XGBoost.</li>
+<li><strong>A one-page summary for the client at the end</strong>, with no code at all.</li>
+<li><strong>A methods appendix for a reviewer</strong>, showing the code of exactly the steps they need to audit.</li>
+</ul>
+<p>Each report reads only the targets it needs, so it rerenders only when they change. A change to the final model doesn’t rebuild the data-quality report, and a fix to the cleaning step updates everything downstream, reports included.</p>
+<p>Adding one is a single request to the agent:</p>
+<blockquote class="blockquote">
+<p>Add a data-quality report after <code>sales</code>: row counts per region and month, missing values, and the refunds share.</p>
+</blockquote>
+<p>The agent writes a short <code>quality.qmd</code> that reads <code>sales</code> with <code>tar_read()</code>, and adds one line to the pipeline:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>tarchetypes<span class="sc">::</span><span class="fu">tar_quarto</span>(quality_report, <span class="st">"quality.qmd"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><code>tar_quarto()</code> finds the <code>tar_read()</code> calls in the document and connects the report to <code>sales</code> in the graph. On the board, the new node appears right next to the step it describes.</p>
+<p>Reports stop being one big document written at the end. They become checkpoints placed exactly where someone needs to read the analysis, each one a prompt away.</p>
 
 
+</section>
 
 </main> <!-- /main -->
 <script id="quarto-html-after-body" type="application/javascript">

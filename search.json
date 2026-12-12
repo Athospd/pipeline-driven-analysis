@@ -44,7 +44,17 @@
     "href": "04-report.html",
     "title": "4  Notebooks belong to the report",
     "section": "",
-    "text": "Notebooks are remarkably good for final reports. But storytelling is partly an illusion: during development we usually don’t want storytelling or flowing prose. In a report, code serves one of two purposes. Either we want to show the code and discuss or evaluate it, or we want it out of the way so we can focus on the outputs and the text. We rarely want both, and the code ends up in the way: readers scroll and skip a good part of the report to find the part that matters.\nThe DAG approach solves this. Keep the notebook for the report, and let the code be folded or moved out of the document.",
+    "text": "4.1 A report anywhere, one prompt away\nNotebooks are remarkably good for final reports. But the storytelling they promise is partly an illusion:\nThe DAG approach solves this:\nIn a notebook, the report and the analysis are the same file, so there is only ever one report, and it sits at the end. In a pipeline, a report is a node like any other, so it can be plugged in at any point of the graph, wherever someone needs to read the results so far:\nEach report reads only the targets it needs, so it rerenders only when they change. A change to the final model doesn’t rebuild the data-quality report, and a fix to the cleaning step updates everything downstream, reports included.\nAdding one is a single request to the agent:\nThe agent writes a short quality.qmd that reads sales with tar_read(), and adds one line to the pipeline:\ntar_quarto() finds the tar_read() calls in the document and connects the report to sales in the graph. On the board, the new node appears right next to the step it describes.\nReports stop being one big document written at the end. They become checkpoints placed exactly where someone needs to read the analysis, each one a prompt away.",
+    "crumbs": [
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>Notebooks belong to the report</span>"
+    ]
+  },
+  {
+    "objectID": "04-report.html#a-report-anywhere-one-prompt-away",
+    "href": "04-report.html#a-report-anywhere-one-prompt-away",
+    "title": "4  Notebooks belong to the report",
+    "section": "",
+    "text": "A data-quality report right after cleaning, to check with the data owner that the inputs make sense before any modelling starts.\nA model-comparison report after the training fork, for the team to choose between the logistic regression, the random forest and XGBoost.\nA one-page summary for the client at the end, with no code at all.\nA methods appendix for a reviewer, showing the code of exactly the steps they need to audit.\n\n\n\n\nAdd a data-quality report after sales: row counts per region and month, missing values, and the refunds share.\n\n\ntarchetypes::tar_quarto(quality_report, \"quality.qmd\")",
     "crumbs": [
       "<span class='chapter-number'>4</span>  <span class='chapter-title'>Notebooks belong to the report</span>"
     ]
