@@ -3,14 +3,14 @@
 ::: {.callout-note appearance="simple"}
 ## A note from the author
 
-About 90% of this book was written by a human (me), and all of it was carefully reviewed. I let AI handle the formatings, the diagrams, the tables, the images, and the other tedious, fiddly parts. The script, the ideas, the opinions, and the reasoning are my own.
+About 90% of this book was written by me, a human, and all of it was carefully reviewed. I let AI handle the formatting, diagrams, tables, images and other fiddly parts. The ideas, opinions and reasoning are my own.
 :::
 
-AI has changed who writes data analysis code. An agent can produce in an afternoon more scripts, notebooks, models and reports than an analyst used to write in a month. The cost of producing analysis has collapsed. The cost of understanding it hasn't, and that is where we are losing control: over what was done, what is still valid, what a change will affect, and whether we can stand behind the conclusion we sign.
+AI has changed who writes data analysis code. In an afternoon, an agent can produce more scripts, notebooks, models and reports than an analyst used to write in a month. Producing analysis became cheap. Understanding it didn't, and that is where we are losing control. We lose track of what was done, what is still valid and what a change will affect, and we can no longer fully stand behind the conclusions we sign.
 
-This book argues that the way to take that control back is to work **pipeline-driven**: to treat every analysis as what it already is, a graph of named steps with explicit inputs and outputs, and to let the tools keep track of it. The graph is the human-sized view of the work. It shows what exists, what is up to date and what will rerun, and it lets you drill down into exactly the step you doubt, however much code sits behind it. The AI can write as much code as it likes, and the human stays in charge.
+This book argues that we take control back by working **pipeline-driven**. An analysis is already a graph of named steps with explicit inputs and outputs, so we treat it as one and let the tools keep track of it. The graph is a human-sized view of the work. It shows what exists, what is up to date and what will rerun, and it lets you drill down into the one step you doubt, no matter how big the project grows. The AI can write as much code as it likes while the human stays in charge.
 
-Notebooks don't disappear in this setup. They go back to what they do best, telling the finished story to people. And the old objection to pipelines, that they cost too much to build and maintain, is gone too, for the same reason control is at risk: AI now writes the code.
+Notebooks don't disappear. They go back to what they do best, telling the finished story to people. And the old objection to pipelines, that they cost too much to build and maintain, no longer holds. The same AI that puts control at risk now writes the pipeline code too.
 
 The examples use R, with {targets} for the pipeline, [targetfy](https://github.com/Athospd/targetfy) [@damiani2026targetfy] to turn existing scripts and notebooks into one, and [targetsboard](https://github.com/Athospd/targetsboard) [@damiani2026targetsboard] to watch it live. The ideas carry over to any language.
 
@@ -22,7 +22,7 @@ If you just want to get going, open an AI agent in your project folder and ask:
 <video class="pitch" src="images/pitch.mp4" autoplay muted loop playsinline aria-label="Claude is asked to build an ML pipeline that predicts customer churn. The pipeline appears on targetsboard step by step, runs, and the board previews the ROC curves, a model comparison table and a Quarto report."></video>
 ```
 
-If this illustration has made you want to adopt it as your main data analysis workflow from now on, you can skip this book. If you still can't see yourself letting go of your good old notebook companion, this read is for you.  
+If the video has already sold you on the workflow, you can skip the rest of this book. If you still can't let go of your good old notebook, read on.
 
 ## License {.unnumbered}
 
