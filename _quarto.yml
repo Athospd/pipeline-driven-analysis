@@ -6,6 +6,7 @@ project:
     - "!demo/"
   resources:
     - images/pitch.mp4
+    - cheatsheet.pdf
 
 book:
   title: "Pipeline-driven data analysis in the AI era"

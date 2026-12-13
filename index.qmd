@@ -22,6 +22,8 @@ If you just want to get going, open an AI agent in your project folder and ask:
 
 If the video has already sold you on the workflow, you can skip the rest of this book. If you still can't let go of your good old notebook, read on.
 
+For a one-page summary of the book, download the [cheatsheet (PDF)](cheatsheet.pdf).
+
 ## License {.unnumbered}
 
 This book is licensed under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/): you may share and adapt it for non-commercial purposes, with credit, under the same license.
