@@ -326,7 +326,7 @@ div.csl-indent {
     <div>
     <div class="quarto-title-meta-heading">Modified</div>
     <div class="quarto-title-meta-contents">
-      <p class="date-modified">December 12, 2026</p>
+      <p class="date-modified">December 13, 2026</p>
     </div>
   </div>
     
@@ -350,19 +350,19 @@ div.csl-indent {
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>About 90% of this book was written by a human (me), and all of it was carefully reviewed. I let AI handle the formatings, the diagrams, the tables, the images, and the other tedious, fiddly parts. The script, the ideas, the opinions, and the reasoning are my own.</p>
+<p>About 90% of this book was written by me, a human, and all of it was carefully reviewed. I let AI handle the formatting, diagrams, tables, images and other fiddly parts. The ideas, opinions and reasoning are my own.</p>
 </div>
 </div>
-<p>AI has changed who writes data analysis code. An agent can produce in an afternoon more scripts, notebooks, models and reports than an analyst used to write in a month. The cost of producing analysis has collapsed. The cost of understanding it hasn’t, and that is where we are losing control: over what was done, what is still valid, what a change will affect, and whether we can stand behind the conclusion we sign.</p>
-<p>This book argues that the way to take that control back is to work <strong>pipeline-driven</strong>: to treat every analysis as what it already is, a graph of named steps with explicit inputs and outputs, and to let the tools keep track of it. The graph is the human-sized view of the work. It shows what exists, what is up to date and what will rerun, and it lets you drill down into exactly the step you doubt, however much code sits behind it. The AI can write as much code as it likes, and the human stays in charge.</p>
-<p>Notebooks don’t disappear in this setup. They go back to what they do best, telling the finished story to people. And the old objection to pipelines, that they cost too much to build and maintain, is gone too, for the same reason control is at risk: AI now writes the code.</p>
+<p>AI has changed who writes data analysis code. In an afternoon, an agent can produce more scripts, notebooks, models and reports than an analyst used to write in a month. Producing analysis became cheap. Understanding it didn’t, and that is where we are losing control. We lose track of what was done, what is still valid and what a change will affect, and we can no longer fully stand behind the conclusions we sign.</p>
+<p>This book argues that we take control back by working <strong>pipeline-driven</strong>. An analysis is already a graph of named steps with explicit inputs and outputs, so we treat it as one and let the tools keep track of it. The graph is a human-sized view of the work. It shows what exists, what is up to date and what will rerun, and it lets you drill down into the one step you doubt, no matter how big the project grows. The AI can write as much code as it likes while the human stays in charge.</p>
+<p>Notebooks don’t disappear. They go back to what they do best, telling the finished story to people. And the old objection to pipelines, that they cost too much to build and maintain, no longer holds. The same AI that puts control at risk now writes the pipeline code too.</p>
 <p>The examples use R, with {targets} for the pipeline, <a href="https://github.com/Athospd/targetfy">targetfy</a> <span class="citation" data-cites="damiani2026targetfy">(<a href="references.html#ref-damiani2026targetfy" role="doc-biblioref">Damiani 2026a</a>)</span> to turn existing scripts and notebooks into one, and <a href="https://github.com/Athospd/targetsboard">targetsboard</a> <span class="citation" data-cites="damiani2026targetsboard">(<a href="references.html#ref-damiani2026targetsboard" role="doc-biblioref">Damiani 2026b</a>)</span> to watch it live. The ideas carry over to any language.</p>
 <p>If you just want to get going, open an AI agent in your project folder and ask:</p>
 <blockquote class="blockquote">
 <p>Read about {targets} and targetsboard, and make me an EDA of <code>my_data.csv</code> using them. Then launch the board.</p>
 </blockquote>
 <video class="pitch" src="images/pitch.mp4" autoplay="" muted="" loop="" playsinline="" aria-label="Claude is asked to build an ML pipeline that predicts customer churn. The pipeline appears on targetsboard step by step, runs, and the board previews the ROC curves, a model comparison table and a Quarto report."></video>
-<p>If this illustration has made you want to adopt it as your main data analysis workflow from now on, you can skip this book. If you still can’t see yourself letting go of your good old notebook companion, this read is for you.</p>
+<p>If the video has already sold you on the workflow, you can skip the rest of this book. If you still can’t let go of your good old notebook, read on.</p>
 <section id="license" class="level2 unnumbered">
 <h2 class="unnumbered anchored" data-anchor-id="license">License</h2>
 <p>This book is licensed under <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>: you may share and adapt it for non-commercial purposes, with credit, under the same license.</p>
