@@ -161,4 +161,6 @@ A pipeline is functions plus a graph, so it fits the engineering practices noteb
 - **Logs and profiling.** The metadata records each step's time, size, warnings and errors.
 - **Fewer leaks.** Exploration stays in the console, results stay out of git, and secrets come from the environment.
 
+None of this happens on its own, though, and data checks least of all. You have to ask for them explicitly. Make each check another step, placed between the data it checks and whatever uses that data. Then it can't be skipped. When a check fails, the pipeline raises an error or a warning before bad data goes any further, and the board shows which check failed and why.
+
 The two loops from @sec-dag fall into place too: comparisons become forks in the graph, and trial and error stays in the console or the chat. And the notebook goes back to being the report, one more node in the graph, as @sec-report showed.
