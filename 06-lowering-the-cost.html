@@ -103,7 +103,7 @@ div.csl-indent {
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-ba76710c152a9e70589c0ebadcc5f94a.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-4850fcec6fa707a68d09f64a2d36b6d9.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-7a745ad5a85b40cb1f389f624a5ebb50.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -518,7 +518,7 @@ Figure&nbsp;6.2: targetsboard with a target selected.
 <li><strong>Logs and profiling.</strong> The metadata records each step’s time, size, warnings and errors.</li>
 <li><strong>Fewer leaks.</strong> Exploration stays in the console, results stay out of git, and secrets come from the environment.</li>
 </ul>
-<p>None of this happens on its own, though, and data checks least of all. You have to ask for them explicitly. Make each check another step, placed between the data it checks and whatever uses that data. Then it can’t be skipped. When a check fails, the pipeline raises an error or a warning before bad data goes any further, and the board shows which check failed and why.</p>
+<p>None of this happens on its own, though, and data checks least of all. You have to ask for them explicitly. Make each check another step, placed between the data it checks and whatever uses that data. Then it can’t be skipped. When a check fails, the pipeline raises an error that stops bad data from going any further, and the board shows which check failed and why. A good view of the graph also tells you where these guardrails belong.</p>
 <p>The two loops from <a href="03-dag.html" class="quarto-xref"><span>Chapter 3</span></a> fall into place too: comparisons become forks in the graph, and trial and error stays in the console or the chat. And the notebook goes back to being the report, one more node in the graph, as <a href="05-report.html" class="quarto-xref"><span>Chapter 5</span></a> showed.</p>
 
 
