@@ -24,7 +24,7 @@
     "href": "index.html#how-to-cite",
     "title": "Pipeline-driven data analysis in the AI era",
     "section": "How to cite",
-    "text": "How to cite\nDamiani, Athos Petri. 2026. Pipeline-driven data analysis in the AI era: with applications in R. Version 1.0. https://athospd.github.io/pipeline-driven-analysis/\n@book{damiani2026pipeline,\n  title  = {Pipeline-driven data analysis in the AI era: with applications in R},\n  author = {Damiani, Athos Petri},\n  year   = {2026},\n  edition = {1.0},\n  url    = {https://athospd.github.io/pipeline-driven-analysis/}\n}\n\n\n\n\nDamiani, Athos Petri. 2026a. targetfy: Convert R Scripts and Notebooks into a Verified targets Pipeline. https://github.com/Athospd/targetfy.\n\n\nDamiani, Athos Petri. 2026b. targetsboard: A Live Board for targets Pipelines. https://github.com/Athospd/targetsboard.",
+    "text": "How to cite\nDamiani, Athos Petri. 2026. Pipeline-driven data analysis in the AI era: with applications in R. Version 1.0.1. https://athospd.github.io/pipeline-driven-analysis/\n@book{damiani2026pipeline,\n  title  = {Pipeline-driven data analysis in the AI era: with applications in R},\n  author = {Damiani, Athos Petri},\n  year   = {2026},\n  edition = {1.0.1},\n  url    = {https://athospd.github.io/pipeline-driven-analysis/}\n}\n\n\n\n\nDamiani, Athos Petri. 2026a. targetfy: Convert R Scripts and Notebooks into a Verified targets Pipeline. https://github.com/Athospd/targetfy.\n\n\nDamiani, Athos Petri. 2026b. targetsboard: A Live Board for targets Pipelines. https://github.com/Athospd/targetsboard.",
     "crumbs": [
       "Preface"
     ]
