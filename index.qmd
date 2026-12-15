@@ -12,6 +12,8 @@ This book argues that we take control back by working **pipeline-driven**. An an
 
 The examples use R, with {targets} for the pipeline, [targetfy](https://github.com/Athospd/targetfy) [@damiani2026targetfy] to turn existing scripts and notebooks into one, and [targetsboard](https://github.com/Athospd/targetsboard) [@damiani2026targetsboard] to watch it live. The ideas carry over to any language.
 
+![](images/targets-workflow.webp){fig-alt="The targets workflow, the stack behind pipeline-driven data analysis, in three steps. 01 Write: an R script with functions, data frames, packages and tests. 02 Orchestrate: {targets}, with a dependency graph, cache, workers and up-to-date checks. 03 Control: {targetsboard}, with a live board, report, logs and debugging."}
+
 If you just want to get going, open an AI agent in your project folder and ask:
 
 > Read about {targets} and targetsboard, and make me an EDA of `my_data.csv` using them. Then launch the board.
