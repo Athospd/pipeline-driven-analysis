@@ -326,7 +326,7 @@ div.csl-indent {
     <div>
     <div class="quarto-title-meta-heading">Modified</div>
     <div class="quarto-title-meta-contents">
-      <p class="date-modified">December 14, 2026</p>
+      <p class="date-modified">December 15, 2026</p>
     </div>
   </div>
     
@@ -356,6 +356,7 @@ div.csl-indent {
 <p>AI has changed who writes data analysis code. In an afternoon, an agent can produce more scripts, notebooks, models and reports than an analyst used to write in a month. Producing analysis became cheap. Understanding it didn’t, and that is where we are losing control. We lose track of what was done, what is still valid and what a change will affect, and we can no longer fully stand behind the conclusions we sign.</p>
 <p>This book argues that we take control back by working <strong>pipeline-driven</strong>. An analysis is already a graph of named steps with explicit inputs and outputs, so we treat it as one and let the tools keep track of it. The graph is a human-sized view of the work. It shows what exists, what is up to date and what will rerun, and it lets you drill down into the one step you doubt, no matter how big the project grows. The AI can write as much code as it likes while the human stays in charge (and sane).</p>
 <p>The examples use R, with {targets} for the pipeline, <a href="https://github.com/Athospd/targetfy">targetfy</a> <span class="citation" data-cites="damiani2026targetfy">(<a href="references.html#ref-damiani2026targetfy" role="doc-biblioref">Damiani 2026a</a>)</span> to turn existing scripts and notebooks into one, and <a href="https://github.com/Athospd/targetsboard">targetsboard</a> <span class="citation" data-cites="damiani2026targetsboard">(<a href="references.html#ref-damiani2026targetsboard" role="doc-biblioref">Damiani 2026b</a>)</span> to watch it live. The ideas carry over to any language.</p>
+<p><img src="images/targets-workflow.webp" class="img-fluid" alt="The targets workflow, the stack behind pipeline-driven data analysis, in three steps. 01 Write: an R script with functions, data frames, packages and tests. 02 Orchestrate: {targets}, with a dependency graph, cache, workers and up-to-date checks. 03 Control: {targetsboard}, with a live board, report, logs and debugging."></p>
 <p>If you just want to get going, open an AI agent in your project folder and ask:</p>
 <blockquote class="blockquote">
 <p>Read about {targets} and targetsboard, and make me an EDA of <code>my_data.csv</code> using them. Then launch the board.</p>
