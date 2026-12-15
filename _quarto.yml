@@ -42,7 +42,7 @@ license: "CC BY-NC-SA"
 google-scholar: true
 citation:
   type: book
-  version: "1.0.1"
+  version: "1.0.2"
   url: https://athospd.github.io/pipeline-driven-analysis/
 
 format:

@@ -32,14 +32,14 @@ This book is licensed under [CC BY-NC-SA 4.0](https://creativecommons.org/licens
 
 ## How to cite {.unnumbered}
 
-Damiani, Athos Petri. 2026. *Pipeline-driven data analysis in the AI era: with applications in R*. Version 1.0.1. <https://athospd.github.io/pipeline-driven-analysis/>
+Damiani, Athos Petri. 2026. *Pipeline-driven data analysis in the AI era: with applications in R*. Version 1.0.2. <https://athospd.github.io/pipeline-driven-analysis/>
 
 ```bibtex
 @book{damiani2026pipeline,
   title  = {Pipeline-driven data analysis in the AI era: with applications in R},
   author = {Damiani, Athos Petri},
   year   = {2026},
-  edition = {1.0.1},
+  edition = {1.0.2},
   url    = {https://athospd.github.io/pipeline-driven-analysis/}
 }
 ```
