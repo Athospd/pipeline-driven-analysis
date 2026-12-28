@@ -2,7 +2,7 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.11.9">
+<meta name="generator" content="quarto-1.11.10">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
@@ -100,10 +100,10 @@ div.csl-indent {
 <script src="site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="site_libs/quarto-html/anchor.min.js"></script>
 <link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="site_libs/quarto-html/quarto-syntax-highlighting-ba76710c152a9e70589c0ebadcc5f94a.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-fb737088f2bbf1991973ca7e08ce0f00.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-7a745ad5a85b40cb1f389f624a5ebb50.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-5f9dfe9d38e0f9ebc4f99768dd922e93.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -150,6 +150,7 @@ div.csl-indent {
 <meta name="citation_language" content="en">
 <meta name="citation_reference" content="citation_title=targetfy: Convert R scripts and notebooks into a verified targets pipeline; citation_author=Athos Petri Damiani; citation_publication_date=2026; citation_cover_date=2026; citation_year=2026; citation_fulltext_html_url=https://github.com/Athospd/targetfy;">
 <meta name="citation_reference" content="citation_title=targetsboard: A live board for targets pipelines; citation_author=Athos Petri Damiani; citation_publication_date=2026; citation_cover_date=2026; citation_year=2026; citation_fulltext_html_url=https://github.com/Athospd/targetsboard;">
+<meta name="citation_reference" content="citation_title=slitherFlow: Subway maps for Snakemake pipelines; citation_author=Mike Martinez; citation_publication_date=2026; citation_cover_date=2026; citation_year=2026; citation_fulltext_html_url=https://github.com/mikemartinez99/slitherFlow;">
 </head>
 
 <body class="nav-sidebar floating quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
@@ -309,7 +310,7 @@ div.csl-indent {
     <div>
     <div class="quarto-title-meta-heading">Modified</div>
     <div class="quarto-title-meta-contents">
-      <p class="date-modified">December 15, 2026</p>
+      <p class="date-modified">December 28, 2026</p>
     </div>
   </div>
     
@@ -460,11 +461,6 @@ Figure&nbsp;6.2: targetsboard with a target selected.
 <p>The approach isn’t tied to R. What you need is a tool where you declare the steps and their inputs, and it builds the DAG, caches the results and reruns only what changed. An AI agent can write the pipeline definition in any of these just as well. I have never applied the approach in another language myself, but these are the tools I would look at first:</p>
 <div class="glance">
 <table class="caption-top table">
-<colgroup>
-<col style="width: 22%">
-<col style="width: 30%">
-<col style="width: 48%">
-</colgroup>
 <thead>
 <tr class="header">
 <th>Language / platform</th>
@@ -481,7 +477,7 @@ Figure&nbsp;6.2: targetsboard with a target selected.
 <tr class="even">
 <td>Python</td>
 <td><strong>Snakemake</strong>, <strong>Dagster</strong>, <strong>Kedro</strong>, <strong>Hamilton</strong></td>
-<td>Snakemake is the closest in spirit: file-based, and it reruns only what changed. Dagster’s assets track what’s stale. <strong>Airflow</strong> and <strong>Prefect</strong> are orchestrators first, a better fit for running a pipeline in production than for building one.</td>
+<td>Snakemake is the closest in spirit: file-based, and it reruns only what changed. <a href="https://github.com/mikemartinez99/slitherFlow"><strong>slitherFlow</strong></a> <span class="citation" data-cites="martinez2026slitherflow">(<a href="references.html#ref-martinez2026slitherflow" role="doc-biblioref">Martinez 2026</a>)</span> is the closest to targetsboard: it draws a Snakemake pipeline as a subway map, like the nf-core diagrams, and can even follow a run live. Dagster’s assets track what’s stale. <strong>Airflow</strong> and <strong>Prefect</strong> are orchestrators first, a better fit for production pipelines than for data analysis.</td>
 </tr>
 <tr class="odd">
 <td>SQL</td>
@@ -528,6 +524,9 @@ Damiani, Athos Petri. 2026a. <em><span class="nocase">targetfy</span>: Convert <
 </div>
 <div id="ref-damiani2026targetsboard" class="csl-entry" role="listitem">
 Damiani, Athos Petri. 2026b. <em><span class="nocase">targetsboard</span>: A Live Board for <span class="nocase">targets</span> Pipelines</em>. <a href="https://github.com/Athospd/targetsboard">https://github.com/Athospd/targetsboard</a>.
+</div>
+<div id="ref-martinez2026slitherflow" class="csl-entry" role="listitem">
+Martinez, Mike. 2026. <em><span class="nocase">slitherFlow</span>: Subway Maps for <span>Snakemake</span> Pipelines</em>. <a href="https://github.com/mikemartinez99/slitherFlow">https://github.com/mikemartinez99/slitherFlow</a>.
 </div>
 </div>
 </section>
